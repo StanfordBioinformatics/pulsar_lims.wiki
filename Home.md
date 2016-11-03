@@ -13,9 +13,9 @@ This creates the SequencingCenter model with two fields - one for the name for t
 
 All models in the database should be linked to the User model, in order to track who created each record and when. The steps below demonstrate how to link the new SequencingCenter model to the User model: 
 
-1. Add a "belongs_to :user" relationship in the _new_ model.
-2. Add a "has_many :biosamples" relationship in the _user_ model.
-3. Add a _user_ attribute in the Biosample model to serve as the foreign key for the User model:
+1. Add a "belongs_to :user" relationship in the SequencingCenter model at app/models/sequencing_center.rb.
+2. Add a "has_many :biosamples" relationship in the SequencingCenter model.
+3. Add a _user_ attribute in the SequencingCenter model to serve as the foreign key for the User model:
   * rails g migration add_user_to_biosample user:references
   * rake db:migrate  
 
