@@ -4,8 +4,14 @@ Welcome to the rails_snyder_encode wiki!
 All models should be related to the User model in order to keep track of the creator of each record in the database. 
 
 
-## Guide for creating a new model
-Given a new model named "Biosample", for example, the following steps will set up the appropriate relationship between the Biosample and User models:
+## Guide for creating a new scaffold
+Imagine that we need to create a new model to represent a sequencing center in order to track where each library gets sequenced. We can create the model, controller, and views all in one go using the scaffold generator, i.e.
+```
+rails generate scaffold sequencing_center name:string address:text
+```
+This creates the SequencingCenter model with two fields - one for the name for the sequencing center, and the other for the address, using the string and text datatypes, respectively. 
+
+All models in the database should be linked to the User model, in order to track who created each record and when. The steps below demonstrate how to link the new SequencingCenter model to the User model: 
 
 1. Add a "belongs_to :user" relationship in the _new_ model.
 2. Add a "has_many :biosamples" relationship in the _user_ model.
@@ -13,9 +19,12 @@ Given a new model named "Biosample", for example, the following steps will set u
   * rails g migration add_user_to_biosample user:references
   * rake db:migrate  
 
-In the biosample.rb, add the Pundit policy class:
+Next, you'll need to add authorization requirements for generating records on the new model. 
+In the ruby class representing the SequencingClass model, add the Pundit policy class:
 ```
   def self.policy_class
     ApplicationPolicy
   end 
 ```
+
+## Guide for creating a new view
