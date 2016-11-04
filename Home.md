@@ -210,4 +210,15 @@ Authorization in the _new_ and _edit_ actions is identically implemented:
   end 
 ```
 
-The former will look for a method named _new?_ in the ApplicationPolicy class, whereas the latter will look for one named _edit?_
+The former will look for a method named _new?_ in the ApplicationPolicy class, whereas the latter will look for one named _edit?_. In fact, for each action, Pundit will look for a method within the associated policy class that is named after the action, and ends with "?".
+
+In the _create_ action, add the same authorization line after the line that sets the @sequencing_center variable, and before the line that calls current_user.
+
+For the _destroy_ action, add the same authorization line as the first line in the method. 
+
+For the _index_ action, use a different Pundit helper called policy_scope. The method should look like this:
+```
+  def index
+    @sequencing_centers = policy_scope(SequencingCenter)
+  end
+```
