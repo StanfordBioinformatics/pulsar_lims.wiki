@@ -196,7 +196,7 @@ Next, we'll add the authorization checks in each of the controller actions, begi
   end 
 ```
 
-The _authorize_ helper comes from Pundit, and works by calling the _show?_ method in the registered Pundit policy class. Recall from earlier that in the SequencingCenter model, we registered the policy class to be ApplicationPolicy? If we hadn't registered a policy class, then Pundit by default would have looked for one by the name of the current class we are in (SequencingCenter) with the word _Policy_ appended to it.  That is to say, it would have look for a file located at app/policies/sequencing_center_policy.rb with a class named SequencingCenterPolicy. But since we don't need fine-grained, model-specific authorization policy classes, we just just stick with the default ApplicationPolicy policy class that I created when I ran `rails g pundit:install`. 
+The _authorize_ helper comes from Pundit, and works by calling the _show?_ method in the registered Pundit policy class. Recall from earlier that in the SequencingCenter model, we registered the policy class to be ApplicationPolicy? If we hadn't registered a policy class, then Pundit by default would have looked for one by the name of the current class we are in (SequencingCenter) with the word _Policy_ appended to it.  That is to say, it would have look for a file located at app/policies/sequencing_center_policy.rb with a class named SequencingCenterPolicy. But since we don't need fine-grained, model-specific authorization policy classes, we just stick with the default ApplicationPolicy policy class that I created (and modified) when I ran `rails g pundit:install`. 
 
 Authorization in the _new_ and _edit_ actions is identically implemented:
 ```
