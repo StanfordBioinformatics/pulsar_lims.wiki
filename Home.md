@@ -118,3 +118,11 @@ Finally, delete the link at the bottom of the view that the scaffold generator m
 ```
 <%= link_to 'New Sequencing center', new_sequencing_center_path %>
 ```
+
+### Updates to make to new.html.erb
+Add a _header_ tag as shown below:
+```
+<header>
+  <h1>New Sequencing Center</h1>
+</header>
+```
