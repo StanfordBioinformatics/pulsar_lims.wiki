@@ -86,3 +86,27 @@ Next, delete the line in show.html.erb that contains the edit link show below:
 <%= link_to 'Edit', edit_sequencing_center_path(@sequencing_center) %>
 ```
 We don't need this anymore since now we have a nice and pretty button that manages this.
+
+### Updates to make to index.html.erb
+As you did in _form.html.erb, remove this line at the top of index.html.erb:
+```
+<p id="notice"><%= notice %></p>
+```
+
+Then add your _header_ tag. The text within the nested _h1_ tag should contain the text "Sequencing Centers". Moreover, the text there within should be the plural form of the model class name, with spaces separating words. We're also going to add one action button in the header section - a button to create a new record. To do so, edit the header section to look as follows:
+
+```
+<header>
+  <h1>Sequencing Centers</h1>
+  <ul class="actions">
+    <%= render partial: "application_partials/auth_new_record", locals: {policy_class: SequencingCenter} %>
+  </ul> 
+</header>
+```
+
+This uses another partial at app/views/application_partials/_auth_new_record.html.erb, which will add a button to the current view only if the current user has the permission to create a new SequencingCenter record. 
+
+Finally, delete the link at the bottom of the view that the scaffold generator made, which is:
+```
+<%= link_to 'New Sequencing center', new_sequencing_center_path %>
+```
