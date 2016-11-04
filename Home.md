@@ -73,3 +73,8 @@ The header should now look like this:
 ```
 
 This adds two new buttons to the show view, but only if the user is authorized to see them based on the actions they perform. The first partial listed is to display a button in current view that will allow the user to edit the record. The second partial adds a button to allow the user to delete the record. These partials are located at app/views/application_partials/_auth_edit_record.html.erb and app/views/application_partials/_auth_destroy_record.html.erb, respectively.  Authorization is handled by the Pundit gem, and these partials check whether the current user has permission to perform the edit and delete actions. For any action that the user isn't authorized to perform, the corresponding button will not be added to the view. 
+
+Next, delete the line in show.html.erb that contains the edit link show below:
+```
+<%= link_to 'Edit', edit_sequencing_center_path(@sequencing_center) %>
+```
