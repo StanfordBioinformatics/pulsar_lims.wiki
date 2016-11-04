@@ -174,4 +174,5 @@ Add the _header_ tag such that it reads
 Delete the "Show" link at the bottom of the view that the scaffold generator made.
 
 ## Standardizing the controller
-The controller is for the new SequencingCenter model is stored at app/controllers/sequencing_centers_controller.rb. Two things we can do right away is set the 
+The controller is for the new SequencingCenter model is stored at app/controllers/sequencing_centers_controller.rb. First we'll update the _create_ action to set the value of the current user:
+
