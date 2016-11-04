@@ -78,3 +78,4 @@ Next, delete the line in show.html.erb that contains the edit link show below:
 ```
 <%= link_to 'Edit', edit_sequencing_center_path(@sequencing_center) %>
 ```
+We don't need this anymore since now we have a nice and pretty button that manages this.
