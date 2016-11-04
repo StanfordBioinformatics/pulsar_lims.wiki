@@ -28,7 +28,7 @@ In the ruby class representing the SequencingClass model, add the Pundit policy 
 ```
 
 ## Guide for creating a new view
-Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views. Update the views/sequencing_centers/_form.html.erb file such that the section for the submit button looks like this:
+Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. Update the views/sequencing_centers/_form.html.erb file such that the section for the submit button looks like this:
 
 ```
   <div class="form-actions">
