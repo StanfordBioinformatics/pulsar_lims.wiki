@@ -21,15 +21,17 @@ All models in the database should be linked to the User model, in order to track
   * rails g migration add_user_to_biosample user:references
   * rake db:migrate  
 
-Next, you'll need to add authorization requirements for generating records on the new model. 
-In the ruby class representing the SequencingClass model, add the Pundit policy class:
+### Adding a Pundit policy class to your model
+Register the new model with the ApplicationPolicy policy class that Pundit generated. Later, we'll add authorization calls to each of the actions in the SequencingCenter controller, which will call methods in the ApplicationPolicy class to determine whether a given user is authorized to perform a given action.
+
+In sequencing_center.rb, add the following:
 ```
   def self.policy_class
     ApplicationPolicy
   end 
 ```
 
-## Guide for creating a new views for a model
+## Standardizing the views
 For any given model, if you want a user to be able to create a new record, edit an existing record, or list all records, then you'll need to make sure the views are laid out uniformly across the application in order to maintain a common presentation theme.
 Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. 
 
