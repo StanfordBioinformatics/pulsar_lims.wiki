@@ -188,3 +188,12 @@ The controller is for the new SequencingCenter model is stored at app/controller
 @sequencing_center.user = current_user
 ```
 Now, whenever a new record is created, it will keep track of the user that created it, and the show view can display that information. Note that I user the attribute _user_ and not _user_id_. With foreign keys, the __id_ suffix is only added at the database table level. In the Ruby class (model) level, a method will be defined by the name you used in the migration, or when you created the SequencingCenter model if you added the reference when you generated the scaffold. 
+
+Next, we'll add the authorization checks in each of the controller actions, beginning with the _show_ action. Here is what that action should look like:
+```
+  def show
+    authorize @sequencing_center
+  end 
+```
+
+The _authorize_ helper comes from Pundit, and works by calling the _show?_ method in the registered Pundit policy class. Recall from earlier that in the SequencingCenter model, we registered the policy class to be ApplicationPolicy? If we hadn't registered a policy class, then Pundit by default would have looked for one by the name of the current class we are in (SequencingCenter) with the word _Policy_ appended to it.  That is to say, it would have look for a file located at app/policies/sequencing_center_policy.rb with a class named SequencingCenterPolicy. 
