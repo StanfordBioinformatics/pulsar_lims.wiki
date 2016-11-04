@@ -27,7 +27,8 @@ In the ruby class representing the SequencingClass model, add the Pundit policy 
   end 
 ```
 
-## Guide for creating a new view
+## Guide for creating a new views for a model
+For any given model, if you want a user to be able to create a new record, edit and existing record, or list all records, then you'll need to make sure the views are laid out uniformly across the application.
 Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. First I'll discuss making the buttons to create a new SequencingCenter record, edit one, and delete one. 
 
 ### The button for submitting a form in _form.html.erb
