@@ -33,23 +33,24 @@ In sequencing_center.rb, add the following:
 
 ## Standardizing the views
 For any given model, if you want a user to be able to create a new record, edit an existing record, or list all records, then you'll need to make sure the views are laid out uniformly across the application in order to maintain a common presentation theme.
-Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. 
+Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold that are located at app/views/sequencing_centers.
 
-Then, For each view, add a header tag at the beginning. For the SequencingCenter model, this would like like
+### Updates to make in _form.html.erb
+First, delete this line that is generated at the top of each the page:
+
+```
+<p id="notice"><%= notice %></p>
+```
+
+Add the following _header_ tag block:
 
 ```
 <header>
   <h1><%= @sequencing_center.name %></h1>
 </header>
 ```
-The _header_ tag has been styled in the application.css.scss stylesheet such that it extends the Bootstrap class called .page-header, and makes a few positional and spatial tweak in order to generate a nice page header. 
 
-### Updates to make in _form.html.erb
-First, delete this line that is generated at the top of each view page:
-
-```
-<p id="notice"><%= notice %></p>
-```
+The _header_ tag has been styled in the application.css.scss stylesheet such that it extends the Bootstrap class called .page-header and makes a few positional and spatial tweaks in order to generate a nice page header. All of the HTML views should begin with a _header_ tag. 
 
 Next, update the form submit button section at the bottom so that it looks like this:
 
@@ -85,7 +86,7 @@ The header should now look like this:
 
 This adds two new buttons to the show view, but only if the user is authorized to see them based on the actions they perform. The first partial listed is to display a button in current view that will allow the user to edit the record. The second partial adds a button to allow the user to delete the record. These partials are located at app/views/application_partials/_auth_edit_record.html.erb and app/views/application_partials/_auth_destroy_record.html.erb, respectively.  Authorization is handled by the Pundit gem, and these partials check whether the current user has permission to perform the edit and delete actions. For any action that the user isn't authorized to perform, the corresponding button will not be added to the view. 
 
-Next, add the following after the _header_ tag section:
+Next, add the following after the _header_ tag block:
 
 ```
 <%= render partial: "application_partials/record_meta", locals: { record: @sequencing_center} %>
@@ -105,7 +106,7 @@ As you did in _form.html.erb, remove this line at the top of index.html.erb:
 <p id="notice"><%= notice %></p>
 ```
 
-Then add your _header_ tag. The text within the nested _h1_ tag should contain the text "Sequencing Centers". Moreover, the text there within should be the plural form of the model class name, with spaces separating words. We're also going to add one action button in the header section - a button to create a new record. To do so, edit the header section to look as follows:
+Then add your _header_ tag. The text within the nested _h1_ tag should contain the text "Sequencing Centers". Moreover, the text there within should be the plural form of the model class name, with spaces separating words. We're also going to add one action button in the header section - a button to create a new SequencingCenter record. To do so, edit the header section to look as follows:
 
 ```
 <header>
@@ -130,3 +131,12 @@ Add a _header_ tag as shown below:
   <h1>New Sequencing Center</h1>
 </header>
 ```
+
+### Updates to make to edit.html.erb
+Add the _header_ tag such that it reads
+```
+<header>
+  <h1>Edit Sequencing Center</h1>
+</header>
+```
+Delete the "Show" link at the bottom of the view that the scaffold generator made.
