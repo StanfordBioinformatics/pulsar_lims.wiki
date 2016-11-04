@@ -55,7 +55,7 @@ For each scaffold, the _form.html.erb view should be updated such that the form 
 I've added the Bootstrap class "btn-primary" to make this look like a blue button instead of a plain white one. 
 
 ### Updates to make in show.index.html
-The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record. First, add the same <header> tag as described earlier. We'll add more to this <header> tag here. Add the following to the <header> tag, after the line with the nested <h1> tag:
+The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record. First, add the same <header> tag as described earlier. We'll add more to this <header> tag here. Add the following to the <header> tag, after the line with the nested _h1 tag:
 
 '''
 <ul class="actions">
