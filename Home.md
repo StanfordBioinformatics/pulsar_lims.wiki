@@ -42,3 +42,10 @@ For each scaffold, the _form.html.erb view should be updated such that the form 
 I've added the Bootstrap class "btn-primary" to make this look like a blue button instead of a plain white one. 
 
 The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record.
+
+'''
+<ul class="actions">
+  <%= render partial: "application_partials/auth_edit_record", locals: {record: @sequencing_center} %>
+  <%= render partial: "application_partials/auth_destroy_record", locals: {record: @sequencing_center} %>
+</ul>
+'''
