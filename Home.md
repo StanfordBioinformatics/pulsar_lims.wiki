@@ -21,6 +21,25 @@ All models in the database should be linked to the User model, in order to track
   * rails g migration add_user_to_biosample user:references
   * rake db:migrate  
 
+Even though you've defined the relationship between User and SequencingCenter, you must still add the foreign key field to the SeqeuncingCenter model - you always add the foreign key in the model that declares the _belongs_to_ relationshop. Lets do that now:
+
+```
+rails generate migration add_user_to_sequencing_centers user:references
+```
+
+This generates a migration in db/migrate that will add a _user_id_ foreign key field to the SequencingCenter model. The contents of the migration are shown below:
+
+```
+class AddUserToSequencingCenters < ActiveRecord::Migration
+  def change
+    add_reference :sequencing_centers, :user, index: true
+    add_foreign_key :sequencing_centers, :users
+  end 
+end
+```
+
+
+
 ### Adding a Pundit policy class to your model
 Register the new model with the ApplicationPolicy policy class that Pundit generated. Later, we'll add authorization calls to each of the actions in the SequencingCenter controller, which will call methods in the ApplicationPolicy class to determine whether a given user is authorized to perform a given action.
 
@@ -140,3 +159,6 @@ Add the _header_ tag such that it reads
 </header>
 ```
 Delete the "Show" link at the bottom of the view that the scaffold generator made.
+
+## Standardizing the controller
+The controller is for the new SequencingCenter model is stored at app/controllers/sequencing_centers_controller.rb. Two things we can do right away is set the 
