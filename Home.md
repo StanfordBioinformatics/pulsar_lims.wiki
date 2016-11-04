@@ -37,11 +37,7 @@ Continuing with the example above, you'll need to make some standard updates to 
 </header>
 ```
 
-The header tag has been styled in the application.css.scss stylesheet such that it extends the Bootstrap class called .page-header, and makes a few positional and spatial tweak in order to generate a nice page header. 
-
-
-
-First I'll discuss making the buttons to create a new SequencingCenter record, edit one, and delete one. 
+The _header_ tag has been styled in the application.css.scss stylesheet such that it extends the Bootstrap class called .page-header, and makes a few positional and spatial tweak in order to generate a nice page header. 
 
 ### Updates to make in _form.html.erb
 For each scaffold, the _form.html.erb view should be updated such that the form submit button section at the bottom looks like this:
@@ -55,7 +51,7 @@ For each scaffold, the _form.html.erb view should be updated such that the form 
 I've added the Bootstrap class "btn-primary" to make this look like a blue button instead of a plain white one. 
 
 ### Updates to make in show.index.html
-The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record. First, add the same <header> tag as described earlier. We'll add more to this <header> tag here. Add the following to the <header> tag, after the line with the nested _h1_ tag:
+The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record. First, add the same _header_ tag as described earlier. We'll add more to this _header_ tag here. Add the following, after the line with the nested _h1_ tag:
 
 '''
 <ul class="actions">
