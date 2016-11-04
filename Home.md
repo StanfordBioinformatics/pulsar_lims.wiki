@@ -5,13 +5,14 @@ All models should be related to the User model in order to keep track of the cre
 
 
 ## Guide for creating a new scaffold
-Imagine that we need to create a new model to represent a sequencing center in order to track where each library gets sequenced. We can create the model, controller, and views all in one go using the scaffold generator, i.e.
+The rails scaffold generator is a command to generate the model, the template controller, and the template views, all in one go. Say that we need to create a new model to represent a sequencing center in order to track where each library gets sequenced. We can create the model, controller, and views all in one go using the scaffold generator, i.e.
 ```
 rails generate scaffold sequencing_center name:string address:text
+rake db:migrate
 ```
-This creates the SequencingCenter model with two fields - one for the name for the sequencing center, and the other for the address, using the string and text datatypes, respectively. 
+This creates the SequencingCenter model with two fields - one for the name of the sequencing center, and the other for the address, using the string and text data types, respectively. 
 
-All models in the database should be linked to the User model, in order to track who created each record and when. The steps below demonstrate how to link the new SequencingCenter model to the User model: 
+All models in the database should be linked to the User model, in order to track who created each record and when. The steps below demonstrate how to link the new SequencingCenter model to the User model:
 
 1. Add a "belongs_to :user" relationship in the SequencingCenter model at app/models/sequencing_center.rb.
 2. Add a "has_many :biosamples" relationship in the SequencingCenter model.
