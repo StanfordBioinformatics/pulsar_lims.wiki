@@ -53,6 +53,15 @@ Loading development environment (Rails 4.2.0)
  => ["id", "name", "address", "created_at", "updated_at", "user_id"]
 ``` 
 
+Note that you can create a foreign key relationship when you create the model. For example, I could have issued this command when generating the scaffold:
+
+```
+rails generate scaffold sequencing_center name:string address:text user:references
+```
+
+Which would have avoided the need for a migration later on to add the user_id foreign key to the SequencingCenter model. Nonetheless, it's good to see both ways of doing it. 
+
+
 ### Adding a Pundit policy class to your model
 Register the new model with the ApplicationPolicy policy class that Pundit generated. Later, we'll add authorization calls to each of the actions in the SequencingCenter controller, which will call methods in the ApplicationPolicy class to determine whether a given user is authorized to perform a given action.
 
