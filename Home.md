@@ -43,7 +43,7 @@ The header tag has been styled in the application.css.scss stylesheet such that 
 
 First I'll discuss making the buttons to create a new SequencingCenter record, edit one, and delete one. 
 
-### The button for submitting a form in _form.html.erb
+### Updates to make in _form.html.erb
 For each scaffold, the _form.html.erb view should be updated such that the form submit button section at the bottom looks like this:
 
 ```
