@@ -12,6 +12,7 @@ rake db:migrate
 ```
 This creates the SequencingCenter model with two fields - one for the name of the sequencing center, and the other for the address, using the string and text data types, respectively. 
 
+### Linking the SequencingCenter model with the Users model
 All models in the database should be linked to the User model, in order to track who created each record and when. The steps below demonstrate how to link the new SequencingCenter model to the User model:
 
 1. Add a "belongs_to :user" relationship in the SequencingCenter model at app/models/sequencing_center.rb.
