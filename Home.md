@@ -28,7 +28,10 @@ In the ruby class representing the SequencingClass model, add the Pundit policy 
 ```
 
 ## Guide for creating a new view
-Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. Update the views/sequencing_centers/_form.html.erb file such that the section for the submit button looks like this:
+Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. First I'll discuss making the buttons to create a new SequencingCenter record, edit one, and delete one. 
+
+### The button for submitting a form in _form.html.erb
+For each scaffold, the _form.html.erb view should be updated such that the form submit button section at the bottom looks like this:
 
 ```
   <div class="form-actions">
@@ -36,4 +39,6 @@ Continuing with the example above, you'll need to make some standard updates to 
   </div>
 ```
 
-I've added the Bootstrap classes "btn" and "btn-primary"
+I've added the Bootstrap class "btn-primary" to make this look like a blue button instead of a plain white one. 
+
+The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record.
