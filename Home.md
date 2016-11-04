@@ -38,7 +38,20 @@ class AddUserToSequencingCenters < ActiveRecord::Migration
 end
 ```
 
+Lets run the migration:
 
+```
+rake db:migrate
+```
+
+You can verify interactively in the rails console that the SequencingCenter model now has the user_id foreign key field defined:
+
+```
+> rails c
+Loading development environment (Rails 4.2.0)
+2.0.0-p598 :001 > SequencingCenter.column_names
+ => ["id", "name", "address", "created_at", "updated_at", "user_id"]
+``` 
 
 ### Adding a Pundit policy class to your model
 Register the new model with the ApplicationPolicy policy class that Pundit generated. Later, we'll add authorization calls to each of the actions in the SequencingCenter controller, which will call methods in the ApplicationPolicy class to determine whether a given user is authorized to perform a given action.
