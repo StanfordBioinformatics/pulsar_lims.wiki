@@ -178,3 +178,4 @@ The controller is for the new SequencingCenter model is stored at app/controller
 ```
 @sequencing_center.user = current_user
 ```
+Now, whenever a new record is created, it will keep track of the user that created it, and the show view can display that information. Note that I user the attribute _user_ and not _user_id_. With foreign keys, the __id_ suffix is only added at the database table level. In the Ruby class (model) level, a method will be defined by the name you used in the migration, or when you created the SequencingCenter model if you added the reference when you generated the scaffold. 
