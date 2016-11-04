@@ -53,12 +53,12 @@ I've added the Bootstrap class "btn-primary" to make this look like a blue butto
 ### Updates to make in show.index.html
 The show.html.erb will need two have two buttons added to it - one to edit the record, and another to destroy the record. First, add the same _header_ tag as described earlier. We'll add more to this _header_ tag here. Add the following, after the line with the nested _h1_ tag:
 
-'''
+```
 <ul class="actions">
   <%= render partial: "application_partials/auth_edit_record", locals: {record: @sequencing_center} %>
   <%= render partial: "application_partials/auth_destroy_record", locals: {record: @sequencing_center} %>
 </ul>
-'''
+```
 
 The header should now look like this:
 ```
