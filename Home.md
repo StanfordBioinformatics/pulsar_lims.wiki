@@ -28,7 +28,7 @@ In the ruby class representing the SequencingClass model, add the Pundit policy 
 ```
 
 ## Guide for creating a new views for a model
-For any given model, if you want a user to be able to create a new record, edit and existing record, or list all records, then you'll need to make sure the views are laid out uniformly across the application in order to maintain a common presentation theme.
+For any given model, if you want a user to be able to create a new record, edit an existing record, or list all records, then you'll need to make sure the views are laid out uniformly across the application in order to maintain a common presentation theme.
 Continuing with the example above, you'll need to make some standard updates to the SequencingCenter views that were generated as part of the scaffold. First, for each view, add a header tag at the beginning. For the SequencingCenter model, this would like like
 
 ```
