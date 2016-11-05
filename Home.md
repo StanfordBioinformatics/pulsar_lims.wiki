@@ -214,7 +214,7 @@ The former will look for a method named _new?_ in the ApplicationPolicy class, w
 
 In the _create_ action, add the same authorization line after the line that sets the @sequencing_center variable, and before the line that calls current_user.
 
-For the _destroy_ action, add the same authorization line as the first line in the method. 
+For the _update_ and _destroy_ actions, add the same authorization line as the first line in the method. 
 
 For the _index_ action, use a different Pundit helper called policy_scope. The method should look like this:
 ```
