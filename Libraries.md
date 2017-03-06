@@ -6,4 +6,4 @@ A SequencingRequest can have many Libraries linked to it, which may be the case 
 
 A SequencingRequest object has one SequencingResult object. This SequencingResult object is moreless a container of LibrarySequencingResults. Each Library on the SequencingRequest has a LibrarySequencingResult. Again, there should only be one pooled library containing several barcoded samples on the SequencingRequest, or one or more Libraries, each of which contains a single barcoded sample. 
 
-A LibrarySequencingResult has one or more SampleSequencingResults - multiple in the case of a pooled library, or a single one in the case of a single-sample library.  
+A LibrarySequencingResult has one or more SampleSequencingResults - multiple in the case of a pooled library, or a single one in the case of a single-sample library. The LibrarySequencingResults are show as a table on the SequencingRequest object, allowing for the user to get a summary view on the sequencing results per barcode. 
