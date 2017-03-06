@@ -5,3 +5,5 @@ A Library object in Pulsar may have one barcode or multiple barcodes (pooled lib
 A SequencingRequest can have many Libraries linked to it, which may be the case when each Library has a single barcode, and this represents a pooled library in the user's workflow. This pooled library may come from a single experiment, or span libraries of multiple, unrelated experiments. If a user wants to sequence a pooled library, then the sequencing request should only contain this one library. 
 
 A SequencingRequest object has one SequencingResult object. This SequencingResult object is moreless a container of LibrarySequencingResults. Each Library on the SequencingRequest has a LibrarySequencingResult. Again, there should only be one pooled library containing several barcoded samples on the SequencingRequest, or one or more Libraries, each of which contains a single barcoded sample. 
+
+A LibrarySequencingResult has one or more SampleSequencingResults - multiple in the case of a pooled library, or a single one in the case of a single-sample library.  
