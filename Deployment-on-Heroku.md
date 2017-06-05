@@ -56,3 +56,8 @@ Now that you have a Postgres database, you now need to load the schema and any s
 ```
 heroku run rake db:setup
 ```
+
+### Opening Your Web App
+```
+heroku open
+```
