@@ -3,6 +3,7 @@
 >heroku create pulsar-encode  
 Creating ⬢ pulsar-encode... done
 ```
+Creating the app doesn't add your codebase yet. But it does create an empty git repository named "heroku", and you'll use this later to push your codebase to. 
 
 #### Creating the Postgres Database
 By default, Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
@@ -17,7 +18,10 @@ Use `heroku pg:wait` to track status.
 postgresql-concave-14404 is being created in the background. The app will restart when complete...  
 Use heroku addons:info postgresql-concave-14404 to check creation progress  
 Use heroku addons:docs heroku-postgresql to view documentation  
-
+```
+#### Adding Your Source Code
+If your codebase isn't yet in a git repository, you'll want to establish that first. Next, run the following command to push your codebase from the git repository that you've been using to the one that Heroku just created for you when you created the app:
+```
 >git push heroku master  
 ```
 Now you need to set some environment variables to instruct your Heroku app how to access your S3 Bucket. You set environment variables with the "heroku config:set" command:
