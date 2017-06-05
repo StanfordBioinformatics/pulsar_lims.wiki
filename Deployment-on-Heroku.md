@@ -1,4 +1,5 @@
 #### Creating a Heroku App
+You'll need to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer. Once you have that, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku:
 ```
 >heroku create pulsar-encode  
 Creating ⬢ pulsar-encode... done
