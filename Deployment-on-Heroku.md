@@ -12,3 +12,7 @@ Use heroku addons:info postgresql-concave-14404 to check creation progress
 Use heroku addons:docs heroku-postgresql to view documentation  
 
 \>git push heroku master  
+
+Now you need to set some environment variables to instruct your Heroku app how to access your S3 Bucket. You set environment variables with the "heroku config:set" command:
+
+heroku config:set S3_BUCKET=your-bucket-name AWS_ACCESS_KEY_ID=access-key AWS_SECRET_ACCESS_KEY=secret-key
