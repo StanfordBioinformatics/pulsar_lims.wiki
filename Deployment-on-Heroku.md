@@ -1,4 +1,4 @@
->heroku create pulsar-encode
+\>heroku create pulsar-encode
 Creating ⬢ pulsar-encode... done
 
 >heroku addons:create heroku-postgresql:standard-0
