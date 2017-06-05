@@ -10,7 +10,9 @@ The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos
 
 The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting-dyno-type) in which your web application is the free type. This is too limiting, so go ahead and upgrade it. Below, we upgrade the dyno type to the next level up - the "hobby" type:
 
-```heroku dyno:type web=hobby```
+```
+heroku dyno:type web=hobby
+```
 
 #### Creating the Postgres database
 By default, Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
