@@ -4,7 +4,7 @@ You'll need to have the [Heroku CLI](https://devcenter.heroku.com/articles/herok
 >heroku create pulsar-encode  
 Creating ⬢ pulsar-encode... done
 ```
-Creating the app doesn't add your codebase yet. But it does create an empty git repository named "heroku", and you'll use this later to push your codebase to. 
+Creating the app doesn't add your codebase yet. But it does create an empty git repository named "heroku", and you'll use this later when you do add your codebase. 
 
 #### Creating the Postgres Database
 By default, Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
