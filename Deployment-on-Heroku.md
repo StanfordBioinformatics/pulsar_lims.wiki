@@ -54,5 +54,5 @@ You must have PostgreSQL locally installed for this to work.
 Now that you have a Postgres database, you now need to load the schema and any seed data you may have. 
 
 ```
-rake db:setup
+heroku run rake db:setup
 ```
