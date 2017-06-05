@@ -23,3 +23,23 @@ Now you need to set some environment variables to instruct your Heroku app how t
 You can inspect the environment variables that are set in production with the "heroku config" command. Included in that output will be some that you didn't explicitly set, one of which is DATABASE_URL. This was set automatically when you enabled the Postgres addon, and it instructs your app how where to find your database.
 
 The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, that runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
+
+Details on Postgres database can be acquired with the ```heroku pg:info``` command, i.e.:
+
+```
+>heroku pg:info
+=== DATABASE_URL
+Plan:               Standard 0
+Status:             Available
+Data Size:          7.2 MB
+Tables:             0
+PG Version:         9.6.3
+Connections:        2/120
+Fork/Follow:        Available
+Rollback:           earliest from 2017-06-05 00:37 UTC
+Created:            2017-06-05 00:35 UTC
+Region:             us
+Maintenance:        not required
+Maintenance window: Mondays 18:00 to 22:00 UTC
+Add-on:             postgresql-concave-14404 
+```
