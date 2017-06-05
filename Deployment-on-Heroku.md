@@ -43,3 +43,16 @@ Maintenance:        not required
 Maintenance window: Mondays 18:00 to 22:00 UTC
 Add-on:             postgresql-concave-14404 
 ```
+
+You can use the PostgreSQL interactive terminal with your database by using the following command:
+```
+heroku pg:psql
+```
+You must have PostgreSQL locally installed for this to work. 
+
+#Loading the Schema and Seed Data
+Now that you have a Postgres database, you now need to load the schema and any seed data you may have. 
+
+```
+rake db:setup
+```
