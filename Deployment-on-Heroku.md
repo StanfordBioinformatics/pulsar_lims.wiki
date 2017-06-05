@@ -15,4 +15,6 @@ Use heroku addons:docs heroku-postgresql to view documentation
 
 Now you need to set some environment variables to instruct your Heroku app how to access your S3 Bucket. You set environment variables with the "heroku config:set" command:
 
-heroku config:set S3_BUCKET=your-bucket-name AWS_ACCESS_KEY_ID=access-key AWS_SECRET_ACCESS_KEY=secret-key
+heroku config:set S3_BUCKET=your-bucket-name AWS_ACCESS_KEY_ID=access-key AWS_SECRET_ACCESS_KEY=secret-key  
+
+You can inspect the environment variables that are set in production with the "heroku config" command. Included in that output will be some that you didn't explicitly set, one of which is DATABASE_URL. This was set when you enabled the Postgres addon, and it instructs your app how where to find your database.
