@@ -62,14 +62,14 @@ heroku pg:psql
 ```
 You must have PostgreSQL locally installed for this to work. 
 
-### Loading the schema and seed data
+#### Loading the schema and seed data
 Now that you have a Postgres database, you now need to load the schema and any seed data you may have. 
 
 ```
 heroku run rake db:setup
 ```
 
-### Opening your web app
+#### Opening your web app
 ```
 heroku open
 ```
