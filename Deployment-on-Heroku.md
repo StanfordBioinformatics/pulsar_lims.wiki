@@ -1,7 +1,13 @@
+## Creating a Heroku App
 ```
 >heroku create pulsar-encode  
 Creating ⬢ pulsar-encode... done
+```
 
+### Creating the Postgres Database
+By default, Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
+
+``` 
 >heroku addons:create heroku-postgresql:standard-0  
 Creating heroku-postgresql:standard-0 on ⬢ pulsar-encode... $50/month  
 The database should be available in 3-5 minutes.  
