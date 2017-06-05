@@ -4,7 +4,13 @@ You'll need to have the [Heroku CLI](https://devcenter.heroku.com/articles/herok
 >heroku create pulsar-encode  
 Creating ⬢ pulsar-encode... done
 ```
-Creating the app doesn't add your codebase yet. But it does create an empty git repository named "heroku", and you'll use this later when you do add your codebase. 
+Creating the app doesn't add your codebase yet. But it does create an empty git repository named "heroku", and you'll use this later when you do add your codebase.
+
+The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, that runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
+
+The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting-dyno-type) in which your web application is the free type. This is too limiting, so go ahead and upgrade it. Below, we upgrade the dyno type to the next level up - the "hobby" type:
+
+```heroku dyno:type web=hobby```
 
 #### Creating the Postgres database
 By default, Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
@@ -33,8 +39,6 @@ Now you need to set some environment variables to instruct your Heroku app how t
 ```
 
 You can inspect the environment variables that are set in production with the "heroku config" command. Included in that output will be some that you didn't explicitly set, one of which is DATABASE_URL. This was set automatically when you enabled the Postgres addon, and it instructs your app where to find your database.
-
-The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, that runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
 Details on Postgres database can be acquired with the ```heroku pg:info``` command, i.e.:
 
