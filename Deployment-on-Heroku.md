@@ -27,7 +27,7 @@ heroku dyno:type web=hobby
 ```
 
 #### Creating the Postgres database
-By default, Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
+New Rails apps on Heroku will get a default, free Postgres add-on. There are many different Postgre [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up: 
 
 ``` 
 >heroku addons:create heroku-postgresql:standard-0  
