@@ -5,7 +5,7 @@ git clone https://github.com/nathankw/pulsar_lims.git
 ```
 Make sure to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer. 
 
-This repos contains a [Procfile](https://devcenter.heroku.com/articles/ruby-default-web-server) in the top-level folder of the repository. Heroku looks for a Procfile in the app's root directory to determine what type of web server to use and how to start it up. If no Procfile is present, then the default web server used will be WEBrick, and you don't want that - it's a single-threaded process and can thus only handle one request at a time.  Pulsar LIMS is configured to use the Puma web server by default, as it contains this in its Procfile:
+This repo contains a [Procfile](https://devcenter.heroku.com/articles/ruby-default-web-server) in the top-level folder of the repo. Heroku looks for a Procfile in the app's root directory to determine what type of web server to use and how to start it up. If no Procfile is present, then the default web server used will be WEBrick, and you don't want that - it's a single-threaded process and can thus only handle one request at a time.  Pulsar LIMS is configured to use the Puma web server by default, as it contains this in its Procfile:
 ```web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}```
 
 Once you have that, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku:
@@ -14,7 +14,7 @@ Once you have that, in your terminal, navigate to the top level directory that c
 Creating ⬢ pulsar-encode... done
 ```
  
-Creating the app doesn't add your codebase yet. But it does create an empty git repository named "heroku", and you'll use this later when you do add your codebase.
+Creating the app doesn't add your codebase yet. But it does create an empty git repo named "heroku", and you'll use this later when you do add your codebase.
 
 The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, that runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
@@ -39,7 +39,7 @@ Use heroku addons:info postgresql-concave-14404 to check creation progress
 Use heroku addons:docs heroku-postgresql to view documentation  
 ```
 #### Adding your source code
-If your codebase isn't yet in a git repository, you'll want to establish that first. Next, run the following command to push your codebase from the git repository that you've been using to the one that Heroku just created for you when you created the app:
+If your codebase isn't yet in a git repo, you'll want to establish that first. Next, run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
 ```
 >git push heroku master  
 ```
