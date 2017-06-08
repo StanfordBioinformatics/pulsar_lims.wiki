@@ -18,7 +18,7 @@ Creating ⬢ pulsar-encode... done
  
 Creating the app doesn't add your codebase yet. But it does create an empty git repo named "heroku", and you'll use this later when you do add your codebase.
 
-The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, that runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
+The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, which runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
 The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting-dyno-type) in which your web application is the free type. This is too limiting, so go ahead and upgrade it. Below, we upgrade the dyno type to the next level up - the "hobby" type:
 
