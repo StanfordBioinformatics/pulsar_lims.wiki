@@ -1,6 +1,8 @@
 #### Creating a Heroku app
 You'll need to make sure to have the most recent version of this codebase cloned on your local workstation.  
-    git clone https://github.com/nathankw/pulsar_lims.git
+```
+git clone https://github.com/nathankw/pulsar_lims.git
+```
 You'll need to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer. Install that, then create a Procfile in th Once you have that, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku:
 ```
 >heroku create pulsar-encode  
