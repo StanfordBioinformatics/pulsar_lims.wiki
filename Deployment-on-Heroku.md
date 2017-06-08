@@ -41,7 +41,7 @@ Use heroku addons:info postgresql-concave-14404 to check creation progress
 Use heroku addons:docs heroku-postgresql to view documentation  
 ```
 #### Adding your source code
-If your codebase isn't yet in a git repo, you'll want to establish that first. Next, run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
+Run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
 ```
 >git push heroku master  
 ```
