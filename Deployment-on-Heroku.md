@@ -3,7 +3,12 @@ You'll need to make sure to have the most recent version of this codebase cloned
 ```
 git clone https://github.com/nathankw/pulsar_lims.git
 ```
-You'll need to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer. Install that, then create a Procfile in th Once you have that, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku:
+Make sure to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer. 
+
+This repos contains a [Procfile](https://devcenter.heroku.com/articles/ruby-default-web-server) in the top-level folder of the repository. Heroku looks for a Procfile in the app's root directory to determine what type of web server to use and how to start it up. If no Procfile is present, then the default web server used will be WEBrick, and you don't want that.  Pulsar LIMS is configured to use the Puma web server by default, as it contains this in its Procfile:
+```web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}```
+
+Once you have that, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku:
 ```
 >heroku create pulsar-encode  
 Creating ⬢ pulsar-encode... done
