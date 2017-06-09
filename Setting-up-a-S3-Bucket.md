@@ -7,4 +7,4 @@ In Pulsar, when a user uploads a given file, whether that be a protocol document
     3. Configure your bucket  
 
 ### Create an Amazon IAM root user
-AWS recommends creating Identity and Access Management (IAM) users for managing access to AWS resources. They are more secure than using your direct AWS login credentials, as you can delegate with fine detail the specific privileges each IAM user is to possess.  Pulsar will use the AWS Access Key and AWS Secret Access Key of an IAM user to both upload files to and read files from your dedicated S3 bucket.      
+AWS recommends creating Identity and Access Management (IAM) users for managing access to AWS resources. They are more secure compared to handing over your direct AWS login credentials to clients, as you can delegate with fine detail the specific privileges each IAM user is to possess.  Pulsar will use the AWS Access Key and AWS Secret Access Key of an IAM user to both upload files to and read files from your dedicated S3 bucket.      
