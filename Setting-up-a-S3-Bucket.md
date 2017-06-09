@@ -19,4 +19,6 @@ Details instructions at http://docs.aws.amazon.com/IAM/latest/UserGuide/getting-
 While signed into the AWS IAM Console as the admin IAM user you created in the section above, create a new user that Pulsar can use to access the S3 bucket that you'll create later. Name that user as you see fit. Here that user will be referred to as pulsar. 
 
 ### Create AWS S3 Bucket
-While signed into the AWS IAM Console as the admin IAM user, follow these [instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) to create an S3 bucket. When selecting the "Region", you should choose the same region that Pulsar is deployed in or will be deployed in (if deployed also on AWS). 
+While signed into the AWS IAM Console as the admin IAM user, follow these [instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) to create an S3 bucket. When selecting the "Region", you should choose the same region that Pulsar is deployed in or will be deployed in (if deployed also on AWS). Name it something meaningful, i.e. pulsar-assets. 
+
+#### Attach a bucket policy
