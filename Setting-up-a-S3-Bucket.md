@@ -43,7 +43,7 @@ Now you'll configure the bucket you just created to accept read and write action
             "Sid": "object",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "**arn:aws:iam::167194893449:user/pulsar**"
+                "AWS": **"arn:aws:iam::167194893449:user/pulsar"**
             },
             "Action": [
                 "s3:GetObject",
