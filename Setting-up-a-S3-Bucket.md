@@ -22,7 +22,7 @@ While signed into the AWS IAM Console as the admin IAM user you created in the s
 While signed into the AWS IAM Console as the admin IAM user, follow these [instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) to create an S3 bucket. When selecting the "Region", you should choose the same region that Pulsar is deployed in or will be deployed in (if deployed also on AWS). Name it something meaningful, i.e. pulsar-assets. 
 
 #### Attach a bucket policy
-Click on the bucket you just created, select the "Permissions" tab, select the "Bucket Policy" tab, then paste in the following bucket policy:
+Now you'll configure the bucket you just created to accept read and write actions carried out by the specified IAM User you created for Pulsar. Click on the bucket you just created, select the "Permissions" tab, select the "Bucket Policy" tab, then paste in the following bucket policy:
 ```
 {
     "Version": "2012-10-17",
@@ -57,6 +57,6 @@ Click on the bucket you just created, select the "Permissions" tab, select the "
     ]
 }
 ```
-This configures the bucket to accept the specified actions as performed by the specified IAM User (pulsar) in this case. 
+You'll need to make a few updates here. The Amazon Resource Names (ARNs) highlighted in yellow need to be updated to reflect what they are for your resources. 
 
 #### CORS configuration
