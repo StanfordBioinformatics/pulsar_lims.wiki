@@ -5,3 +5,6 @@ In Pulsar, when a user uploads a given file, whether that be a protocol document
     1. Create an Amazon IAM root user  
     2. Create an S3 bucket  
     3. Configure your bucket  
+
+### Create an Amazon IAM root user
+AWS recommends creating Identity and Access Management (IAM) users for managing access to AWS resources. They are more secure than using your direct AWS login credentials, as you can delegate with fine detail the specific privileges each IAM user is to possess.     
