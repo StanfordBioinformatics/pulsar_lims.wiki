@@ -10,4 +10,7 @@ In Pulsar, when a user uploads a given file, whether that be a protocol document
 AWS recommends creating Identity and Access Management ([IAM](https://aws.amazon.com/iam/)), users for managing access to AWS resources. They are more secure compared to handing over your direct AWS account credentials to clients, as you can delegate with fine detail the specific privileges each IAM user is to possess.  Pulsar will use the AWS Access Key ID and AWS Secret Access Key of an IAM user to both upload files to and read files from your dedicated S3 bucket. 
 
 #### Create an IAM User with Administrative Privileges
-Create an IAM user for yourself when working in the AWS Management Console, and give this user administrative privileges. You'll use this user to create other IAM users (i.e. one for Pulsar to use), create an S3 bucket, and set user and bucket policies.   
+Log into your AWS account and create an IAM user for yourself when working in the AWS Management Console, and give this user administrative privileges. You'll use this user to create other IAM users (i.e. one for Pulsar to use), create an S3 bucket, and set user and bucket policies. You should create a group (i.e. "Admins") and add this new user to the group. Using a group is convenient here because there may be other admins (now or in the future) that may need to be added to the group, and you can attach an administrative policy to the group that each user in the group will inherit. 
+
+Once you have an admins group with your admin IAM user in it, attach the AdministratorAccess policy to the group if you have not done so yet. Next, logout and then log back in with your admin IAM user account. 
+ 
