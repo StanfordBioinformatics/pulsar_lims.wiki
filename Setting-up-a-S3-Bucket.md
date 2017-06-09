@@ -37,13 +37,13 @@ Now you'll configure the bucket you just created to accept read and write action
                 "s3:GetBucketLocation",
                 "s3:ListBucket"
             ],
-            "Resource": "**arn:aws:s3:::pulsar-encode-assets**"
+            "Resource": "arn:aws:s3:::pulsar-encode-assets"
         },
         {
             "Sid": "object",
             "Effect": "Allow",
             "Principal": {
-                "AWS": **"arn:aws:iam::167194893449:user/pulsar"**
+                "AWS": "arn:aws:iam::167194893449:user/pulsar"
             },
             "Action": [
                 "s3:GetObject",
