@@ -31,19 +31,19 @@ Now you'll configure the bucket you just created to accept read and write action
             "Sid": "bucket",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::167194893449:user/pulsarencode"
+                "AWS": "**arn:aws:iam::167194893449:user/pulsarencode**"
             },
             "Action": [
                 "s3:GetBucketLocation",
                 "s3:ListBucket"
             ],
-            "Resource": "arn:aws:s3:::pulsar-encode-assets"
+            "Resource": "**arn:aws:s3:::pulsar-encode-assets**"
         },
         {
             "Sid": "object",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::167194893449:user/pulsar"
+                "AWS": "**arn:aws:iam::167194893449:user/pulsar**"
             },
             "Action": [
                 "s3:GetObject",
@@ -57,6 +57,6 @@ Now you'll configure the bucket you just created to accept read and write action
     ]
 }
 ```
-You'll need to make a few updates here. The Amazon Resource Names (ARNs) highlighted in yellow need to be updated to reflect what they are for your resources. 
+You'll need to make a few updates this policy. The Amazon Resource Names (ARNs) highlighted in yellow need to be updated to reflect what they are for your resources. 
 
 #### CORS configuration
