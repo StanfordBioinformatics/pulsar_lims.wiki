@@ -52,7 +52,7 @@ Click on the bucket you just created, select the "Permissions" tab, select the "
                 "s3:GetObjectAcl",
                 "s3:PutObjectAcl"
             ],
-            "Resource": "arn:aws:s3:::pulsar-encode-assets/*"
+            "Resource": "arn:aws:s3:::pulsar-assets/*"
         }
     ]
 }
