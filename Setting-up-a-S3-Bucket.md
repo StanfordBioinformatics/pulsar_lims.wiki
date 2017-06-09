@@ -22,3 +22,40 @@ While signed into the AWS IAM Console as the admin IAM user you created in the s
 While signed into the AWS IAM Console as the admin IAM user, follow these [instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) to create an S3 bucket. When selecting the "Region", you should choose the same region that Pulsar is deployed in or will be deployed in (if deployed also on AWS). Name it something meaningful, i.e. pulsar-assets. 
 
 #### Attach a bucket policy
+Add the following bucket policy to pulsar-assets:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "bucket",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::167194893449:user/pulsarencode"
+            },
+            "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListBucket"
+            ],
+            "Resource": "arn:aws:s3:::pulsar-encode-assets"
+        },
+        {
+            "Sid": "object",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::167194893449:user/pulsarencode"
+            },
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:GetObjectAcl",
+                "s3:PutObjectAcl"
+            ],
+            "Resource": "arn:aws:s3:::pulsar-encode-assets/*"
+        }
+    ]
+}
+```
+ 
+#### CORS configuration
