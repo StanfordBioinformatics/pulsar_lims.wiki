@@ -60,3 +60,4 @@ Now you'll configure the bucket you just created to accept read and write action
 If you used a different name for your bucket, then you'll need to substitute the two occurrences of "pulsar-assets" with your bucket name. Also, you'll have to modify the Amazon Resource Name (ARN) for the pulsar user you created. Change the two occurrences of "arn:aws:iam::167194893449:user/pulsar" above to your user's ARN. You can find out what your ARN is by navigating back to the AWS IAM Console, selecting Users, then selecting your pulsar user.  
 
 #### CORS configuration
+Now that you have an S3 bucket and bucket policy set, there is one more thing you need to do before you Pulsar app can access the bucket, and that is to [configure Cross-origin Resource Sharing](http://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) (CORS) on your bucket.  
