@@ -31,13 +31,13 @@ Now you'll configure the bucket you just created to accept read and write action
             "Sid": "bucket",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "**arn:aws:iam::167194893449:user/pulsarencode**"
+                "AWS": "arn:aws:iam::167194893449:user/pulsar"
             },
             "Action": [
                 "s3:GetBucketLocation",
                 "s3:ListBucket"
             ],
-            "Resource": "arn:aws:s3:::pulsar-encode-assets"
+            "Resource": "arn:aws:s3:::pulsar-assets"
         },
         {
             "Sid": "object",
@@ -57,6 +57,6 @@ Now you'll configure the bucket you just created to accept read and write action
     ]
 }
 ```
-You'll need to make a few updates this policy. The Amazon Resource Names (ARNs) highlighted in yellow need to be updated to reflect what they are for your resources. 
+If you used a different name for your bucket, then you'll need to substitute the two occurrences of "pulsar-assets" with your bucket name. Also, you'll have to modify the Amazon Resource Name (ARN) for the pulsar user you created. Change the two occurrences of "arn:aws:iam::167194893449:user/pulsar" above to your user's ARN. You can find out what your ARN is by navigating back to the AWS IAM Console, selecting Users, then selecting your pulsar user.  
 
 #### CORS configuration
