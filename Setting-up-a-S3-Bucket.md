@@ -16,10 +16,10 @@ Once you have an admins group with your admin IAM user in it, attach the Adminis
 Details instructions at http://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html.
 
 #### Create an IAM User for Pulsar
-While signed into the AWS IAM Console as the admin IAM user you created in the section above, create a new user that Pulsar can use to access the S3 bucket that you'll create later. Name that user as you see fit. Here that user will be referred to as pulsar. 
+While signed into the AWS IAM Console as the admin IAM user you created in the section above, create a new user that Pulsar can use to access the S3 bucket that you'll create later. Name that user as you see fit, i.e. after your app's name is will work. Here we'll refer to that IAM user as pulsar-astro.  
 
 ### Create AWS S3 Bucket
-While signed into the AWS IAM Console as the admin IAM user, follow these [instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) to create an S3 bucket. When selecting the "Region", you should choose the same region that Pulsar is deployed in or will be deployed in (if deployed also on AWS). Name it something meaningful, i.e. pulsar-assets. 
+While signed into the AWS IAM Console as the admin IAM user, follow these [instructions](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) to create an S3 bucket. When selecting the "Region", you should choose the same region that Pulsar is deployed in or will be deployed in (if deployed also on AWS). Here we'll name if after our app and suffix it with "-assets": pulsar-astro-assets. 
 
 #### Attach a bucket policy
 Now you'll configure the bucket you just created to accept read and write actions carried out by the specified IAM User you created for Pulsar. Click on the bucket you just created, select the "Permissions" tab, select the "Bucket Policy" tab, then paste in the following bucket policy:
@@ -31,19 +31,19 @@ Now you'll configure the bucket you just created to accept read and write action
             "Sid": "bucket",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::167194893449:user/pulsar"
+                "AWS": "arn:aws:iam::167194893449:user/pulsar-astro"
             },
             "Action": [
                 "s3:GetBucketLocation",
                 "s3:ListBucket"
             ],
-            "Resource": "arn:aws:s3:::pulsar-assets"
+            "Resource": "arn:aws:s3:::pulsar-astro-assets"
         },
         {
             "Sid": "object",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::167194893449:user/pulsar"
+                "AWS": "arn:aws:iam::167194893449:user/pulsar-astro"
             },
             "Action": [
                 "s3:GetObject",
@@ -52,12 +52,12 @@ Now you'll configure the bucket you just created to accept read and write action
                 "s3:GetObjectAcl",
                 "s3:PutObjectAcl"
             ],
-            "Resource": "arn:aws:s3:::pulsar-assets/*"
+            "Resource": "arn:aws:s3:::pulsar-astro-assets/*"
         }
     ]
 }
 ```
-If you used a different name for your bucket, then you'll need to substitute the two occurrences of "pulsar-assets" with your bucket name. Also, you'll have to modify the Amazon Resource Name (ARN) for the pulsar user you created. Change the two occurrences of "arn:aws:iam::167194893449:user/pulsar" above to your user's ARN. You can find out what your ARN is by navigating back to the AWS IAM Console, selecting Users, then selecting your pulsar user.  
+If you used a different name for your bucket, then you'll need to substitute the two occurrences of "pulsar-astro-assets" with your bucket name. Also, you'll have to modify the Amazon Resource Name (ARN) for the pulsar user you created. Change the two occurrences of "arn:aws:iam::167194893449:user/pulsar-astro" above to your user's ARN. You can find out what your ARN is by navigating back to the AWS IAM Console, selecting Users, then selecting your pulsar user.  
 
 #### CORS configuration
 Now that you have an S3 bucket and bucket policy set, there is one more thing you need to do before your Pulsar app can access the bucket, and that is to [configure Cross-origin Resource Sharing](http://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) (CORS) on your bucket. By default, web browsers prevent a web application from making requests for resources that reside outside of the web application's domain. This is a good thing. For example, this prevents an (unknowingly) malicious application you may be signed into from making JavaScript requests to other web applications you may be signed into, such as an online banking application. This can be relaxed through CORS. CORS allows for you to specify which resources in a particular web application are allowed to be accessed, how they can be accessed, and the domains that can access them. If we configure our S3 bucket using CORS to allow read and write operations from our Pulsar application, then web browsers will no longer block such traffic. 
@@ -68,7 +68,7 @@ In the AWS Management Console, navigate to your bucket, select the "Permissions"
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
 <CORSRule>
     <AllowedOrigin>http://localhost:5000</AllowedOrigin>
-    <AllowedOrigin>https://pulsar-encode.herokuapp.com</AllowedOrigin>
+    <AllowedOrigin>https://pulsar-astro.herokuapp.com</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
     <AllowedMethod>PUT</AllowedMethod>
     <AllowedMethod>POST</AllowedMethod>
