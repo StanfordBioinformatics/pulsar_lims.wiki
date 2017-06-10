@@ -8,7 +8,7 @@ In Pulsar LIMS, when a user uploads a given file, whether that be a protocol doc
     2. Create an S3 bucket  
     3. Configure your bucket  
 
-### Create AWS IAM Users
+### Create IAM Users
 AWS recommends creating Identity and Access Management ([IAM](https://aws.amazon.com/iam/)), users for managing access to AWS resources. They are more secure compared to handing over your direct AWS account credentials to clients, as you can delegate with fine detail the specific privileges each IAM user is to possess.  Pulsar will use the AWS Access Key ID and AWS Secret Access Key of an IAM user to both upload files to and read files from your dedicated S3 bucket.
 
 #### Create an IAM admin group and IAM user with administrative privileges
