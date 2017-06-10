@@ -62,12 +62,11 @@ If you used a different name for your bucket, then you'll need to substitute the
 #### CORS configuration
 Now that you have an S3 bucket and bucket policy set, there is one more thing you need to do before your Pulsar app can access the bucket, and that is to [configure Cross-origin Resource Sharing](http://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) (CORS) on your bucket. By default, web browsers prevent a web application from making requests for resources that reside outside of the web application's domain. This is a good thing. For example, this prevents an (unknowingly) malicious application you may be signed into from making JavaScript requests to other web applications you may be signed into, such as an online banking application. This can be relaxed through CORS. CORS allows for you to specify which resources in a particular web application are allowed to be accessed, how they can be accessed, and the domains that can access them. If we configure our S3 bucket using CORS to allow read and write operations from our Pulsar application, then web browsers will no longer block such traffic. 
 
-In the AWS Management Console, navigate to your bucket, select the "Permissions" tab, select "CORS configuration" tab, then paste in the following:
+In the AWS Management Console, navigate to your bucket, select the "Permissions" tab, select the "CORS configuration" tab, then paste in the following:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
 <CORSRule>
-    <AllowedOrigin>http://localhost:3000</AllowedOrigin>
     <AllowedOrigin>http://localhost:5000</AllowedOrigin>
     <AllowedOrigin>https://pulsar-encode.herokuapp.com</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
