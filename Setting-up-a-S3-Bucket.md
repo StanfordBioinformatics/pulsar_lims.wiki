@@ -79,3 +79,7 @@ In the AWS Management Console, navigate to your bucket, select the "Permissions"
 </CORSRule>
 </CORSConfiguration>
 ```
+
+Origin http://localhost:5000 is allowed because you'll want to probably run pulsar-astro locally for testing purposes, hence localhost. Port 5000 is specified since that is the default port used by the Puma web server that Pulsar is configured to use in both development and production environments. 
+
+The second allowed origin https://pulsar-astro.herokuapp.com is the URL of your deployed pulsar-astro application. 
