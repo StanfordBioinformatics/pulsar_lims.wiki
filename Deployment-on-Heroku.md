@@ -101,3 +101,11 @@ We'll add the starter plan (see plan details [here](https://elements.heroku.com/
 ```
 heroku addons:create mailgun:starter
 ```
++This will automatically set up several MAILGUN_* environment variables, including
++MAILGUN_API_KEY
++MAILGUN_DOMAIN
++MAILGUN_PUBLIC_KEY
++MAILGUN_SMTP_LOGIN
++MAILGUN_SMTP_PASSWORD
++MAILGUN_SMTP_PORT
++MAILGUN_SMTP_SERVER     
