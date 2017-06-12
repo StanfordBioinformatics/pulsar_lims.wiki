@@ -24,5 +24,6 @@ You'll be editing the config/environments/production.rb and config/environments/
     host: host
     }
 ```
-
-Next, do the same for development.rb, with one change: Update the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```
+Notice the MAILGUN_* environment variables. When adding the Heroku Mailgun addon as described here, these environment variables are automatically set, so all you need to do is refer to them as done here.   
+  
+Next, do the same for development.rb, with one change: Update the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```.
