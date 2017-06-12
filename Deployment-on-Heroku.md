@@ -94,20 +94,4 @@ heroku open
 ```
 
 ### Email support
-Heroku uses email verification when a new user signs up. Heroku hosts several mail service addons. Pulsar expects the Mailgun addon by default to be present. Using a different one is a matter of changing some configuration variables.
-
-####  Adding Mailgun
-We'll add the starter plan (see plan details [here](https://elements.heroku.com/addons/mailgun)), which is free.
-```
-heroku addons:create mailgun:starter
-```
-This will automatically set up several MAILGUN_* environment variables, including  
-+ MAILGUN_API_KEY
-+ MAILGUN_DOMAIN
-+ MAILGUN_PUBLIC_KEY
-+ MAILGUN_SMTP_LOGIN
-+ MAILGUN_SMTP_PASSWORD
-+ MAILGUN_SMTP_PORT
-+ MAILGUN_SMTP_SERVER     
-
-ActionMailer, the part of Rails that configures the emailing, already is setup to use these very ones. For a deeper dive into the configuration settings, see [this](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-mail-with-Mailgun) wiki page. 
+Pulsar uses email verification when new users signup. Pulsar expects the Mailgun addon to be used. Using a different one is a matter of changing some configuration variables. Follow along [here](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-mail-with-Mailgun) to get setup with email support. 
