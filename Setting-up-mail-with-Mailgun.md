@@ -19,7 +19,8 @@ This will automatically set up several MAILGUN_* environment variables, includin
 + MAILGUN_SMTP_PORT
 + MAILGUN_SMTP_SERVER     
 
-ActionMailer, the layer of Rails that wraps around email logic, already is setup to use these very ones. 
+ActionMailer, the layer of Rails that wraps around email logic, already is setup to use these very ones. Before your application can start sending out emails, however, you'll need to update a couple of configuration lines.
+ 
 ### A closer look at email configuration in Pulsar
 
 ActionMailer has been configured to use Mailgun in both production and development enviornments via settings in the files config/environments/production.rb and config/environments/development.rb. This is where we let ActionMailer know how to send an email by employing the environment variables that Heroku automatically sets for Mailgun when added, as listed earlier.  In production.rb, the relevant code block is:
@@ -43,7 +44,7 @@ ActionMailer has been configured to use Mailgun in both production and developme
     host: host
     }
 ```   
-The relevant configuration in development.rb is the same, with the exception of the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```.  This setting is appropriate if you working in your development environment locally. The port is set to 5000 since Pulsar is set up to use the Puma web server in both production and development environments. 
+The first change to make is related to the _host_ setting. Change the definition of host to be equal to the domain name of your Heroku application by changing the part that says "pulsar-encode" to whatever app name you chose on Heroku. CThe relevant configuration in development.rb is the same, with the exception of the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```.  This setting is appropriate if you working in your development environment locally. The port is set to 5000 since Pulsar is set up to use the Puma web server in both production and development environments. 
 
 ### Emails may or may not send in development mode
 If your Mailgun plan is the _Starter_ one, then you only get one domain you can send emails from (see Mailgun plan details [here](https://elements.heroku.com/addons/mailgun)). That domain was set to the root URL of your Heroku app when you added Mailgun. Thus, you won't be able to send emails using Mailgun when running the development since the domain is now set to localhost. Two suggestions you can use to get around that:
