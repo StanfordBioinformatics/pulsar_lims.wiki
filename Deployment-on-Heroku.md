@@ -93,4 +93,11 @@ heroku run rake db:setup
 heroku open
 ```
 
-### Adding
+### Email support
+Heroku uses email verification when a new user signs up. Heroku hosts several mail service addons. Pulsar expects the Mailgun addon by default to be present. Using a different one is a matter of changing some configuration variables.
+
+####  Adding Mailgun
+We'll add the starter plan (see plan details [here](https://elements.heroku.com/addons/mailgun)), which is free.
+```
+heroku addons:create mailgun:starter
+```
