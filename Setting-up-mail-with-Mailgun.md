@@ -6,6 +6,22 @@ In order for an email to actually be sent out though, one must specify a mail se
 ## Adding the Mailgun configuration
 You'll be editing the config/environments/production.rb and config/environments/development.rb files. This is where we let ActionMailer know how to send an email, such as the email service server, port, API credentials, etc. Go ahead and open up production.rb and insert the following at the top, but after the line that reads ```Pulsar::Application.configure do```:
 
+###  Adding Mailgun
+We'll add the starter plan (see plan details [here](https://elements.heroku.com/addons/mailgun)), which is free.
+```
+heroku addons:create mailgun:starter
+```
+This will automatically set up several MAILGUN_* environment variables, including  
++ MAILGUN_API_KEY
++ MAILGUN_DOMAIN
++ MAILGUN_PUBLIC_KEY
++ MAILGUN_SMTP_LOGIN
++ MAILGUN_SMTP_PASSWORD
++ MAILGUN_SMTP_PORT
++ MAILGUN_SMTP_SERVER     
+
+ActionMailer, the part of Rails that configures the emailing, already is setup to use these very ones. For a deeper dive into the configuration settings, see [this](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-mail-with-Mailgun) wiki page. Also, 
+
 ```
     ActionMailer::Base.delivery_method = :smtp
 
