@@ -1,3 +1,26 @@
+## Summary 
 Pulsar uses email to send new users a confirmation token before their account can be activated. The Devise Rails engine handles all of this for us behind the scenes since the "confirmable" module from Devise is in use. Devise is a modular Rails engine (installed as a gem), meaning that it contains its own controllers and views. When building an app that uses devise, the developer picks and chooses which modules to incorporate, and "confirmable" is one of them used within Pulsar.
 
-In order for an email to actually be sent out, one must specify a mail service to use. Puslar is configured to use Mailgun, which is also an addon on Heroku. 
+In order for an email to actually be sent out though, one must specify a mail service to use. Puslar is configured to use Mailgun in the production and development environments, and fortunately Heroku hosts Mailgun as an addon. 
+
+## Adding the Mailgun configuration
+You'll be editing the config/environments/production.rb and config/environments/development.rb files. This is where we let ActionMailer know how to send an email, such as the email service server, port, API credentials, etc. Go ahead and open up production.rb and insert the following at the top after 
+Pulsar::Application.configure do
+```
+    ActionMailer::Base.delivery_method = :smtp
+
+    host = "pulsar-encode.herokuapp.com"
+
+    ActionMailer::Base.smtp_settings = { 
+      port: ENV['MAILGUN_SMTP_PORT'],
+      address: ENV['MAILGUN_SMTP_SERVER'],
+      user_name: ENV['MAILGUN_SMTP_LOGIN'],
+      password: ENV['MAILGUN_SMTP_PASSWORD'],
+      domain: host,
+      authentication: :plain,
+    }   
+
+    config.action_mailer.default_url_options = { 
+    host: host
+    }
+```
