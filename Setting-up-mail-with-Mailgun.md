@@ -1,14 +1,12 @@
 ## Summary 
-Heroku uses email verification when a new user signs up. Heroku hosts several mail service addons. Pulsar expects the Mailgun addon by default to be present. Using a different one is a matter of changing some configuration variables.
-Pulsar uses email to send new users a confirmation token before their account can be activated. The Devise Rails engine handles all of this for us behind the scenes since the "confirmable" module from Devise is in use. Devise is a modular Rails engine (installed as a gem), meaning that it contains its own controllers and views. When building an app that uses devise, the developer picks and chooses which modules to incorporate, and "confirmable" is one of them used within Pulsar.
+Heroku uses email verification when a new user signs up. Heroku hosts several mail service addons. Pulsar expects the Mailgun addon by default to be in use, however, any other mail service addon can be preferentially selected, in which case some mailer configuration variables need to be changed.
 
-In order for an email to actually be sent out though, one must specify a mail service to use. Puslar is configured to use Mailgun in the production and development environments, and fortunately Heroku hosts Mailgun as an addon. 
+The [Devise](https://github.com/plataformatec/devise) Rails engine handles the logic to send out an email for us behind the scenes when a user signs up and verify new users, since the "confirmable" module from Devise is in use. Devise is a modular Rails engine (installed as a gem), meaning that it contains its own controllers and views. When building an app that uses devise, the developer picks and chooses which modules to incorporate, and "confirmable" is one of them used within Pulsar.
 
-## Adding the Mailgun configuration
-You'll be editing the config/environments/production.rb and config/environments/development.rb files. This is where we let ActionMailer know how to send an email, such as the email service server, port, API credentials, etc. Go ahead and open up production.rb and insert the following at the top, but after the line that reads ```Pulsar::Application.configure do```:
+In order for an email to actually be sent out though, one must specify a mail service to use. Puslar is configured to use [Mailgun](https://elements.heroku.com/addons/mailgun) in the production and development environments, which Heroku hosts as an addon. So the first thing to do is install the addon. 
 
-###  Adding Mailgun
-We'll add the starter plan (see plan details [here](https://elements.heroku.com/addons/mailgun)), which is free.
+### Installing the Mailgun addon
+We'll select the starter plan (see plan details [here](https://elements.heroku.com/addons/mailgun)), which is free.
 ```
 heroku addons:create mailgun:starter
 ```
@@ -21,7 +19,9 @@ This will automatically set up several MAILGUN_* environment variables, includin
 + MAILGUN_SMTP_PORT
 + MAILGUN_SMTP_SERVER     
 
-ActionMailer, the part of Rails that configures the emailing, already is setup to use these very ones. For a deeper dive into the configuration settings, see [this](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-mail-with-Mailgun) wiki page. Also, 
+ActionMailer, the part of Rails that configures the emailing process, already is setup to use these very ones. 
+### Adding the Mailgun configuration
+You'll be editing the config/environments/production.rb and config/environments/development.rb files. This is where we let ActionMailer know how to send an email, such as the email service server, port, API credentials, etc. Go ahead and open up production.rb and insert the following at the top, but after the line that reads ```Pulsar::Application.configure do```:
 
 ```
     ActionMailer::Base.delivery_method = :smtp
