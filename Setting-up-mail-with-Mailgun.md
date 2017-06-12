@@ -55,4 +55,4 @@ If your Mailgun plan is the _Starter_ one, then you only get one domain you can 
 <p><a href="http://localhost/users/confirmation?confirmation_token=xt1vbzoca_EnH2cKH_AZ">Confirm my account</a></p>
 ...
 ``` 
-Thus, when working locally in development you can look for the link in the development log file and copy and paste it into your browser. 
+Thus, when working locally in development you can look for the link in the development log file and copy and paste it into your web browser. 
