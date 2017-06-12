@@ -5,7 +5,8 @@ In order for an email to actually be sent out though, one must specify a mail se
 
 ## Adding the Mailgun configuration
 You'll be editing the config/environments/production.rb and config/environments/development.rb files. This is where we let ActionMailer know how to send an email, such as the email service server, port, API credentials, etc. Go ahead and open up production.rb and insert the following at the top after   
-Pulsar::Application.configure do
+```Pulsar::Application.configure do```  
+
 ```
     ActionMailer::Base.delivery_method = :smtp
 
