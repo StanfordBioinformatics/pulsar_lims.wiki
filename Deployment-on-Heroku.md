@@ -109,3 +109,5 @@ This will automatically set up several MAILGUN_* environment variables, includin
 + MAILGUN_SMTP_PASSWORD
 + MAILGUN_SMTP_PORT
 + MAILGUN_SMTP_SERVER     
+
+ActionMailer, the part of Rails that configures the emailing, already is setup to use these very ones. For a deeper dive into the configuration settings, see [this](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-mail-with-Mailgun) wiki page. 
