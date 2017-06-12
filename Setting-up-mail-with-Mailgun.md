@@ -30,8 +30,8 @@ Notice the MAILGUN_* environment variables. When adding the Heroku Mailgun addon
 Next, do the same for development.rb, with one change: Update the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```.  This setting is appropriate if you working in your development environment locally while using the Puma web server (running on port 5000 by default). 
 
 ### Emails may or may not send in development mode
-If your Mailgun plan is the _starter_ one, then you only get one domain you can send emails from (see Mailgun plan details [here](https://elements.heroku.com/addons/mailgun)). That domain was set to the root URL of your Heroku app when you added Mailgun. Thus, you won't be able to send emails using Mailgun when running the development since the domain is now set to localhost. Two suggestions you can use to get around that:
-1. Upgrade your Mailgun plan. Starting with the Basic plan you get the multiple domains per account perk.
+If your Mailgun plan is the _Starter_ one, then you only get one domain you can send emails from (see Mailgun plan details [here](https://elements.heroku.com/addons/mailgun)). That domain was set to the root URL of your Heroku app when you added Mailgun. Thus, you won't be able to send emails using Mailgun when running the development since the domain is now set to localhost. Two suggestions you can use to get around that:
+1. Upgrade your Mailgun plan. Starting with the _Basic_ plan you get the multiple domains per account perk.
 2. Live with the fact and parse the URL out of your development log file. Before an email is supposed to be sent out, ActionMailer logs its intentions to the log files. There, you'll find the confirmation link that was generated and would have been sent to the user. For example, in development.log you'll find something like  
 ```
 ...
