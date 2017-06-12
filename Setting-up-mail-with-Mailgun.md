@@ -25,4 +25,4 @@ You'll be editing the config/environments/production.rb and config/environments/
     }
 ```
 
-Next, do the same for development.rb, with one change: Update the line that reads ``host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```
+Next, do the same for development.rb, with one change: Update the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```
