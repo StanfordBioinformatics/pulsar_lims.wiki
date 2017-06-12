@@ -1,4 +1,4 @@
-#### Creating a Heroku app
+### Creating a Heroku app
 You'll need to make sure to have the most recent version of this codebase cloned on your local workstation.  
 ```
 git clone https://github.com/nathankw/pulsar_lims.git
@@ -26,7 +26,7 @@ The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting
 heroku dyno:type web=hobby
 ```
 
-#### Creating the Postgres database
+### Creating the Postgres database
 New Rails apps on Heroku get a default, free Postgres add-on on the first code push. There are many different Postgres [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up. This should be done before pushing any code to Heroku - with Rails apps on Heroku, all add-ons must be specified before the first release is created.
 
 ``` 
@@ -45,7 +45,7 @@ Run the following command to push your codebase from the git repo that you've be
 ```
 >git push heroku master  
 ```
-#### Setting up some environment variables
+### Setting up some environment variables
 Now you need to set some environment variables to instruct your Heroku app how to access your S3 Bucket. If you haven't [set up an S3 bucket](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-a-S3-Bucket) for Pulsar to use for uploading some static assets uploaded by users, then now is the time to do so.  
 You set environment variables with the "heroku config:set" command:
 
@@ -81,14 +81,16 @@ heroku pg:psql
 ```
 You must have PostgreSQL locally installed for this to work. 
 
-#### Loading the schema and seed data
+### Loading the schema and seed data
 Now that you have a Postgres database, you now need to load the schema and any seed data you may have. 
 
 ```
 heroku run rake db:setup
 ```
 
-#### Opening your web app
+### Opening your web app
 ```
 heroku open
 ```
+
+### Adding
