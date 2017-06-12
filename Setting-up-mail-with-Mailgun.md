@@ -28,3 +28,6 @@ You'll be editing the config/environments/production.rb and config/environments/
 Notice the MAILGUN_* environment variables. When adding the Heroku Mailgun addon as described here, these environment variables are automatically set, so all you need to do is refer to them as done here.   
   
 Next, do the same for development.rb, with one change: Update the line that reads ```host = "pulsar-encode.herokuapp.com"``` to be ```host = "localhost:5000"```.  This setting is appropriate if you working in your development environment locally while using the Puma web server (running on port 5000 by default). 
+
+### Emails may or may not send in development mode
+If your Mailgun plan is the _starter_ one, then you only get one domain you can send emails from (see Mailgun plan details [here](https://elements.heroku.com/addons/mailgun). That domain was set to the root URL of your Heroku app when you added Mailgun. Thus, you won't be able to send emails using Mailgun when running the development since the domain is now set to localhost. 
