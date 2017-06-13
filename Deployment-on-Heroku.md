@@ -62,14 +62,11 @@ Maintenance window: Mondays 18:00 to 22:00 UTC
 Add-on:             postgresql-concave-14404 
 ```
 #### PostgreSQL interactive terminal
-You can use the PostgreSQL interactive terminal with your database by using the following command:
+You can use the standard PostgreSQL interactive terminal, psql, with your database by using the following command:
 ```
 heroku pg:psql
 ```
 You must have PostgreSQL locally installed for this to work. 
-
-
-
 
 ### Adding your source code
 Run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
