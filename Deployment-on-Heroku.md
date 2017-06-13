@@ -40,7 +40,38 @@ postgresql-concave-14404 is being created in the background. The app will restar
 Use heroku addons:info postgresql-concave-14404 to check creation progress  
 Use heroku addons:docs heroku-postgresql to view documentation  
 ```
-#### Adding your source code
+
+#### Getting information about your Postgres database
+Details on Postgres database can be acquired with the ```heroku pg:info``` command, i.e.:
+
+```
+>heroku pg:info
+=== DATABASE_URL
+Plan:               Standard 0
+Status:             Available
+Data Size:          7.2 MB
+Tables:             0
+PG Version:         9.6.3
+Connections:        2/120
+Fork/Follow:        Available
+Rollback:           earliest from 2017-06-05 00:37 UTC
+Created:            2017-06-05 00:35 UTC
+Region:             us
+Maintenance:        not required
+Maintenance window: Mondays 18:00 to 22:00 UTC
+Add-on:             postgresql-concave-14404 
+```
+#### PostgreSQL interactive terminal
+You can use the PostgreSQL interactive terminal with your database by using the following command:
+```
+heroku pg:psql
+```
+You must have PostgreSQL locally installed for this to work. 
+
+
+
+
+### Adding your source code
 Run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
 ```
 >git push heroku master  
@@ -61,31 +92,6 @@ You need these in order to instruct your Heroku app how to access your S3 Bucket
 #### Inspecting environment variables
 You can inspect the environment variables that are set in production with the "heroku config" command. Included in that output will be some that you didn't explicitly set, one of which is DATABASE_URL. This was set automatically when you enabled the Postgres addon, and it instructs your app where to find your database.
 
-Details on Postgres database can be acquired with the ```heroku pg:info``` command, i.e.:
-
-```
->heroku pg:info
-=== DATABASE_URL
-Plan:               Standard 0
-Status:             Available
-Data Size:          7.2 MB
-Tables:             0
-PG Version:         9.6.3
-Connections:        2/120
-Fork/Follow:        Available
-Rollback:           earliest from 2017-06-05 00:37 UTC
-Created:            2017-06-05 00:35 UTC
-Region:             us
-Maintenance:        not required
-Maintenance window: Mondays 18:00 to 22:00 UTC
-Add-on:             postgresql-concave-14404 
-```
-
-You can use the PostgreSQL interactive terminal with your database by using the following command:
-```
-heroku pg:psql
-```
-You must have PostgreSQL locally installed for this to work. 
 
 ### Loading the schema and seed data
 Now that you have a Postgres database, you now need to load the schema and any seed data you may have. 
