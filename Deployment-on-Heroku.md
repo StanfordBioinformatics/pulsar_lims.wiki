@@ -45,9 +45,11 @@ Run the following command to push your codebase from the git repo that you've be
 ```
 >git push heroku master  
 ```
-### Setting up some environment variables
-Now you need to set some environment variables to instruct your Heroku app how to access your S3 Bucket. If you haven't [set up an S3 bucket](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-a-S3-Bucket) for Pulsar to use for uploading some static assets uploaded by users, then now is the time to do so.  
-You set environment variables with the "heroku config:set" command:
+### Setting up required environment variables
+Now you need to define some environment variables that Pulsar looks for. You set environment variables with the "heroku config:set" command. This will set the environment variables in your application running on Heroku. If you are testing your application by running it locally, see Run app locally with heroku, which includes details on how to setup your environment variables.
+
+#### S3 bucket environment variables
+ to instruct your Heroku app how to access your S3 Bucket. If you haven't [set up an S3 bucket](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-a-S3-Bucket) for Pulsar to use for uploading some static assets uploaded by users, then now is the time to do so.  
 
 ```
 >heroku config:set S3_BUCKET=bucket-name AWS_ACCESS_KEY_ID=access-key AWS_SECRET_ACCESS_KEY=secret-key  
