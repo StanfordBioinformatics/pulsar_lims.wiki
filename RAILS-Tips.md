@@ -17,3 +17,5 @@ The only part I have modified is the set of permitted parameters by adding more 
 :construct_tags_ids => []
 ```
 The thing to keep in mind when using array parameters is that you must write them all at the end of your parameter list, otherwise, during requests the controller will ignore them silently. 
+
+### How to set the current user when building/creating an association to an unpersisted model instance
