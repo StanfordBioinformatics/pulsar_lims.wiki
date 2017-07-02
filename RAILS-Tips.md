@@ -18,4 +18,16 @@ The only part I have modified is the set of permitted parameters by adding more 
 ```
 The thing to keep in mind when using array parameters is that you must write them all at the end of your parameter list, otherwise, during requests the controller will ignore them silently. 
 
-### How to set the current user when building/creating an association to an unpersisted model instance
+### How to set the current user when building/creating an association
+Image that we have an Author model and a Book model:
+```
+class Author < ActiveRecord::Base  
+  has_many :books, dependent: :destroy  
+  ...  
+
+class Book < ActiveRecord::Base
+  belongs_to :author 
+  ...
+```
+
+The current_user method from Devise is used in the controller to get the current user, which can then be set on any model instance that has a belongs_to relationship on the user model. 
