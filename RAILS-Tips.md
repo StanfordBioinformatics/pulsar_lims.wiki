@@ -128,7 +128,7 @@ We are simply adding back the wrapper lines that we removed from the *form* to t
 At this point, we have a Book *form* that we can embed in other model views, and we can set our own custom submit button on it. Next, we'll do an example of just that - embedding the Book *form* partial into the *show* view of an Author. 
 
 #### Embedding the Book *form* partial in the *show* view of an Author
-We want an Add Book button that, when clicked, will result in a Book form that appears on the Author *show* view (i.e. via jQuery). We won't cover the jQuery logic here, as that's a separate topic on it's own. What we'll demonstrate is the HTML code to render the Biosample *form* partial. 
+We want an Add Book button that, when clicked, will result in a Book form that appears on the Author *show* view (i.e. via jQuery). The action that the button posts to should be a custom one defined in the Author controller. This custom action should set the ```@biosample``` instance variable, as we will reference this in the Author's *show* view. We won't cover the jQuery logic here, as that's a separate topic on it's own. What we'll demonstrate is the HTML code to render the Biosample *form* partial. 
 
 The HTML that you'll want to insert upon a click of the user on the Add Book button is shown below:
 
@@ -140,12 +140,9 @@ The HTML that you'll want to insert upon a click of the user on the Add Book but
   <div class="form-actions">
     <%= f.button :submit, "Create Book", class: "btn-primary" %>
   </div></br>
-  <% if not @book.errors.any? %>
-    <!-- Don't show toggle-up button if user is form was already submitted with errors. -->
-    <button style="position: absolute; right: 0; bottom: 0;" class="scs-toggle-up-book-form" type="button" class="btn btn-link"><%= fa_icon("toggle-up lg") %></button>
-  <% end %>
 <% end %>
 ```
+As you can see, we followed the same principle to render the Book *form* partial as we did in the Books *new* and *edit* views by wrapping the Book's *form* partial with a form element and adding a submit button at the end. The difference here is that the form element is for an Author instance, not a Book instance. Additionally, the submit button is tied to the Author instance as well. Thus, we this HTML form will post to the Author controller.  
 
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
