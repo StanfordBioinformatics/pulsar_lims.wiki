@@ -1,7 +1,7 @@
 Tips
 
 1. [How to specify array parameters in the controller](#how-to-specify-array-parameters-in-the-controller)
-2. [How to set the current user of a new association](how-to-set-the-current-user-of-a-new-association)
+2. [How to set the current user of a new association](#how-to-set-the-current-user-of-a-new-association)
 3. [Event delegation](#event-delegation)
 4. [Editing application.js](#editing-applicationjs)
 
