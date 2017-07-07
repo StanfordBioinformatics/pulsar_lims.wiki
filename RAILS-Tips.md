@@ -51,8 +51,60 @@ With the *show* view of a given author page, we may have a button *Add Book*, an
   1. The new Book form that is embedded within the *show* view of an Author needs to post to a different controller action - one where we can set the redirect back to the Author *show* view.  
   2. This controller action needs to explicitly set the user on the associated book.
 
-Let's consider each part in turn. Since we don't want to be redirected to Book views after submitting the form, we can have the embedded Book form submit to the *update* action of the Author controller. We are updating the Author, afterall. To do this, we'll need to generate a wrapper form for the Author, and then use fields_for (or simple_fields_for if using the [Simple Form gem](https://github.com/plataformatec/simple_form) to specify the form fields for the Book.
+Let's consider each part in turn. Since we don't want to be redirected to Book views after submitting the form, we can set the form to post to the *update* action of the Author controller (we are updating the Author, afterall). To do this, we'll need to generate a wrapper form for the Author, and then use fields_for (or simple_fields_for if using the [Simple Form gem](https://github.com/plataformatec/simple_form) to specify the form fields for the Book. We also don't want to duplicate the Book's *form* view in our Author's show view; we can instead render the partial. To make the Book's *form* portable in other views like this, we'll need to make some adjustments to the form. 
 
+#### Adjusting the Book *form*
+Our book model only has two fields: title and edition. By default, the rails scaffold generator creates the following Book form: 
+```
+<%= simple_form_for(@book) do |f| %>
+  <%= f.error_notification %>
+
+  <div class="form-inputs">
+    <%= f.input :title %>
+    <%= f.input :edition %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>
+```
+You must first remove the <form> from this, but keep the form fields:
+
+```
+  <%= f.error_notification %>
+
+  <div class="form-inputs">
+    <%= f.input :title %>
+    <%= f.input :edition %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+```
+
+I only needed to remove the first and last lines. We must now update the *edit* and *new* Book partials to add back the form element. These views render the Book *form* and now don't have the <form> element. Change the default *new* view form
+
+```
+<h1>New Book</h1>
+
+<%= render 'form' %>
+
+<%= link_to 'Back', books_path %>
+```
+
+to
+
+```
+<h1>New Book</h1>
+<%= simple_form_for(@book) do |f| %>
+  <%= render partial: 'form', locals: {f: f} %>
+<% end %>
+
+<%= link_to 'Back', books_path %>
+```
+We are simply adding the wrapper lines that we removed from the *form* back to the partials that render the *form*. Next, perform the same modification to the *edit* partial. 
 Tackling the first part involves creating a new action in the Author controller that the form will post to.  
 
 ### Event delegation
