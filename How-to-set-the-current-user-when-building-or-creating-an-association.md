@@ -146,7 +146,7 @@ end
 ```
 
 Next, what you want to do in the *update* action is look in the ```params``` object for the key ```:books_attributes```. 
-If present, it will be a hash of hash objects, each being either a new Book or a Book you are editing. In our case, they should only be new Book associations we are making, but that doesn't mean in the future that some other form is also posting to this *update* action and allowing you to edit existing Book associations on the given Author. So here, you'll need to loop through this hash of hash objects, and associate the current user only to those that aren't persisted to the database yet (have an unset value for the :id attribute). But it's not a good idea to directly tamper with the ```params``` hash that Rails provides us, as doing so result in unpredictable behavior. So we'll first make a copy of the params hash:
+If present, it will be a hash of hash objects, each being either a new Book or an associated Book you are editing. In our case, they should only be new Book associations we are making, but that doesn't mean in the future that some other form is also posting to this *update* action and allowing you to edit existing Book associations on the given Author. So here, you'll need to loop through this hash of hash objects, and associate the current user only to those that aren't persisted to the database yet (have an unset value for the :id attribute). But it's not a good idea to directly tamper with the ```params``` hash that Rails provides us, as doing so can result in unpredictable behavior. So we'll first make a copy of the params hash:
 ```
 def update
   ...
