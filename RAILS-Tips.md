@@ -47,3 +47,22 @@ Now, on a given author page, we may have a button *Add Book*, and clicking on th
   1. The new Book form that is embedded within the *show* view of an Author needs to post to a different controller action - one where we can set the redirect back to the Author *show* view.  
   2. This controller action needs to explicitly set the user on the associated book.  
 Tackling the first part involves creating a new action in the Author controller that the form will post to.  
+
+### Event delegation
+When doing event delegation, the short of of an event type don't appear to work. One must use the .on() method. This is
+ the case for both jQuery and CoffeeScript. For example, instead of: 
+```
+    $(funcion() {
+       $(document).click(".someClass",function() {
+          ... 
+        })  
+    }); 
+
+ it should instead be: 
+
+    $(function() {
+      $(document).on("click",".someClass",function() {
+        ... 
+      })  
+    });
+```
