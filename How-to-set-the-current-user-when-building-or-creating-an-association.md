@@ -61,7 +61,7 @@ You must first remove the \<form\> from this, but keep the form fields:
   </div>
 ```
 
-We just removed the first and last lines. We also need to remove the div element that contains the submit button, since that button is configured to submit to the Book controller (the *create* action in this case). It should now look like:
+We just removed the first and last lines. We also need to remove the \<div\> element that contains the submit button, since that button is configured to submit to the Book controller (the *create* action in this case). It should now look like:
 
 ```
   <%= f.error_notification %>
@@ -72,7 +72,7 @@ We just removed the first and last lines. We also need to remove the div element
   </div>
 ```
 
-Let's create a new partial for the submit button that we just removed. The *new* and *edit* Book partials that render the *form* sill need a submit button. Create a file in ```app/views/books/``` called _submit.html.erb and add the div content (that we just removed) to this file:
+Let's create a new partial for the submit button that we just removed. The *new* and *edit* Book partials that render the *form* partial still need a submit button. Create a file in ```app/views/books/``` called _submit.html.erb and add the \<div\> content (that we just removed) to this file:
 
 ```
 <div class="actions">
@@ -80,7 +80,7 @@ Let's create a new partial for the submit button that we just removed. The *new*
 </div></br>
 ``` 
 
-Now, update the *edit* and *new* Book partials to add back the form element and the submit button. Change the default *new* view from
+Now, update the *edit* and *new* Book partials to add back the \<form\> element and the submit button. Change the default *new* view from
 
 ```
 <h1>New Book</h1>
