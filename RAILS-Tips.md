@@ -103,7 +103,7 @@ Let's create a new partial for the submit button that we just removed. The *new*
 </div></br>
 ``` 
 
-Now, update the *edit* and *new* Book partials to add back the form element and the submit button. These views render the Book *form* and need to wrap that with a <form> element. Change the default *new* view from
+Now, update the *edit* and *new* Book partials to add back the form element and the submit button. Change the default *new* view from
 
 ```
 <h1>New Book</h1>
