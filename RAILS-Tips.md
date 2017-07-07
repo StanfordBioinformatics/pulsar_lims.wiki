@@ -123,7 +123,9 @@ to
 <% end %>
 <%= link_to 'Back', books_path %>
 ```
-We are simply adding the wrapper lines that we removed from the *form* back to the Book partials that render the *form*. Next, perform the same modification to the *edit* partial. 
+We are simply adding back the wrapper lines that we removed from the *form* to the Book partials that render the *form*. Next, perform the same modification to the *edit* partial.  
+
+At this point, we have a Book *form* that we can embed in other model views, and we can set our own custom submit button on it. 
 
   
 
