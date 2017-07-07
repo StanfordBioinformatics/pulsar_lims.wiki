@@ -84,7 +84,7 @@ You must first remove the <form> from this, but keep the form fields:
   </div>
 ```
 
-We just removed the first and last lines. We also need to remove the <div> that contains the submit button, since that button is configured to submit to the Book controller (the *create* action in this case). It should now look like:
+We just removed the first and last lines. We also need to remove the <<div>> that contains the submit button, since that button is configured to submit to the Book controller (the *create* action in this case). It should now look like:
 
 ```
   <%= f.error_notification %>
