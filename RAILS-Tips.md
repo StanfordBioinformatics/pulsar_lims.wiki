@@ -142,7 +142,7 @@ The HTML that you'll want to insert upon a click of the user on the Add Book but
   </div></br>
 <% end %>
 ```
-As you can see, we followed the same principle to render the Book *form* partial as we did in the Books *new* and *edit* views by wrapping the Book's *form* partial with a form element and adding a submit button at the end. The difference here is that the form element is for an Author instance, not a Book instance. Additionally, the submit button is tied to the Author instance as well. Thus, we this HTML form will post to the Author controller.  
+As you can see, we followed the same principle to render the Book *form* partial as we did in the Book's *new* and *edit* views by wrapping the Book's *form* partial with a form element and adding a submit button at the end. The difference here is that the form element is for an Author instance, not a Book instance. Additionally, the submit button is tied to the Author instance as well. Thus, we this HTML form will post to the Author controller.  
 
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
