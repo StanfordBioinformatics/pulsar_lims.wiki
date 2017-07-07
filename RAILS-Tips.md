@@ -49,6 +49,8 @@ Now, on a given author page, we may have a button *Add Book*, and clicking on th
 Tackling the first part involves creating a new action in the Author controller that the form will post to.  
 
 ### Event delegation
+Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only fire the event from a specific child element which may come into existence at a later time.
+  
 When doing event delegation, the named event-handler methods don't appear to work; instead, one must use the ```.on()``` method. This is
  the case for both jQuery and CoffeeScript. For example, instead of: 
 ```
@@ -66,3 +68,4 @@ $(function() {
   })  
 });
 ```
+For details on event delegation, see jQuery in Action, 3rd Edition. 
