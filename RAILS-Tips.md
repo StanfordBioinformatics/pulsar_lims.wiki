@@ -51,7 +51,7 @@ With the *show* view of a given author page, we may have a button *Add Book*, an
   1. The new Book form that is embedded within the *show* view of an Author needs to post to a different controller action - one where we can set the redirect back to the Author *show* view.  
   2. This controller action needs to explicitly set the user on the associated book.
 
-Let's consider each part in turn. Since we don't want to leave the *show* view of an Author page, we can instead have the embedded Book form submit to the *update* action of the Author controller.
+Let's consider each part in turn. Since we don't want to be redirected to Book views after submitting the form, we can have the embedded Book form submit to the *update* action of the Author controller. We are updating the Author, afterall. To do this, we'll need to generate a wrapper form for the Author, and then use fields_for (or simple_fields_for if using the [Simple Form gem](https://github.com/plataformatec/simple_form) to specify the form fields for the Book.
 
 Tackling the first part involves creating a new action in the Author controller that the form will post to.  
 
