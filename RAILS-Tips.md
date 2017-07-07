@@ -52,17 +52,17 @@ Tackling the first part involves creating a new action in the Author controller 
 When doing event delegation, the short of of an event type don't appear to work. One must use the .on() method. This is
  the case for both jQuery and CoffeeScript. For example, instead of: 
 ```
-    $(funcion() {
-       $(document).click(".someClass",function() {
-          ... 
-        })  
-    }); 
-
+$(funcion() {
+   $(document).click(".someClass",function() {
+      ... 
+    })  
+}); 
+```
  it should instead be: 
-
-    $(function() {
-      $(document).on("click",".someClass",function() {
-        ... 
-      })  
-    });
+```
+$(function() {
+  $(document).on("click",".someClass",function() {
+    ... 
+  })  
+});
 ```
