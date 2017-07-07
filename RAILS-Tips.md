@@ -26,12 +26,14 @@ The current_user method from Devise is used in a controller to get the current u
 In this example, we have an Author model and a Book model:
 ```
 class Author < ActiveRecord::Base  
-  has_many :books, dependent: :destroy  
+  has_many :books, dependent: :destroy
+  belongs_to :user
   ...  
 end  
 
 class Book < ActiveRecord::Base
-  belongs_to :author 
+  belongs_to :author
+  belongs_to :user 
   ...
 end
 ```
