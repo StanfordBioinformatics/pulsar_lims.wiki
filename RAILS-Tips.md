@@ -125,9 +125,27 @@ to
 ```
 We are simply adding back the wrapper lines that we removed from the *form* to the Book partials that render the *form*. Next, perform the same modification to the *edit* partial.  
 
-At this point, we have a Book *form* that we can embed in other model views, and we can set our own custom submit button on it. 
+At this point, we have a Book *form* that we can embed in other model views, and we can set our own custom submit button on it. Next, we'll do an example of just that - embedding the Book *form* partial into the *show* view of an Author. 
 
-  
+#### Embedding the Book *form* partial in the *show* view of an Author
+We want an Add Book button that, when clicked, will result in a Book form that appears on the Author *show* view (i.e. via jQuery). We won't cover the jQuery logic here, as that's a separate topic on it's own. What we'll demonstrate is the HTML code to render the Biosample *form* partial. 
+
+The HTML that you'll want to insert upon a click of the user on the Add Book button is shown below:
+
+```
+<%= simple_form_for @author do |f| %>
+  <%= f.simple_fields_for :books, @book  do |ff| %>
+    <%= render partial: "books/form", locals: {f: ff} %>
+  <% end %>
+  <div class="form-actions">
+    <%= f.button :submit, "Create Book", class: "btn-primary" %>
+  </div></br>
+  <% if not @book.errors.any? %>
+    <!-- Don't show toggle-up button if user is form was already submitted with errors. -->
+    <button style="position: absolute; right: 0; bottom: 0;" class="scs-toggle-up-book-form" type="button" class="btn btn-link"><%= fa_icon("toggle-up lg") %></button>
+  <% end %>
+<% end %>
+```
 
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
