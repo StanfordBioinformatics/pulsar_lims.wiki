@@ -153,7 +153,7 @@ First, update the Author model to to indicate that we want to be able to create 
 accepts_nested_attributes_for :books, allow_destroy: true
 ```
 
-Let's say that the Author model only has two fields: first_name and last_name. In the Author controller, in the method named ```author_params```, change 
+Let's say that the Author model only has two fields, which are required: first_name and last_name. In the Author controller, in the method named ```author_params```, change 
 ```
 def author_params
   params.require(:author).permit(:first_name, :last_name)
@@ -181,22 +181,36 @@ def update
   ...
 end 
 ```
-Directly below this code chunk, lets add the ```respond_to``` block:
+Lets add to this code chunk the ```respond_to``` block:
 ```
-    respond_to do |format|
-      if @author.update(author_params_copy)
-        format.html { redirect_to @author, notice: 'Author was successfully updated.' }
-        format.json { head :no_content }
-      else
-        action = flash[:action]
-        if action.present?
-          flash[:action] = action
-        end 
-        format.html { render flash[:action] || 'edit' }
-        format.json { render json: @author.errors, status: :unprocessable_entity }
-      end 
+def update
+  ...
+  author_params_copy = author_params
+  if author_params[:books_attributes].present?
+    author_params[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
+      next if book_params.include?(:id) #Because the user is updating a book
+      author_params[:books_attributes][pos][:user_id] = current_user.id
     end 
+  end
+
+  respond_to do |format|
+    if @author.update(author_params_copy)
+      format.html { redirect_to @author, notice: 'Author was successfully updated.' }
+      format.json { head :no_content }
+    else
+      action = flash[:action]
+      if action.present?
+        flash[:action] = action
+      end 
+      format.html { render flash[:action] || 'edit' }
+      format.json { render json: @author.errors, status: :unprocessable_entity }
+    end 
+  end
+end 
 ```
+
+Now, when the new Book is successfully saved to the database, it will store the current user in it's *user* foreign key, in addition to the Book being associated with the Author. After a successful save, the user will be redirected back to the Author *show* view. But what if something goes wrong and the save isn't successful? This could be the case if the users omits a required field in the new Book form. Since both both first_name and last_name are required fields in the Book model, if the user fails to omit either of these then that will result in validation errors. It would be helpful to be able to see such validation errors. By default, when an object fails validation, Rails configures the *update* or *create* actions to render the object's *edit* view. We don't want that because in our case, the Author's *edit* view doesn't contain the embedded Book *form* partial. We need to a way to tell the *update* action to render the *show* view instead on validation error. We accomplish this by making use of the *flash*. Theflash* is used to store session attributes that have a short-term life-span; they only survive one more HTTP request. Thus,going back to the original Author action that the Add Book button posts to, we need to include ```flash[:action] = :show```. Again, this action is responsible for producing the HTML that will be inserted into the Author *show* view when the Add Book button is clicked. The next action that the user would perform the keep the chain of events moving is to click on the submit button in the embedded form. This is the additional HTTP request and the last one in which the ```:action``` key in the flash will survive, which works out well since we can check for its presence in other controller actions, such as is being done here.  
+ 
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
   
