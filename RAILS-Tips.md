@@ -72,5 +72,5 @@ $(function() {
 ```
 For details on event delegation, see jQuery in Action, 3rd Edition. 
 
-### Editing application
+### Editing application.js
 While in dev mode, it appears that any updates to this file are not reflected in the browser until the browser cache has been cleared. This is at least the case with Google Chrome. Modifying other JavaScript files in the directory don't appear to require this, as the changes take effect immediately.
