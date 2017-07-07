@@ -181,8 +181,6 @@ def update
   ...
 end 
 ```
-
-``` 
 Directly below this code chunk, lets add the ```respond_to``` block:
 ```
     respond_to do |format|
