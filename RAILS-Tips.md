@@ -84,7 +84,26 @@ You must first remove the <form> from this, but keep the form fields:
   </div>
 ```
 
-I only needed to remove the first and last lines. We must now update the *edit* and *new* Book partials to add back the form element. These views render the Book *form* and now don't have the <form> element. Change the default *new* view form
+We just removed the first and last lines. We also need to remove the <div> that contains the submit button, since that button is configured to submit to the Book controller (the *create* action in this case). It should now look like:
+
+```
+  <%= f.error_notification %>
+
+  <div class="form-inputs">
+    <%= f.input :title %>
+    <%= f.input :edition %>
+  </div>
+```
+
+Let's create a new partial for the submit button that we just removed. The *new* and *edit* Book partials that render the *form* sill need a submit button. Create a file in ```app/views/books/``` called _submit.html.erb and add the div content (that we just removed) to this file:
+
+```
+<div class="actions">
+  <%= f.button :submit, class: "btn-primary" %>
+</div></br>
+``` 
+
+Now, update the *edit* and *new* Book partials to add back the form element. These views render the Book *form* and need to wrap that with a <form> element. Change the default *new* view from
 
 ```
 <h1>New Book</h1>
@@ -100,12 +119,13 @@ to
 <h1>New Book</h1>
 <%= simple_form_for(@book) do |f| %>
   <%= render partial: 'form', locals: {f: f} %>
+  <%= render partial: 'submit', locals: {f: f} %>
 <% end %>
-
 <%= link_to 'Back', books_path %>
 ```
-We are simply adding the wrapper lines that we removed from the *form* back to the partials that render the *form*. Next, perform the same modification to the *edit* partial. 
-Tackling the first part involves creating a new action in the Author controller that the form will post to.  
+We are simply adding the wrapper lines that we removed from the *form* back to the Book partials that render the *form*. Next, perform the same modification to the *edit* partial. 
+
+  
 
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
