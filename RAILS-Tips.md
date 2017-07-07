@@ -142,7 +142,30 @@ The HTML that you'll want to insert upon a click of the user on the Add Book but
   </div></br>
 <% end %>
 ```
-As you can see, we followed the same principle to render the Book *form* partial as we did in the Book's *new* and *edit* views by wrapping the Book's *form* partial with a form element and adding a submit button at the end. The difference here is that the form element is for an Author instance, not a Book instance. Additionally, the submit button is tied to the Author instance as well. Thus, we this HTML form will post to the Author controller.  
+As you can see, we followed the same principle to render the Book *form* partial as we did in the Book's *new* and *edit* views by wrapping the Book's *form* partial with a form element and adding a submit button at the end. The difference here is that the form element is for an Author instance, not a Book instance. Additionally, the submit button is tied to the Author instance as well. Thus, this HTML form will post to the update action of the Author controller since we are updating an Author instance with a new Book association. 
+
+We're not yet done. We still need to update the Author controller's *update* action such that it looks for a new Book association and, when it finds one, associates the new Book with the current user.
+
+#### Setting the current user of a new Book record in the Author controller
+First, update the Author model to to indicate that we want to be able to create and edit nested associations, such as a Book, when creating or editing an Author. Add the following line to author.rb before the first method definition:
+
+```
+accepts_nested_attributes_for :books, allow_destroy: true
+```
+
+Let's say that the Author model only has two fields: first_name and last_name. In the Author controller, in the method named ```author_params```, change 
+```
+def author_params
+  params.require(:author).permit(:first_name, :last_name)
+end
+```
+to
+```
+def author_params
+  params.require(:author).permit(:first_name, :last_name, books_attributes: [:title, :edition])
+end
+```
+
 
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
