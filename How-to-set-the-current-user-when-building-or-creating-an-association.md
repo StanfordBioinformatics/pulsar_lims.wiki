@@ -28,7 +28,7 @@ Within the *show* view of a given author page, we may have a button *Add Book*, 
   1. The Book form that is embedded within the *show* view of an Author needs to post to a different controller action - one where we can set the redirect back to the Author's *show* view.  
   2. This controller action needs to explicitly set the user on the associated book.
 
-Let's consider each part in turn. Since we don't want to be redirected to Book views after submitting the form, we can set the form to post to the *update* action of the Author controller (we are updating the Author afterall). To do this, we'll need to generate a wrapper form for the Author, and then use fields_for (or simple_fields_for if using the [Simple Form gem](https://github.com/plataformatec/simple_form) to specify the form fields for the Book. We also don't want to duplicate the Book's *form* view in our Author's show view; we can instead render the partial. To make the Book's *form* portable in other views like this, we'll need to make some adjustments to the form. 
+Let's consider each part in turn. Since we don't want to be redirected to Book views after submitting the form, we can set the form to post to the *update* action of the Author controller (we are updating the Author afterall). To do this, we'll need to generate a wrapper form for the Author, and then use fields_for (or simple_fields_for if using the [Simple Form gem](https://github.com/plataformatec/simple_form) to specify the form fields for the Book. We also don't want to duplicate the Book's *form* view in our Author's *show* view; we can instead render the partial. To make the Book's *form* portable in other views like this, we'll need to make some adjustments to the form. 
 
 #### Adjusting the Book *form*
 Our book model only has two fields: title and edition. By default, the rails scaffold generator creates the following Book form: 
@@ -46,7 +46,7 @@ Our book model only has two fields: title and edition. By default, the rails sca
   </div>
 <% end %>
 ```
-You must first remove the <form> from this, but keep the form fields:
+You must first remove the \<form\> from this, but keep the form fields:
 
 ```
   <%= f.error_notification %>
