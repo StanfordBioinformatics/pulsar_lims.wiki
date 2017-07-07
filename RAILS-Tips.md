@@ -166,7 +166,39 @@ def author_params
 end
 ```
 
+Next, what you want to do in the *update* action is look in the ```params``` object for the key ```:books_attributes```. 
+If present, it will be a hash of hash objects, each being either a new Book or a Book you are editing. In our case, they should only be new Book associations we are making, but that doesn't mean in the future that some other form is also posting to this *update* action and allowing you to edit existing Book associations on the given Author. So here, you'll need to loop through this hash of hash objects, and associate the current user only to those that aren't persisted to the database yet (have an unset value for the :id attribute). But it's not a good idea to directly tamper with the ```params``` hash that Rails provides us, as doing so result in unpredictable behavior. So we'll first make a copy of the params hash:
+```
+def update
+  ...
+  author_params_copy = author_params
+  if author_params[:books_attributes].present?
+    author_params[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
+      next if book_params.include?(:id) #Because the user is updating a book
+      author_params[:books_attributes][pos][:user_id] = current_user.id
+    end 
+  end
+  ...
+end 
+```
 
+``` 
+Directly below this code chunk, lets add the ```respond_to``` block:
+```
+    respond_to do |format|
+      if @author.update(author_params_copy)
+        format.html { redirect_to @author, notice: 'Author was successfully updated.' }
+        format.json { head :no_content }
+      else
+        action = flash[:action]
+        if action.present?
+          flash[:action] = action
+        end 
+        format.html { render flash[:action] || 'edit' }
+        format.json { render json: @author.errors, status: :unprocessable_entity }
+      end 
+    end 
+```
 ### Event delegation
 Event delegation is the way that jQuery allows you to bind an event handler to one or more elements that may not yet exist on the page yet. In today's world of apps, where HTML content is asynchronously being added and removed from pages, this has great utility. The idea is that you bind an event handler to an element that you know will always exist on the page, such as the document root, but only handle the event when it is fired from a specific type of child element which may come into existence at a later time.
   
