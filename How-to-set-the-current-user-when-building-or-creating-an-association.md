@@ -1,4 +1,4 @@
-The current_user method from Devise is used in a controller to get the current user, which can then be set on any model instance that has a belongs_to relationship with the user model.   
+The current_user method from Devise is used in a controller to get the current user, which can then be set on any new model instance that has a belongs_to relationship with the user model.   
 
 In this example, we have an Author model and a Book model:
 ```
