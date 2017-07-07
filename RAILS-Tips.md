@@ -49,7 +49,7 @@ Now, on a given author page, we may have a button *Add Book*, and clicking on th
 Tackling the first part involves creating a new action in the Author controller that the form will post to.  
 
 ### Event delegation
-When doing event delegation, the short of of an event type don't appear to work. One must use the .on() method. This is
+When doing event delegation, the named event-handler methods don't appear to work; instead, one must use the ```.on()``` method. This is
  the case for both jQuery and CoffeeScript. For example, instead of: 
 ```
 $(funcion() {
