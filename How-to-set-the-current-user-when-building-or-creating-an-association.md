@@ -126,7 +126,7 @@ As you can see, we followed the same principle to render the Book *form* partial
 We're not yet done. We still need to update the Author controller's *update* action such that it looks for a new Book association and, when it finds one, associates the new Book with the current user. Currently, there is nothing that is setting the current user of an association that doesn't get created through its own controller's *create* action.
 
 #### Setting the current user of a new Book record in the Author controller
-First, update the Author model to to indicate that we want to be able to create and edit nested associations, such as a Book, when creating or editing an Author. Add the following line to author.rb before the first method definition:
+First, update the Author model to to indicate that we want to be able to create and edit nested Book associations when creating or editing an Author. Add the following line to author.rb before the first method definition:
 
 ```
 accepts_nested_attributes_for :books, allow_destroy: true
