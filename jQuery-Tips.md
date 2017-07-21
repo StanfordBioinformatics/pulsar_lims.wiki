@@ -8,7 +8,7 @@ destination = "/plates/" + rec_id + "/some_action"
 ```
 where ```rec_id``` is a variable that stores the record ID (4 in this case). But how do we pass that information (value for the record ID) to jQuery? First, say that I have a checkbox and I want to perform my AJAX request when a user clicks on it:
 ```
-<%= check_box_tag "plate_show_barcodes", "1", checked, id: "plate_show_barcodes" %><span> Show Barcodes</span>
+<%= check_box_tag "show_failed_wells", "1", checked, id: "show_failed_wells" %><span> Show failed wells</span>
 ```
 I can set some custom data attributes (see https://www.w3schools.com/tags/att_global_data.asp) on this input element, i.e. 
 ```
