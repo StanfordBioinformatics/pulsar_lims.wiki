@@ -6,7 +6,7 @@ Use ```window.location.pathname```. I use this in my javascript files whenever I
 ```
 destination = "/plates/" + rec_id + "/some_action"
 ```
-where ```rec_id``` is a variable that stores the record ID (4 in this case). But how do we pass that information (value for the record ID) to jQuery? First, say that I have want to perform my AJAX request when a user clicks on a particular checkbox:
+where ```rec_id``` is a variable that stores the record ID (4 in this case). But how do we pass that information (value for the record ID) to jQuery? First, say that I have a checkbox and I want to perform my AJAX request when a user clicks on it:
 ```
 <%= check_box_tag "plate_show_barcodes", "1", checked, id: "plate_show_barcodes" %><span> Show Barcodes</span>
 ```
