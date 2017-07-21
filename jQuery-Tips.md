@@ -27,5 +27,5 @@ An alternative, perhaps simpler, way to attaching data attributes to HTML elemen
 ```
 get_path = window.location.pathname + "/some_action"
 $.get get_path, (responseText,status,jqXHR) ->
-  ...
+  alert(responseText)
 ``` 
