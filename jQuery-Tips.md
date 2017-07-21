@@ -22,7 +22,7 @@ $checkbox = $("#show_failed_wells")
 rec_id = $checkbox.data("plate-id")
 ```
 
-An alternative, perhaps simpler, way to attaching data attributes to HTML elements is to reference the relative URL in the application that the user's browser is already visiting using, ```window.location.pathname```. If the user is visiting a plate record whose ID is 4, then we'd have this value set to "/plates/4". We can simplify the jQuery (this example uses CoffeeScript) to 
+An alternative, perhaps simpler, way to attaching data attributes to HTML elements is to reference the relative URL in the application that the user's browser is already visiting using, ```window.location.pathname```. If the user is visiting a plate record whose ID is 4, then we'd have this value set to "/plates/4". We can simplify the jQuery (this example uses (CoffeeScript)[http://coffeescript.org/]) to 
 
 ```
 get_path = window.location.pathname + "/some_action"
