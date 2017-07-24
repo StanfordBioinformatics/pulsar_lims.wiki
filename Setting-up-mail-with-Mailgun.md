@@ -54,7 +54,7 @@ Follow the instrustions at https://documentation.mailgun.com/en/latest/user_manu
 ```
 curl --user 'api:key-mysecret'  https://api.mailgun.net/v3/pulsar-encode.stanford.edu/messages -F from='pulsar-encode@pulsar-encode.stanford.edu' -F to='bob@gmail.com' -F subject='Hello' -F text='Mailgun test email' 
 ```
-There are a couple of things I should make note of. First I appended "/message" to the API Base URL as this is the endpoint to call for email request (I didn't just pull this out of the blue, but came across this in the [Mailgun documentation](https://documentation.mailgun.com/en/latest/quickstart-sending.html#send-with-smtp-or-api) where they also demonstrate using curl to send out a test email).
+There are a couple of things I should make note of. First I appended "/message" to the API Base URL as this is the endpoint to call for email requests (I didn't just pull this out of the blue, but came across this in the [Mailgun documentation](https://documentation.mailgun.com/en/latest/quickstart-sending.html#send-with-smtp-or-api) where they also demonstrate using curl to send out a test email).
 
 2. Parse the URL out of your development log file. Before an email is supposed to be sent out, ActionMailer logs its intentions to the log files. There, you'll find the confirmation link that was generated and would have been sent to the user. For example, in development.log you'll find something like  
 ```
