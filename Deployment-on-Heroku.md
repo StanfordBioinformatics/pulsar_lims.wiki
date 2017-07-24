@@ -83,7 +83,8 @@ You need these in order to instruct your Heroku app how to access your S3 Bucket
 >heroku config:set S3_BUCKET=bucket-name AWS_ACCESS_KEY_ID=access-key AWS_SECRET_ACCESS_KEY=secret-key  
 ```
 #### Other environment variables to add
-* APP_NAME  - Set this to the user friendly name of your app. Currently this is referenced in app/mailers/user_mailer.rb so that when new users get an email with a confirmation link, the user friendly app name is included in the message. 
+* APP_NAME  - Set this to the user friendly name of your app. Currently this is referenced in app/mailers/user_mailer.rb so that when new users get an email with a confirmation link, the user friendly app name is included in the message.  
+* APP_HOST_NAME - Stores the value of the host domain name, i.e. pulsar-encode.herokuapp.com. This is used in the mailer configuration.  
 * SUPPORT_EMAIL_ADDR - Set this to a listserv or the email address of whoever is to receive support questions related to the application. This is also currently referenced in app/mailers/user_mailer.rb.
 * SECRET_KEY_BASE - This is an encryption key used by RAILS to encrypt session cookies. You should run ```rake secret``` to get an encryption key and set this as the value. See wiki section on [encrypted cookies](https://github.com/nathankw/pulsar_lims/wiki/Security/#encrypted-cookies) for more details.
 
