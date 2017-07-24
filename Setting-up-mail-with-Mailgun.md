@@ -46,9 +46,11 @@ ActionMailer has been configured to use Mailgun in both production and developme
 ```   
 Note that for the _host_ setting, we refer to the environment variable APP_HOST_NAME. If you haven't yet defined this, you should go ahead and do so, for example ```heroku config:set APP_HOST_NAME=pulsar-encode.herokuapp.com```. Change the definition of host to be equal to the domain name of your Heroku application by changing the part that says "pulsar-encode" to whatever app name you chose on Heroku. Then, in development.rb, set the host value to ```host = "localhost:5000"```.  This setting is appropriate if you working in your development environment locally. The port is set to 5000 since Pulsar is setup to use the Puma web server in both production and development environments. 
 
-### Emails may or may not send in development mode
+### Adding a custom domain 
+The sandbox domain that comes with your Mailgun account is limited to testing purposes. For example, you can only send email to no more than 5 authorized recipients, whom you designate in the sandbox domain configuration in Mailgun. In production, you'll need to have your own mail domain set up. 
 
-1. Upgrade your Mailgun plan. Starting with the _Basic_ plan you get the multiple domains per account perk. You can upgrade your plan through the Heroku Dashboard, or via the Heroku CLI using the ```heroku addons:upgrade``` command. 
+ 
+
 2. Parse the URL out of your development log file. Before an email is supposed to be sent out, ActionMailer logs its intentions to the log files. There, you'll find the confirmation link that was generated and would have been sent to the user. For example, in development.log you'll find something like  
 ```
 ...
