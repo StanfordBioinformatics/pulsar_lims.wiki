@@ -28,7 +28,7 @@ ActionMailer has been configured to use Mailgun in both production and developme
 ```
     ActionMailer::Base.delivery_method = :smtp
 
-    host = "pulsar-encode.herokuapp.com"
+    host = ENV["APP_HOST_NAME"]
 
     ActionMailer::Base.smtp_settings = { 
       port: ENV['MAILGUN_SMTP_PORT'],
