@@ -49,7 +49,8 @@ Note that for the _host_ setting, we refer to the environment variable APP_HOST_
 ### Adding a custom domain 
 The sandbox domain that comes with your Mailgun account is limited to testing purposes. For example, you can only send email to no more than 5 authorized recipients, whom you designate in the sandbox domain configuration in Mailgun. In production, you'll need to have your own mail domain set up and verified with Mailgun. 
 
- 
+#### Create new domain entry in Mailgun
+Follow the instrustions at https://documentation.mailgun.com/en/latest/user_manual.html#sending-via-api to create a new domain entry. This will provide you with the DNS keys to add to your domain. Once the DNS keys are added, Mailgun will verify the new domain. 
 
 2. Parse the URL out of your development log file. Before an email is supposed to be sent out, ActionMailer logs its intentions to the log files. There, you'll find the confirmation link that was generated and would have been sent to the user. For example, in development.log you'll find something like  
 ```
