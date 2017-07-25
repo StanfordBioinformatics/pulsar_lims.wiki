@@ -53,7 +53,15 @@ The sandbox domain that comes with your Mailgun account is limited to testing pu
 You'll first need a domain to register with Mailgun. You could request your networking team to set you up with a subdomain (as you need it to be named) within your company's domain. For example, I chose pulsar-encode to be a subdomain name of stanford.edu. If you don't have a company domain to piggy-back on, you can always purchase your own domain with a small yearly fee through a DNS provider. Once you have a domain issued, you can go onto the next step.
 
 #### Create a domain entry in Mailgun
-Follow the instrustions at https://documentation.mailgun.com/en/latest/user_manual.html#sending-via-api to create a new domain entry. This will provide you with the DNS keys to that you or your networking team will need to add to your domain's DNS. Once the DNS keys are added, Mailgun will verify the new domain; once that happens, you can go ahead and try sending out a test email. You can use a variety of test methods, and below I'll demonstrate with _curl_. 
+Follow the instrustions at https://documentation.mailgun.com/en/latest/user_manual.html#sending-via-api to create a new domain entry. This will provide you with the DNS keys to that you or your networking team will need to add to your domain's DNS. Once the DNS keys are added, Mailgun will verify the new domain; once that happens, you can go ahead and try sending out a test email. You can use a variety of test methods, and below I'll demonstrate with _curl_.
+
+### Update the MAILGUN configuration in Heroku
+When you initially added Mailgun to your Heroku application as an add-on, the default configuration variables that were set up pointed to your sandbox domain. You'll need to update three of these variables before your application can start using your new domain. These three variables are:
+1. MAILGUN_DOMAIN
+2. MAILGUN_SMTP_LOGIN
+3. MAILGUN_SMTP_PASSWORD
+
+You can find out what to set these to in the Mailgun user interface by selecting your custom domain and perusing the "Domain Information" section. Use the command ```heroku config:set``` to update their values. Also, don't forget to update the .env file within your application's home directory on your local workstation, so that the changes can be picked up when running in development mode. 
 
 #### Sending a test email
 First, go to your Mailgun user interface and click on the "Domains" tab. You should see two entries - the default sandbox domain that comes with your Mailgun account, and your custom domain. Select your custom domain. Under the "Domain Information" section, you'll see properties about your domain that are registered with Mailgun. There, you'll find your API Key and API Base URL. Note that the domain name I created and registered with Heroku is pulsar-encode.stanford.edu. The API Base URL for Pulsar ENCODE is https://api.mailgun.net/v3/pulsar-encode.stanford.edu; thus, it is composed of a Mailgun prefix URL and suffixed with my custom domain name. In order to keep my API Key secret,let's assume that its value is key-mysecret. With those two bits of information, I can now build my test email command using _curl_ like so:
