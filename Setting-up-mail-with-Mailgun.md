@@ -68,12 +68,4 @@ First, go to your Mailgun user interface and click on the "Domains" tab. You sho
 ```
 curl --user 'api:key-mysecret'  https://api.mailgun.net/v3/pulsar-encode.stanford.edu/messages -F from='pulsar-encode@pulsar-encode.stanford.edu' -F to='bob@gmail.com' -F subject='Hello' -F text='Mailgun test email' 
 ```
-This _curl_ command is imitating the submission of a form to an API endpoint. The [Mailgun documentation](https://documentation.mailgun.com/en/latest/quickstart-sending.html#send-with-smtp-or-api), where they also demonstrate using _curl_ to send out a test email, reveals that the API endpoint to use is formulated by appending "/message" to the API Base URL. Also, note that in the _from_ form field I specified pulsar-encode@pulsar-encode.stanford.edu. The user part (before the '@') is arbitrary. I didn't have to set it to pulsar-encode, but it makes sense to since that is my application name on Heroku. I could have set it to sunny-day, had I felt like it! 
-
-2. Parse the URL out of your development log file. Before an email is supposed to be sent out, ActionMailer logs its intentions to the log files. There, you'll find the confirmation link that was generated and would have been sent to the user. For example, in development.log you'll find something like  
-```
-...
-<p><a href="http://localhost/users/confirmation?confirmation_token=xt1vbzoca_EnH2cKH_AZ">Confirm my account</a></p>
-...
-``` 
-Thus, when working locally in development you can look for the link in the development log file and copy and paste it into your web browser. 
+This _curl_ command is imitating the submission of a form to an API endpoint. The [Mailgun documentation](https://documentation.mailgun.com/en/latest/quickstart-sending.html#send-with-smtp-or-api), where they also demonstrate using _curl_ to send out a test email, reveals that the API endpoint to use is formulated by appending "/message" to the API Base URL. Also, note that in the _from_ form field I specified pulsar-encode@pulsar-encode.stanford.edu. The user part (before the '@') is arbitrary. I didn't have to set it to pulsar-encode, but it makes sense to since that is my application name on Heroku. I could have set it to sunny-day, had I felt like it!
