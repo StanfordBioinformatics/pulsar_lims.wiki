@@ -58,4 +58,4 @@ When we have a selection box and there is only one item to select, it makes for 
 Note that this should only be used when the user is required to select a value, otherwise we are forcing the user to select a value when it's optional. 
 
 ### The difference between the _edit_ and _update_ controller actions
-The _edit_ action calls the _update_ actions.  
+The _edit_ action calls the _update_ action.  
