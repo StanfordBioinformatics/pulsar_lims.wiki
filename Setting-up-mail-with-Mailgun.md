@@ -55,7 +55,7 @@ You'll first need a domain to register with Mailgun. You could request your netw
 #### Create a domain entry in Mailgun
 Follow the instrustions at https://documentation.mailgun.com/en/latest/user_manual.html#sending-via-api to create a new domain entry. This will provide you with the DNS keys to that you or your networking team will need to add to your domain's DNS. Once the DNS keys are added, Mailgun will verify the new domain; once that happens, you can go ahead and try sending out a test email. You can use a variety of test methods, and below I'll demonstrate with _curl_.
 
-### Update the MAILGUN configuration in Heroku
+#### Update the MAILGUN configuration in Heroku
 When you initially added Mailgun to your Heroku application as an add-on, the default configuration variables that were set up pointed to your sandbox domain. You'll need to update three of these variables before your application can start using your new domain. These three variables are:
 1. MAILGUN_DOMAIN
 2. MAILGUN_SMTP_LOGIN
