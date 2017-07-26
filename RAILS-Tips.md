@@ -67,3 +67,6 @@ Callbacks that use a custom validation with the _validate_ keyword will run each
 validate :propagate_update_if_prototype, :on => :create  
 
 However, it doesn't work as documented. It only works by limiting the validation to run prior to object creation time when supplying ```on: :create```. I found that the _valid?_ method will always run a custom validation when we have ```on: :update```, or when omitting _:on_ entirely. 
+
+### The :validate option
+:validate is a boolean that defaults to true for the has_many and has_and_belongs_to_many relationships, and to false for the has_one and belongs_to relationships. 
