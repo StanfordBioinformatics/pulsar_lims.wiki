@@ -65,3 +65,4 @@ The _edit_ action calls the _update_ action.
 Callbacks that use a custom validation with the _validate_ keyword will run each time you call the validate method. According to the Rails document at http://guides.rubyonrails.org/v3.2.13/active_record_validations_callbacks.html:
 >It is also possible to control when to run these custom validations by giving an _:on_ option to the validate method, with either _:create_ or _:update_.
 validate :propagate_update_if_prototype, :on => :create
+However, it doesn't work as documented. It only works by limiting the validation to run prior to object creation time when supplying ```on: :create```. I found that the _valid?_ method will always run a custom validation when we have ```on: :update```. 
