@@ -66,4 +66,4 @@ Callbacks that use a custom validation with the _validate_ keyword will run each
 >It is also possible to control when to run these custom validations by giving an _:on_ option to the validate method, with either _:create_ or _:update_.
 validate :propagate_update_if_prototype, :on => :create  
 
-However, it doesn't work as documented. It only works by limiting the validation to run prior to object creation time when supplying ```on: :create```. I found that the _valid?_ method will always run a custom validation when we have ```on: :update```. 
+However, it doesn't work as documented. It only works by limiting the validation to run prior to object creation time when supplying ```on: :create```. I found that the _valid?_ method will always run a custom validation when we have ```on: :update```, or when omitting _on_ entirely. 
