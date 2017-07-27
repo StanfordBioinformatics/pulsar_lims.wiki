@@ -74,9 +74,9 @@ However, it doesn't work as documented. It only works by limiting the validation
 :validate is a boolean that defaults to true for the has_many and has_and_belongs_to_many relationships, and to false for the has_one and belongs_to relationships. 
 
 ### The valid option to _has_one_ and _has_many_
-If you try to save an object that has a freshly build association, but that association has a validation error, i.e. a missing field, the save will not report any error and the associated object you were trying to create will be silently ignored. I'll provide a simple example to make this more clear.
+If you try to save an object that has a freshly built association, but that association has a validation error, i.e. a missing field, then save will not report any errors and the associated object you were trying to create will be silently ignored. I'll provide a simple example to make this more clear.
 
-Say that you are modeling an person living in an apartment complex that is allowed to have up-to 1 pet dog or cat. 
+Say that you are modeling a person living in an apartment complex that is allowed to have up-to 1 pet dog or cat. 
 
 ```
 class Person < ActiveRecord::Base 
@@ -88,29 +88,29 @@ class Pet < ActiveRecord::Base
   validates :type, presence: true, inclusion: {in: ["Dog", "Cat"] }
 end
 ```
-Thus, a Person can have a Pet, the latter of which has two required fields, _:name_, and _:type_, where the latter can only have a value of "Dog" or "Cat". 
-Given a random Person record _person_, we'll add a Pet association:
+Thus, a _Person_ can have a _Pet_, the latter of which has two required fields, _:name_ and _:type_, where the latter can only have a value of "Dog" or "Cat". 
+Given a random _Person_ record _person_, we'll add a _Pet_ association:
 
 ```
 person.build_pet( {name: "pumpkin the cat", type: "kitten"} )
 ```
-The issue here is that we have specified _:type_ as "kitten" instead of "Cat". Calling ```person.valid?``` will return true, and calling ```person.save``` will also return true, however, the association will not exist in the database, and no validation errors will be present on the person object (```person.errors``` will be empty). However, you will that a validation error was issued with your Pet. Assuming that you have already run validations (i.e. by calling the ```valid?``` or ```validate``` or ```save``` method on the _person_ record, then you'll find the following:
+The issue here is that we have specified _:type_ as "kitten" instead of "Cat". Calling ```person.valid?``` will return true, and calling ```person.save``` will also return true, however, the association will not exist in the database, and no validation errors will be present on the _person_ object (```person.errors``` will be empty). However, you will find that a validation error was issued with your _pet_. Assuming that you have already run validations (i.e. by calling the ```valid?``` or ```validate``` or ```save``` method on the _person_ record, then you'll find the following validation error on the _pet_:
 
 ```
 person.pet.errors.messages
 => {:type=>["is not included in the list"]}
 ``` 
 
-If you don't check that both a given Person record and Pet record are both valid after building an association then you can end up with a sad person without a pet, unfortunately. It would be more intuitive if we could have the validation errors in the _pet_ escalate up to the _person_ so that a call such as ```person.save``` will return false. In turns out there is a simple solution to that - the [_:validate_ option](http://guides.rubyonrails.org/association_basics.html). Lets update the Person model to incorporate this option:
+If you don't check that both a given _Person_ record and _Pet_ record are both valid after building an association then you can end up with a sad person without a pet, unfortunately. It would be more intuitive if we could have the validation errors in the _pet_ escalate up to the _person_ so that a call such as ```person.save``` will return false. In turns out there is a simple solution to that - the [_:validate_ option](http://guides.rubyonrails.org/association_basics.html). Lets update the _Person_ model to incorporate this option:
 
 ```
 class Person < ActiveRecord::Base 
     has_one :pet, validate: true
 end
 ```
-Now, given the same example from above, we'll get an error when trying to save the person:
+Now, given the same example from above, we'll get an error when trying to save the _person_:
 
-person.build_pet( {name: "pumpkin the cat", type: "kitten"} )
+person.build_pet( {name: "tubby", type: "kitten"} )
 person.save #returns false
 person.errors.messages
 => {:pet=>["is invalid"]}
