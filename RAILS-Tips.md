@@ -117,3 +117,5 @@ person.errors.messages
 ```
 If you want to know the exact validation error with the _pet_, you'd have to explicitly check the errors, i.e. ```person.pet.errors.messages```. Nonetheless, calling ```person.save``` will fail since there are validation errors on the _person_ object, which is what we want. 
 
+Note that for a _has_many_ association, we don't need to explicitly set the _:validate_ option to true, since that is the default for this type of association, unlike _has_one_ or _belongs_to_. 
+
