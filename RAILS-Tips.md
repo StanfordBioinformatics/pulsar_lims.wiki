@@ -110,5 +110,10 @@ end
 ```
 Now, given the same example from above, we'll get an error when trying to save the person:
 
-
+person.build_pet( {name: "pumpkin the cat", type: "kitten"} )
+person.save #returns false
+person.errors.messages
+=> {:pet=>["is invalid"]}
+```
+If you want to know the exact validation error with the _pet_, you'd have to explicitly check the errors, i.e. ```person.pet.errors.messages```. Nonetheless, calling ```person.save``` will fail since there are validation errors on the _person_ object, which is what we want. 
 
