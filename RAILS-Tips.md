@@ -92,7 +92,7 @@ Thus, a _Person_ can have a _Pet_, the latter of which has two required fields, 
 Given a random _Person_ record _person_, we'll add a _Pet_ association:
 
 ```
-person.build_pet( {name: "pumpkin the cat", type: "kitten"} )
+person.build_pet( {name: "tubby the cat", type: "kitten"} )
 ```
 The issue here is that we have specified _:type_ as "kitten" instead of "Cat". Calling ```person.valid?``` will return true, and calling ```person.save``` will also return true, however, the association will not exist in the database, and no validation errors will be present on the _person_ object (```person.errors``` will be empty). However, you will find that a validation error was issued with your _pet_. Assuming that you have already run validations (i.e. by calling the ```valid?``` or ```validate``` or ```save``` method on the _person_ record, then you'll find the following validation error on the _pet_:
 
@@ -110,7 +110,7 @@ end
 ```
 Now, given the same example from above, we'll get an error when trying to save the _person_:
 
-person.build_pet( {name: "tubby", type: "kitten"} )
+person.build_pet( {name: "tubby the cat", type: "kitten"} )
 person.save #returns false
 person.errors.messages
 => {:pet=>["is invalid"]}
