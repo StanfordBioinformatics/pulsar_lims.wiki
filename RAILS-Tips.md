@@ -73,7 +73,7 @@ However, it doesn't work as documented. It only works by limiting the validation
 ### The :validate option
 :validate is a boolean that defaults to true for the has_many and has_and_belongs_to_many relationships, and to false for the has_one and belongs_to relationships. 
 
-9. The valid option to _has_one_ and _has_many_
+### The valid option to _has_one_ and _has_many_
 If you try to save an object that has a freshly build association, but that association has a validation error, i.e. a missing field, the save will not report any error and the associated object you were trying to create will be silently ignored. I'll provide a simple example to make this more clear.
 
 Say that you are modeling an person living in an apartment complex that is allowed to have up-to 1 pet dog or cat. 
