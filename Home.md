@@ -1,4 +1,4 @@
-Welcome to the rails_snyder_encode wiki!
+Welcome to the Pulsar LIMS wiki!
 
 ## The User model
 All models should be related to the User model in order to keep track of the creator of each record in the database. 
