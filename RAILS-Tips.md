@@ -122,4 +122,24 @@ If you want to know the exact validation error with the _pet_, you'd have to exp
 Note that for a _has_many_ or _has_many_and_belongs_to_ association, we don't need to explicitly set the _:validate_ option to true, since that is the default for this type of association, unlike _has_one_ or _belongs_to_. 
 
 ### Callback gotchas
-If you have a _before_validation_ callback in your model that returns _false_, then the call to the _save()_ method from ActiveRecord::Base, whether called directly as normally done in the _create_ controller action, or indirectly through _update()_ in the _update_ controller action, will return false and none of any defined validations will have had a chance to run.   
+If you have a _before_validation_ callback in your model that returns _false_, then the call to the _save()_ method from ActiveRecord::Base, whether called directly as normally done in the _create_ controller action, or indirectly through _update()_ in the _update_ controller action, will return false and none of any defined validations will have had a chance to run. This is a bad thing if the callback isn't meaning to return false. 
+
+As an example, a Library instance in Pulsar has an attribute called ```plated```, which is set to true if the library belongs to a biosample that in turn belongs to a well on a plate, and false otherwise. This allows for filtering of Libraries that are plated vs non-plated. In the library.rb model file, there is a ```before_validation``` callback that runs a function called ```:check_plated```, which is responsible for setting the ```plated``` attribute to true or false, each time before a Library instance is saved (including updates) to the database. Below I show the relevant parts of the code:
+
+```
+class Library < ActiveRecord::Base
+  ...
+
+  before_validation :check_plated
+
+  ...
+
+  def check_plated
+    if self.biosample.well.present?
+      self.plated = true
+    else
+      self.plated = false
+    end 
+    #return true
+  end
+```    
