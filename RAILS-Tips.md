@@ -145,7 +145,7 @@ class Library < ActiveRecord::Base
 
 You'll notice that I currently have the  ```return true``` commented out to show what can go wrong. If a user is updating a Library record that doesn't have a biosample with an associated well, then when saving this record the ```else``` block will execute, setting ```self.plated = false```. The return value of a function is the value of the last executed expression, or nil if there aren't any expressions executed. In the case described above, the return value would thus be ```false```. This instantly causes the save() method to exit with a ```false``` return value. No validations will have been run, thus there won't be any error messages to display to the user when the Library edit page is rerendered. What that leaves is an unknown state - the user clicks the update button and the page flashes as it rerenders, and nothing else changes. In this scenario, the fix is to add a truthful return value to the callback. The actual code in the ```check_plated()``` callback does just this by making the last expression be ```return true```:
 
-'''
+```
 def check_plated
   if self.biosample.well.present?
     self.plated = true
