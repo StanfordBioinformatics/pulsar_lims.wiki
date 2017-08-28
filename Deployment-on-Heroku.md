@@ -69,13 +69,13 @@ heroku pg:psql
 You must have PostgreSQL locally installed for this to work. 
 
 #### PostgreSQL backups
-You can create one-off backups in the Heroku user interface, or via the command-line client. There is a limit on the number of backups you can have at any one time, which is determined by the [Heroku Postgres plan](https://devcenter.heroku.com/articles/heroku-postgres-plans#plan-tiers).
+You can create one-off backups in the Heroku user interface, or via the command-line client. There is a limit on the number of manual backups you can have at any one time, which is determined by the [Heroku Postgres plan](https://devcenter.heroku.com/articles/heroku-postgres-plans#plan-tiers). For example, any of the "Standard" plan options can have a maximum of 25 backups. After that, the oldest are removed when newer ones are made. 
 
 To create scheduled backups, use the command-line, i.e. 
 ```
 heroku pg:backups:schedule -a pulsar-encode --at "12:00 America/Los_Angelas"
 ```
-creates daily backups at noon.  
+creates daily backups at noon. The limit on the number of scheduled backups differs from that of manual backups, and is also plan-based. For example, "Standard" plans save daily backups for a week, and weekly backups are stored for a month. 
 
 ### Adding your source code
 Run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
