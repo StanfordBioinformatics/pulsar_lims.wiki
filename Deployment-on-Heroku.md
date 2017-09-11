@@ -126,5 +126,5 @@ rails c
 Expected string default value for '--jbuilder'; got true (boolean)
 Loading development environment (Rails 4.2.8)
 ```
-however, you will be connected to your production database, despite the output still mentioning the development environment. You can verify this with some queries. 
+however, you will be connected to your production database, despite the output still mentioning the development environment. You can verify this with some queries. See https://devcenter.heroku.com/articles/heroku-postgresql#connecting-in-rails and http://guides.rubyonrails.org/configuring.html#configuring-a-database section *3.1.4 Configuring a Database* for reference. 
 
