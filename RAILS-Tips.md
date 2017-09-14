@@ -175,9 +175,12 @@ we can show an example of a nested *model* form inside of another:
   <% end %>
 <% end %>
 ```
-Such form nesting would be useful whenever you want to allow the user to update an associated object or create one (as in this case) from one of the views of the parent object (the Person). Breaking it down a bit, 
+Such form nesting would be useful whenever you want to allow the user to update an associated object or create one (as in this case) from one of the views of the parent object (the Person). Note that for this to work properly, you must also add ```accepts_nested_attributes_for :pet``` in the Person model, and in your Person controller, you'd need to add some parameters to permit in the method named *person_params()*, which would look something like
+
+```pet_attributes: [:name, :type:]```
+
+Breaking it down a bit, 
 ```
 <%= f.simple_fields_for :pet, @pet do |ff| %>
 ```
-indicates that we are creating a nested form for a Pet inside of the context of a Person. As such, RAILS will automatically mangle the value of the input elements' *name* and *id* attributes. 
-biosample_crispr_attributes_donor_construct_id 
+indicates that we are creating a nested form for a Pet inside of the context of a Person. As such, for each input element (*name* and *type*), RAILS will automatically mangle the value of its *name* and *id* attributes. For example, the value for the *id* attribute of the *name* input won't simply be ```pet_name```, but rather ```person_pet_attributes_name```. 
