@@ -86,8 +86,9 @@ class Person < ActiveRecord::Base
 end
 
 class Pet < ActiveRecord::Base
+  PET_TYPES = ["Dog", "Cat"]
   validates :name, presence: true
-  validates :type, presence: true, inclusion: {in: ["Dog", "Cat"] }
+  validates :type, presence: true, inclusion: PET_TYPES
 end
 ```
 Thus, a _Person_ can have a _Pet_, the latter of which has two required fields, _:name_ and _:type_, where the latter can only have a value of "Dog" or "Cat". 
