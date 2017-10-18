@@ -115,15 +115,14 @@ heroku open
 ### Email support
 Pulsar uses email verification when new users signup. Pulsar expects the Mailgun addon to be used. Using a different one is a matter of changing some configuration variables. Follow along [here](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-mail-with-Mailgun) to get setup with email support. 
 
-### Using the RAILS console with your production database
-By default, the command ```rails c``` will start up the RAILS console using your development environment. Most often, that means connecting to the associated database that is locally on your machine. This could be sqlite (the default database when starting a new app), or perhaps MySQL or PostgreSQL if you specified using either of these in your ```database.yaml``` file. Pulsar is using PostgreSQL, and one you get to deploying an instance of Pulsar, you'll often find the need to use ```rails c``` while connected to your production database. Perhaps the easiest way to achieve that is to set the ```DATABASE_URL``` environment variable as follows:
-1) At the command-line, run ```heroku config``` and copy the value of the DATABASE_URL environment variable. 
+### Using the RAILS console or runner with your production database
+By default, the command ```rails c``` will start up the RAILS console using your development environment. Or, if you are running a script using ```rails runner```, this will also connect to your development environment. Most often, that means connecting to the associated database that is locally on your machine. This could be sqlite (the default database when starting a new app), or perhaps MySQL or PostgreSQL if you specified using either of these in your ```database.yaml``` file. As for Pulsar, it is using PostgreSQL in all environments, and once you get to deploying an instance of Pulsar you'll often find the need to use ```rails c``` or the rails runner while connected to your production (deployed) database. Perhaps the easiest way to achieve that is to set the ```DATABASE_URL``` environment variable as follows:
+1) At the command-line, run ```heroku config``` and copy the value of the DATABASE_URL environment variable (this should already be set as a production config variable as described earlier).
 2) Run ```export DATABASE_URL=$paste-contents-here```, where "$paste-contents-here" represents the value of what you copied above. 
 
-Now that you have an environment variable in your terminal session, when you type ```rails c```, you will see the typical output:
+Now that you have an environment variable in your terminal session, rails console and rails runner will connect to your production database. For example, when you type ```rails c```, you will see the typical output:
 ```
 rails c
-Expected string default value for '--jbuilder'; got true (boolean)
 Loading development environment (Rails 4.2.8)
 ```
 however, you will be connected to your production database, despite the output still mentioning the development environment. You can verify this with some queries. See https://devcenter.heroku.com/articles/heroku-postgresql#connecting-in-rails and http://guides.rubyonrails.org/configuring.html#configuring-a-database section *3.1.4 Configuring a Database* for reference. 
