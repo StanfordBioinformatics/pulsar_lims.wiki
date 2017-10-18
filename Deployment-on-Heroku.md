@@ -125,5 +125,7 @@ Now that you have an environment variable in your terminal session, ```rails c``
 rails c
 Loading development environment (Rails 4.2.8)
 ```
-however, you will be connected to your production database, despite the output still mentioning the development environment. You can verify this with some queries. See https://devcenter.heroku.com/articles/heroku-postgresql#connecting-in-rails and http://guides.rubyonrails.org/configuring.html#configuring-a-database section *3.1.4 Configuring a Database* for reference. 
+however, you will be connected to your production database, despite the output still mentioning the development environment. You can verify this with some queries. See https://devcenter.heroku.com/articles/heroku-postgresql#connecting-in-rails and http://guides.rubyonrails.org/configuring.html#configuring-a-database section *3.1.4 Configuring a Database* for reference.
+
+It is also worth mentioning that one can use ```heroku run bash``` to start a BASH terminal session that runs in the context of your deployed environment. From there, you could easily do ```rails c``` and be connected to your production database. However, its not always as convenient. For one, you'll be amassing charges for the extra dyno resources that you are consuming. Secondly, I'm not aware of how to copy a one off script or input file to a script that you want to run. For example, if you write a one-off script making use of some summary query, then it's easier to connect to your production database using the first method details, otherwise you'll probably have to commit the one-off script to the version-controlled repository, and then push that to heroku with ```git push heroku master```.
 
