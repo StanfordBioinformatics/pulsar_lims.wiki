@@ -1,3 +1,5 @@
+1. [Adding HTML entities in your stylesheets](#adding-html-entities-in-your-stylesheets)
+
 ### Adding HTML entities in your stylesheets
 This may be useful, for example, to append the Celsius symbol to all elements having some specific class. Lets say you define a 'celsius' class, and add this to any element that needs to display the Celsius symbol. To achieve this, write your CSS class as follows:
 
