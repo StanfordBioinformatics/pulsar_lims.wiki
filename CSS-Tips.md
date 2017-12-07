@@ -1,6 +1,6 @@
-1. [Adding HTML entities in your stylesheets](#adding-html-entities-in-your-stylesheets)
+1. [Adding Unicode symbols in your stylesheets](#adding-unicode-symbols-in-your-stylesheets)
 
-### Adding HTML entities in your stylesheets
+### Adding Unicode symbols in your stylesheets
 I use this to add non-ASCII symbols, for example, the Celsius symbol, to all elements having some specific class. Let's say you define a 'celsius' class and you add this to any element that needs to display the Celsius symbol. The relevant CSS would look like this:
 
 ```
