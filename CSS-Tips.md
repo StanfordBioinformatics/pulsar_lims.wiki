@@ -11,4 +11,4 @@ I use this to add non-ASCII symbols, for example, the Celsius symbol, to all ele
 }
 ```
 
-The '2103' here is the hexadecimal value of the UTF code point for &#8451;, and needs to be prefixed with a '\\'. See this [w3schools page](https://www.w3schools.com/charsets/ref_utf_letterlike.asp) that lists several different characters you can express in this manner. Note that if you wanted to code the symbol directly in HTML, you must prefix the code point with a '&#x' and suffix it with a semicolon, i.e. '&#x2103;'. 
+The '2103' here is the hexadecimal value of the UTF code point for &#8451;, and needs to be prefixed with a '\\'. See this [w3schools page](https://www.w3schools.com/charsets/ref_utf_letterlike.asp) that lists several different characters you can express in this manner. Note that if you wanted to code the symbol directly in HTML, you must prefix the code point with a '&#x' and suffix it with a semicolon, i.e. '\&#x2103;'. 
