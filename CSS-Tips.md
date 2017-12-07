@@ -9,4 +9,4 @@ This may be useful, for example, to append the Celsius symbol to all elements ha
 }
 ```
 
-The number 2103 is the hexadecimal value of the UTF code point for &#8451;.
+The number 2103 is the hexadecimal value of the UTF code point for &#2103;.
