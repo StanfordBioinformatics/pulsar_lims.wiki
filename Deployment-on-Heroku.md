@@ -20,7 +20,7 @@ Creating the app doesn't add the checkout of the codebase yet on the Heroku serv
 
 The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, which runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
-The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting-dyno-type) in which your web application is the free type. This is too limiting, so go ahead and upgrade it. Below, we upgrade the dyno type to the next level up - the "hobby" type:
+The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting-dyno-type) in which your web application runs is the free type. This is too limiting (in terms of physical resources), so go ahead and upgrade it. Below, we upgrade the dyno type to the next level up - the "hobby" type:
 
 ```
 heroku dyno:type web=hobby
