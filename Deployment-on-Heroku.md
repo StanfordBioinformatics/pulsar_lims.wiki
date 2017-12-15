@@ -16,7 +16,7 @@ Now, in your terminal, navigate to the top level directory that contains your ap
 Creating ⬢ lims... done
 ```
  
-Creating the app doesn't add your codebase yet (you simply have an app on Heroku called "lims", but it's empty). But it does create an empty git repo named "heroku", and you'll use this later when you do add your codebase.
+Creating the app doesn't add the checkout of the codebase yet (you simply have an app on Heroku called "lims", but it's empty). But it does create an empty git repo named "heroku", and you'll use this later when you do add your codebase.
 
 The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, which runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
