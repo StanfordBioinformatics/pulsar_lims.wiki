@@ -25,7 +25,7 @@ The default [dyno type](https://devcenter.heroku.com/articles/dyno-types#setting
 ```
 heroku dyno:type web=hobby
 ```
-
+Above, "web" is the type of dyno I'm running (see dynoThere are web server dynos, and 
 ### Creating the Postgres database
 New Rails apps on Heroku get a default, free Postgres add-on on the first code push. There are many different Postgres [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up. This should be done before pushing any code to Heroku - with Rails apps on Heroku, all add-ons must be specified before the first release is created.
 
