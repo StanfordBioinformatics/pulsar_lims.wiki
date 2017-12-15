@@ -71,7 +71,6 @@ heroku pg:psql
 You must have PostgreSQL locally installed for this to work. 
 
 #### PostgreSQL backups
- , which is determined by the [Heroku Postgres plan](https://devcenter.heroku.com/articles/heroku-postgres-plans#plan-tiers). For example, any of the "Standard" plan options can have a maximum of manual 25 backups. After that, the oldest are removed when newer ones are made. 
 You can create one-off backups or scheduled backups; see examples of each below. 
 
 ##### Manual backup:
