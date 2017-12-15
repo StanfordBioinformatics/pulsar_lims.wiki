@@ -85,7 +85,7 @@ heroku pg:backups:schedule -a pulsar-encode --at "12:00 America/Los_Angelas"
 ```
 creates daily backups at noon. 
 
-There is a plan-based limit on the number of manual backups that an app can have at any one time, likewise for scheduled backups. For example, the Standard plans limits manual backups to 25. For scheduled backups, the last seven days worth are retained (regardless of plan), and there are also weekly backups that do differ by plan (the last 4 for Standard plans).
+There is a plan-based limit on the number of manual backups that an app can have at any one time, likewise for scheduled backups. For example, the Standard plans limits manual backups to 25. For scheduled backups, the last seven days worth are retained (regardless of plan), and there are also weekly backups whose numbers do differ by plan (the last 4 for Standard plans).
 
 ### Adding your source code
 Run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
