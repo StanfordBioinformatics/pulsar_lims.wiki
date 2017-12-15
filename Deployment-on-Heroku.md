@@ -28,7 +28,7 @@ heroku dyno:type web=hobby
 Above, "web" is specifying the configuration of the dyno (there are web dynos that receive HTTP traffic, worker dynos, and one-off dynos; see [See Dyno Configurations](https://devcenter.heroku.com/articles/dynos#dyno-configurations)). We only have one dyno so far, and that is a web dyno (specified in the Procfile), but we still need to be explicit about which dyno configuration we are scaling up. 
 
 ### Creating the Postgres database
-New Rails apps on Heroku get a default, free Postgres add-on on the first code push. There are many different Postgres [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up. This should be done before pushing any code to Heroku - with Rails apps on Heroku, all add-ons must be specified before the first release is created.
+New Rails apps on Heroku by default get a free Postgres add-on on the first code push. There are many different Postgres [pricing plans](https://elements.heroku.com/addons/heroku-postgresql#pricing), and the free one is pretty limited. Therefore, you'll want to scale it up. This should be done before pushing any code to Heroku - with Rails apps on Heroku, all add-ons must be specified before the first release is created.
 
 ``` 
 >heroku addons:create heroku-postgresql:standard-0  
