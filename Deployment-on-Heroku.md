@@ -10,10 +10,10 @@ A note regarding the web server that Pulsar is configured to use: This repo cont
 web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
 ```
 
-Now, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku:
+Now, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku using the app name of your liking (lets just simply call it "lims" for the sake of this tutorial:
 ```
->heroku create pulsar-encode  
-Creating ⬢ pulsar-encode... done
+>heroku create lims  
+Creating ⬢ lims... done
 ```
  
 Creating the app doesn't add your codebase yet. But it does create an empty git repo named "heroku", and you'll use this later when you do add your codebase.
