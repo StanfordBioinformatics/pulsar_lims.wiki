@@ -41,6 +41,7 @@ postgresql-concave-14404 is being created in the background. The app will restar
 Use heroku addons:info postgresql-concave-14404 to check creation progress  
 Use heroku addons:docs heroku-postgresql to view documentation  
 ```
+The database is empty right now, and that's normal. 
 
 #### Getting information about your Postgres database
 Details on Postgres database can be acquired with the ```heroku pg:info``` command, i.e.:
