@@ -1,5 +1,5 @@
-### Creating a Heroku app
-You'll need to make sure to have the most recent version of this codebase cloned on your local workstation.  
+### Creating your own Pulsar instance on Heroku
+First, clone this repository to your local workstation: 
 ```
 git clone https://github.com/nathankw/pulsar_lims.git
 ```
