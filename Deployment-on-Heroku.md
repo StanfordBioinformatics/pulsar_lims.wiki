@@ -87,8 +87,8 @@ creates daily backups at noon.
 
 There is a plan-based limit on the number of manual backups that an app can have at any one time, likewise for scheduled backups. For example, the Standard plans limits manual backups to 25. For scheduled backups, the last seven days worth are retained (regardless of plan), and there are also weekly backups whose numbers do differ by plan (the last 4 for Standard plans).
 
-### Adding your source code
-Run the following command to push your codebase from the git repo that you've been using to the one that Heroku just created for you when you created the app:
+### Adding the Pulsar source code
+Run the following command to push the tip of the master branch of Pulsar (on GitHub) to the new Git repo that Heroku just created for you when you created the app:
 ```
 >git push heroku master  
 ```
