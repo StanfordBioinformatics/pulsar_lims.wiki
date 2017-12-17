@@ -18,7 +18,7 @@ Now, in your terminal, `cd` into the `pulsar_lims` directory that contains the c
 Creating ⬢ lims... done
 ```
 
-Creating the app doesn't add the checkout of the codebase yet on the Heroku server. You simply have an app on Heroku called "lims" that just has an empty git repo, which you'll use later on when you do add your codebase. This empty git repo is added as a remote under the name "heroku" in your local repo. 
+Creating the app doesn't add the checkout of the codebase yet on the Heroku server. You simply have an app on Heroku called "lims" that just has an empty git repo, which you'll use later on when you do add your codebase. This empty git repo is added as a remote under the name *heroku* in your local repo. 
 
 The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, which runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
@@ -90,7 +90,7 @@ creates daily backups at noon.
 There is a plan-based limit on the number of manual backups that an app can have at any one time, likewise for scheduled backups. For example, the Standard plans limits manual backups to 25. For scheduled backups, the last seven days worth are retained (regardless of plan), and there are also weekly backups whose numbers do differ by plan (the last 4 for Standard plans).
 
 ### Adding the Pulsar source code
-Run the following command to push the tip of the master branch of Pulsar (on GitHub) to the new Git repo that Heroku just created for you when you created the app:
+Run the following command to push the local master branch of your Pulsar checkout to the *heroku* remote that was just created for you when you created the Heroku app:
 ```
 >git push heroku master  
 ```
