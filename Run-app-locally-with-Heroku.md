@@ -35,7 +35,7 @@ If you need access to create and edit objects, please email support at nathankw@
 ...
 ```
 
-You can copy the link out of this and enter it into your browser to satisfy the confirmation. Alternatively, you can do this directly on the command-line in the RAILS console:
+You can copy the link out of this and enter it into your browser to satisfy the confirmation. Alternatively, you can do this directly on the command-line in the RAILS console by just setting the time of the confirmation via the `User.confirmed_at` attribute:
 ```
 encyclia:users nathankw$ rails c
 Loading development environment (Rails 4.2.8)
