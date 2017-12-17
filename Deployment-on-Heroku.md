@@ -1,3 +1,5 @@
+This article is about deploying on Heroku for a production instance. You may want to instead test locally. You can test locally using the `heroku local` command. See [here](https://github.com/nathankw/pulsar_lims/wiki/Run-app-locally-with-Heroku) for details.
+
 ### Creating your own Pulsar instance on Heroku
 Make sure to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer.
 
