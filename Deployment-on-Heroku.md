@@ -12,13 +12,13 @@ A note regarding the web server that Pulsar is configured to use: This repo cont
 web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
 ```
 
-Now, in your terminal, `cd` navigate into the `pulsar_lims` directory that contains the code you checked out above. Then create an app space on Heroku using the app name of your liking (lets just simply call it "lims" for the sake of this tutorial:
+Now, in your terminal, `cd` into the `pulsar_lims` directory that contains the code you checked out above. Then create an app space on Heroku using the app name of your liking (let's just simply call it "lims" for the sake of this tutorial:
 ```
 >heroku create lims  
 Creating ⬢ lims... done
 ```
- 
-Creating the app doesn't add the checkout of the codebase yet on the Heroku server. You simply have an app on Heroku called "lims" that is currently empty, albeit it does create an empty git repo named "heroku" that you'll use later on when you do add your codebase.
+
+Creating the app doesn't add the checkout of the codebase yet on the Heroku server. You simply have an app on Heroku called "lims" that just has an empty git repo, which you'll use later on when you do add your codebase. This empty git repo is added as a remote under the name "heroku" in your local repo. 
 
 The web application runs in a [dyno](https://devcenter.heroku.com/articles/dynos#dynos), what Heroku defines as a lightweight linux container, which runs on Ubuntu 16.04 (see Heroku [stacks](https://devcenter.heroku.com/articles/stack) for details). 
 
