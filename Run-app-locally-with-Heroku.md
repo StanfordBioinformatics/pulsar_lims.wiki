@@ -8,4 +8,27 @@ It's best if you go ahead and [set up an S3 bucket](https://github.com/nathankw/
 undefined method `presigned_post' for nil:NilClass
 ```
 
-Heroku uses Mailgun - a Heroku addon that incurs additional charges - to send email containing a confirmation link when new users sign up. If you are only using Pulsar to test it out locally, then you don't need to add Mailgun. Hence, you can omit from the .env file the Mailgun environment variables that were discussed on the deployment page. If you do that though, you'll have to look in the log file for the confirmation code. Pulsar still logs the message that it would have sent out had email been configured, so you can parse the confirmation code out of there. 
+Heroku uses Mailgun - a Heroku addon that incurs additional charges - to send email containing a confirmation link when new users sign up. If you are only using Pulsar to test it out locally, then you don't need to add Mailgun. Hence, you can omit from the .env file the Mailgun environment variables that were discussed on the deployment page. If you do that though, you'll have to look in the log file for the confirmation code. Pulsar still logs the message that it would have sent out had email been configured, so you can parse the confirmation code out of there. For example, you would see something like this in the log file for a new user named bob:
+
+...
+Sent mail to bob@gmail.com (25.7ms)
+Date: Sun, 17 Dec 2017 00:05:34 -0800
+From: pulsar-encode@pulsar-encode.stanford.edu
+To: bob@gmail.com
+Message-ID: <5a36254ea6f43_a2f83fe96c8a1d541241e@encyclia.local.mail>
+Subject: New Account on Pulsar
+Mime-Version: 1.0
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<p>Welcome bob@gmail.com!</p>
+
+<p>You can confirm your account email through the link below:</p>
+
+<p><a href="http://localhost/users/confirmation?confirmation_token=nUT5Soc8eMwkz9tthxi7">Confirm my account</a></p>
+
+<p>Once your account is active, you'll have viewer status by default.<br>
+If you need access to create and edit objects, please email support at nathankw@stanford.edu<br>
+</p>
+...
