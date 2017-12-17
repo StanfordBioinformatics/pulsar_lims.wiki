@@ -1,16 +1,18 @@
 ### Creating your own Pulsar instance on Heroku
-First, clone this repository to your local workstation: 
+Make sure to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer.
+
+Next, clone the current repository to your local workstation: 
 ```
 git clone https://github.com/nathankw/pulsar_lims.git
 ```
-Make sure to have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed on your local computer. 
+You need a local checkout when you create your Heroku app, describe below. 
 
 A note regarding the web server that Pulsar is configured to use: This repo contains a [Procfile](https://devcenter.heroku.com/articles/ruby-default-web-server) in the top-level folder of the repo. Heroku looks for a Procfile in the app's root directory to determine what type of web server to use and how to start it up. If no Procfile is present, then the default web server used will be WEBrick, and you don't want that - it's a single-threaded process and can thus only handle one request at a time.  Pulsar LIMS is configured to use the Puma web server by default, as it contains this in its Procfile:
 ```
 web: bundle exec puma -t 5:5 -p ${PORT:-3000} -e ${RACK_ENV:-development}
 ```
 
-Now, in your terminal, navigate to the top level directory that contains your app. Then create an app space on Heroku using the app name of your liking (lets just simply call it "lims" for the sake of this tutorial:
+Now, in your terminal, `cd` navigate into the `pulsar_lims` directory that contains the code you checked out above. Then create an app space on Heroku using the app name of your liking (lets just simply call it "lims" for the sake of this tutorial:
 ```
 >heroku create lims  
 Creating ⬢ lims... done
