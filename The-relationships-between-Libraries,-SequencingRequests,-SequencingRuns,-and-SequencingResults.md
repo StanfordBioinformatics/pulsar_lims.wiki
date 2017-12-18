@@ -1,8 +1,8 @@
-A Library object in Pulsar may only have one barcode associated to it. A barcode is represented as either a Barcode object, or a PairedBarcode object. A pooled library is represented in Pulsar through a SequencingRequest object, which can have many Libraries.
+A **Library** object in Pulsar may only have one barcode associated to it. A barcode is represented as either a Barcode object, or a PairedBarcode object. A pooled library is represented in Pulsar through a SequencingRequest object, which can have many Libraries.
 
-A SequencingRequest object represents the intention to sequence one or more Libraries together. It can have many Libraries, which would indicate a pooled library within the user's experiment (i.e. each Library has a single barcode) and the Libraries may come from unrelated experiments. A SequencingRequest has one or more SequencingRun objects. 
+A **SequencingRequest** object represents the intention to sequence one or more Libraries together. It can have many Libraries, which would indicate a pooled library within the user's experiment (i.e. each Library has a single barcode) and the Libraries may come from unrelated experiments. A SequencingRequest has one or more SequencingRun objects. 
 
-A SequencingRun indicates the sequencing center where the libraries (or library) on the SequencingRequest were sequenced, as well as the sequencing platform (i.e. Illumina MiSeq, Illumina HiSeq 4000). If the same SequencingRequest is sequenced multiple times, then it will have multiple SequencingRun objects. 
+A **SequencingRun** indicates the sequencing center where the libraries (or library) on the SequencingRequest were sequenced, as well as the sequencing platform (i.e. Illumina MiSeq, Illumina HiSeq 4000). If the same SequencingRequest is sequenced multiple times, then it will have multiple SequencingRun objects. 
 
 Each SequencingRun has one or more SequencingResult objects, depending on the number of Libraries on the SequencingRequest. A SequencingResult indicates where the FASTQ files are stored, as well as the read counts. 
 
