@@ -121,6 +121,7 @@ Now that you have a Postgres database, you now need to load the schema and any s
 ```
 heroku run rake db:setup
 ```
+The above command creates the schema for your database, using as input the schema file found in ```db/schema.rb```. Then, the command loads your database with the seed data found in ```db/seeds.rb```. 
 
 ### Opening your web app
 ```
