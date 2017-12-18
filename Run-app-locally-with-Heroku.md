@@ -55,3 +55,6 @@ pry(main)> u.save
 ```
 ### Loading the schema and seed data
 See the [corresponding section](https://github.com/nathankw/pulsar_lims/wiki/Deployment-on-Heroku#loading-the-schema-and-seed-data) on the deployment page. 
+
+### Opening your web app
+Direct your browser to http://localhost:5000.
