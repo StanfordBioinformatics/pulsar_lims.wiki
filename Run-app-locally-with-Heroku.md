@@ -15,8 +15,8 @@ It's best if you go ahead and [set up an S3 bucket](https://github.com/nathankw/
 ```
 undefined method `presigned_post' for nil:NilClass
 ```
-### Setting up Mailgun
-Heroku uses Mailgun - a Heroku addon that incurs additional charges - to send email containing a confirmation link when new users sign up. If you are only using Pulsar to test it out locally, then you don't need to add Mailgun. Hence, you can omit from the .env file the Mailgun environment variables that were discussed on the deployment page. If you do that though, you'll have to look in the log file for the confirmation code. The log file is located in the app root at `logs/development.log`. Pulsar still logs the message that it would have sent out had email been configured, so you can parse the confirmation code out of there. For example, you would see something like this in the log file for a new user named bob:
+### Email confirmation for new user accounts
+Heroku uses Mailgun - a Heroku addon that incurs additional charges - to send email containing a confirmation link to new users upon signing up. If you are only using Pulsar to test it out locally, then you don't need to add Mailgun. Hence, you can omit from the .env file the MAILGUN* environment variables that were discussed on the deployment page. If you do that though, you'll have to look in the log file for the confirmation code. The log file is located in the app root at `logs/development.log`. Pulsar still logs the message that it would have sent out had email been configured, so you can parse the confirmation code out of there. For example, you would see something like this in the log file for a new user named bob:
 
 ```
 ...
@@ -43,7 +43,7 @@ If you need access to create and edit objects, please email support at nathankw@
 ...
 ```
 
-You can copy the link out of this and enter it into your browser to satisfy the confirmation. Alternatively, you can do this directly on the command-line in the RAILS console by just setting the time of the confirmation via the `User.confirmed_at` attribute:
+You can copy the link out of this and enter it into your browser to satisfy the confirmation, thereby activating the user's account. Alternatively, you can do this directly on the command-line in the RAILS console by just setting the time of the confirmation via the `User.confirmed_at` attribute, i.e.:
 ```
 encyclia:users nathankw$ rails c
 Loading development environment (Rails 4.2.8)
