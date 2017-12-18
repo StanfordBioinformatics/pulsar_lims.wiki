@@ -51,3 +51,5 @@ pry(main)> u = User.last
 pry(main)> u.confirmed_at = Time.now()
 pry(main)> u.save
 ```
+### Loading the seed data
+See the [corresponding section](https://github.com/nathankw/pulsar_lims/wiki/Deployment-on-Heroku#loading-the-schema-and-seed-data) on the deployment page. 
