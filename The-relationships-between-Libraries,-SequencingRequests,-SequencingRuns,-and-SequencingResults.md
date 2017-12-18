@@ -4,7 +4,7 @@ A **SequencingRequest** object represents the intention to sequence one or more 
 
 A **SequencingRun** indicates the realization of a SequencingRequest and identifies the sequencing run name (provided by the sequencing center) and flowcell lane. If the same SequencingRequest is sequenced multiple times, then it will have multiple SequencingRun objects. Each SequencingRun has one or more SequencingResult objects, depending on the number of Libraries on the SequencingRequest. 
 
-A SequencingResult indicates where the FASTQ sequencing results are stored for a particular Library, as well as the read counts. 
+A **SequencingResult** indicates where the FASTQ sequencing results are stored for a particular Library, as well as the read counts. 
 
 A SequencingRequest object has one SequencingResult object. This SequencingResult object is moreless a container of BarcodeSequencingResults. There is a BarcodeSequencingResult for each barcode in each Library on the SequencingRequest, and contains a link to the Library containing the barcode . Again, there should only be one pooled library containing several barcoded samples on the SequencingRequest, or one or more Libraries, each of which contains a single barcoded sample. 
 The BarcodeSequencingResults are shown as a table on the SequencingRequest object, allowing for the user to get a summary view on the sequencing results per barcode. 
