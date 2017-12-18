@@ -9,6 +9,7 @@ source .env
 rails s
 ```
 
+### Setting up an S3 bucket
 It's best if you go ahead and [set up an S3 bucket](https://github.com/nathankw/pulsar_lims/wiki/Setting-up-a-S3-Bucket) as mentioned on the deployment page, so that you can set the relevant AWS environment variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, and S3_BUCKET) in the `.env` file. You can omit this step if you don't plan on uploading any files when you test locally. It's worth noting here that there are some form fields that upload files directly to the database (i.e. protocols that can be reused across different objects), and you'll be just fine in this case. But other form fields upload image files and other one-off files to a specified AWS bucket. In this latter case, you'll run into trouble when skipping these environment variables, and see an error that reads:
 
 ```
