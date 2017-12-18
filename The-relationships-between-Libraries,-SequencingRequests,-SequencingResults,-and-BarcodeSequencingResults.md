@@ -1,6 +1,10 @@
-A Library object in Pulsar may have one barcode or multiple barcodes (pooled library), just like a library created within the lab. In an experiment, the user may not want to represent individual barcoded libraries in Pulsar for each barcode, especially for experiments having many tens of barcodes as is often the case in ssRNA-Seq or ssATAC-Seq, as doing so may be cumbersome.  If the user pools the individual libraries into a single, pooled library for sequencing, that is easier to model and is supported in Pulsar. 
+A Library object in Pulsar may only have one barcode associated to it. A barcode is represented as either a Barcode object, or a PairedBarcode object. A pooled library is represented in Pulsar through a SequencingRequest object, which can have many Libraries.
 
-A SequencingRequest object represents the intention to sequence one or more Libraries together. It can have many Libraries, which would indicate a pooled library within the user's experiment (i.e. each Library has a single barcode) and the Libraries may come from unrelated experiments. A pooled library can also be represented in Pulsar as a single Library object, and in this case each of the barcoded samples comes from the same experiment (i.e. ssATAC-Seq). 
+A SequencingRequest object represents the intention to sequence one or more Libraries together. It can have many Libraries, which would indicate a pooled library within the user's experiment (i.e. each Library has a single barcode) and the Libraries may come from unrelated experiments. A SequencingRequest has one or more SequencingRun objects. 
+
+A SequencingRun indicates the sequencing center where the libraries (or library) on the SequencingRequest were sequenced, as well as the sequencing platform (i.e. Illumina MiSeq, Illumina HiSeq 4000). If the same SequencingRequest is sequenced multiple times, then it will have multiple SequencingRun objects. 
+
+Each SequencingRun has one or more SequencingResult objects, depending on the number of Libraries on the SequencingRequest. A SequencingResult indicates where the FASTQ files are stored, as well as the read counts. 
 
 A library can have multiple sequencing results, which would indicate that the same biological replicate and the same technical replicate is sequenced multiple times. Each time a library needs to be sequenced, a SequencingRequest object should be created. Even if the library will be sequenced on two lanes of the same Illumina flowcell, there should be two SequencingRequests created.
 
