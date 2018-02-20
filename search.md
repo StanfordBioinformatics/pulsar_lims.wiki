@@ -1,0 +1,1 @@
+This page is for the search box at the top and middle of the application layout.
