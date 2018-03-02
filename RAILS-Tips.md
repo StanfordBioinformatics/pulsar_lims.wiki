@@ -197,7 +197,7 @@ rails g migration create_join_table_biosamples_treatments biosamples treatments
 ```
 
 ### Tips for gem installation issues
-Sometimes, installing a gem can be painful. That pain for me was nokogiri (not that nokogiri is the problem). It has a dependency on libiconv. The first time I tried to install it, I got the error the this library was missing. So, on my Mac, I installed it with brew:
+Sometimes, installing a gem can be painful. That pain for me was nokogiri (not that nokogiri is the problem). It has a dependency on libiconv. The first time I tried to install it, I got the error that this library was missing. So, on my Mac, I installed it with brew:
 ```
 brew install libiconv
 ```
