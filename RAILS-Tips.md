@@ -211,7 +211,12 @@ Note that doing so can interfere with building software.
 If you need to have this software first in your PATH instead consider running:
   echo 'export PATH="/usr/local/opt/libiconv/bin:$PATH"' >> ~/.bash_profile
 ```
-Turns out though that, with [Xcode Command Line Tools](https://developer.xamarin.com/guides/testcloud/calabash/configuring/osx/install-xcode-command-line-tools/) already installed, many of the system library dependency issues will already be satisified. You just need to tell the RubyGems to use the system libraries using the ```--use-system-libraries``` flag. That allowed me to install nokogiri as follows:
+Turns out though that, with [Xcode Command Line Tools](https://developer.xamarin.com/guides/testcloud/calabash/configuring/osx/install-xcode-command-line-tools/) already installed, many of the system library dependency issues will already be satisified. You just need to tell the nokogiri to use the system libraries using the ```--use-system-libraries``` flag. That allowed me to install nokogiri as follows:
 ```
 gem install nokogiri -- --use-system-libraries
 ``` 
+The documentation for that flag is:
+```
+Use system libraries instead of building and using the bundled libraries.
+```
+which lives in nokogiri's ```extconf.rb``` file. 
