@@ -1,0 +1,2 @@
+### Making a responsive table within a div
+Add the Bootstrap class ```table-responsive``` to the ```<div>``` element. In the ```<table>``` element, you'll want to add at least the ```table``` Bootstrap class.  
