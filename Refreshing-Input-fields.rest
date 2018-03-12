@@ -11,8 +11,8 @@ If you guessed AJAX, then you'd be correct. A refresh icon is added right after 
 $("label.refresh").after('<i class="refresh fa fa-refresh"></i>')
 
 The tedious part though is that a custom click handler needs to be registered with each refresh icon. Extending the example above regarding a user interacting with the form for filling out a new biosample, the donor selection input looks like this::
-
- <%= f.association :donor, 
+  
+  <%= f.association :donor, 
      collection: Donor.order(:name), 
      label_method: :name, 
      prompt: "Choose The Donor",
@@ -27,8 +27,8 @@ The important part in this stub is the addition of the "refresh" class to the la
 
 The next important task is to add the click handler. I did this in the biosamples.js.coffee file as follows::
 
-#Refresh the donors list in the form when the refresh fa-icon is clicked:                            
-  $(document).on "click", "i.refresh", (event) ->                                                      
-    $.get "/donors/select_options", (responseText,status,jqXHR) ->                                     
-      $(".biosample_donor select").html(responseText) 
+  #Refresh the donors list in the form when the refresh fa-icon is clicked:                            
+    $(document).on "click", "i.refresh", (event) ->                                                      
+      $.get "/donors/select_options", (responseText,status,jqXHR) ->                                     
+        $(".biosample_donor select").html(responseText) 
 
