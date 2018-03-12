@@ -45,7 +45,11 @@ To finish our refresh logic, we just need to add a new controller action and a n
 
 And the code for the dedicated view is simply::
 
-  <%= options_for_select @records.map {|rec| [rec.name, rec.id]} %>
+  <% options = @records.order(:name).map {|rec| [rec.name, rec.id]} %>                                   
+  <% if not defined?(@no_blank) %>                                                                       
+    <% options.unshift(["",""]) %>                                                                       
+  <% end %>                                                                                              
+  <%= options_for_select(options) %> 
 
 This view only need be written once and is stored at ``views/application_partials/select_options.html.erb``. Note that it is not a partial, rather an actual view, despite it being placed in the custom ``application_partials`` folder.  
 Don't forget to add your new route as well. 
