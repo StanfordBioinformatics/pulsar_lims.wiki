@@ -28,7 +28,8 @@ The important part in this stub is the addition of the "refresh" class to the la
 The next important task is to add the click handler. I did this in the biosamples.js.coffee file as follows::
 
   #Refresh the donors list in the form when the refresh fa-icon is clicked:                            
-  $(document).on "click", "i.refresh", (event) ->                                                      
+  $(document).on "click", ".biosample_donor i.refresh", (event) ->                                                      
     $.get "/donors/select_options", (responseText,status,jqXHR) ->                                     
       $(".biosample_donor select").html(responseText) 
 
+Notice that I added **biosample_donor** in the jQuery selector to find the right icon tag with a "refresh" class. This is necessary to restrict the icon with which I register the click event callback. Why? Because there are other input fields in this form that may need to be refreshed in the same manner, i.e. the Biosample model also links to the Vendor model. The label tag for the selection input for vendors also has the "refresh" class, so too gets a refresh icon, and it needs to have its very own click event handler.
