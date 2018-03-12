@@ -40,13 +40,14 @@ To finish our refresh logic, we just need to add a new controller action and a n
     #Called via ajax.                                                                                  
     #Typically called when the user selects the refresh icon in any form that has a donors input.   
     @records = Donor.all                                                                               
-    render layout: false                                                                               
+    render "application_partials/select_options", layout: false                                                                               
   end                      
 
 And the code for the dedicated view is simply::
 
   <%= options_for_select @records.map {|rec| [rec.name, rec.id]} %>
 
+This view only need be written once and is stored at ``views/application_partials/select_options.html.erb``. Note that it is not a partial, rather an actual view, despite it being placed in the custom ``application_partials`` folder.  
 Don't forget to add your new route as well. 
 
 Summary
