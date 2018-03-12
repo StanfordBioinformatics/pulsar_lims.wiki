@@ -28,7 +28,7 @@ The important part in this stub is the addition of the "refresh" class to the la
 The next important task is to add the click handler. I did this in the biosamples.js.coffee file as follows::
 
   #Refresh the donors list in the form when the refresh fa-icon is clicked:                            
-    $(document).on "click", "i.refresh", (event) ->                                                      
-      $.get "/donors/select_options", (responseText,status,jqXHR) ->                                     
-        $(".biosample_donor select").html(responseText) 
+  $(document).on "click", "i.refresh", (event) ->                                                      
+    $.get "/donors/select_options", (responseText,status,jqXHR) ->                                     
+      $(".biosample_donor select").html(responseText) 
 
