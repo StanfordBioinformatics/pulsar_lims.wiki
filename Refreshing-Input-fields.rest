@@ -51,4 +51,5 @@ Don't forget to add your new route as well.
 
 Summary
 -------
-You'll need to following the convention outlined above to any selection input that may need to be refreshed. 
+You'll need to follow the convention outlined above to any selection input that may need to be refreshed. 
+Quite a bit of boiler-plate code, unfortunately, and if I find a better way to do this then I'll update this section.  
