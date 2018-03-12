@@ -47,3 +47,8 @@ And the code for the dedicated view is simply::
 
   <%= options_for_select @records.map {|rec| [rec.name, rec.id]} %>
 
+Don't forget to add your new route as well. 
+
+Summary
+-------
+You'll need to following the convention outlined above to any selection input that may need to be refreshed. 
