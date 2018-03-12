@@ -1,3 +1,3 @@
-When filling out a form, there are often selection input fields containing items from another model. This selection can become stale and a refresh is then needed in order to allow the user to continue without having to retype everything after a manual page refresh. 
+When filling out a form, there are often selection input fields containing items from another model. A selection can become stale, in which case it should be refreshed in order to allow the user to continue without having to retype all form inputs due to a manual, full-page refresh. 
 
 Why might the selection items become stale? As an example, the Biosample model links to the Donor model and the Donor is a required field. When entering a new biosample, the user will need to select the right donor. If the donor that is needed doesn't appear in the donor selection field, then the user will need to open a new tab, go to the Donors page, and add a new donor record. 
