@@ -233,6 +233,6 @@ Next, we specify the ``restrict_with_exception`` dependency in the author model 
 has_many :books, dependent: :restrict_with_exception
 ```
 
-This changes the default behavior when an author is deleted from the database. If the author doesn't have any books, then none of this matters. But if the author has any books, then when ``restrict_with_exception`` is set, an exception by the class of ``ActiveRecord::DeleteRestrictionError`` will be raised, when you should handle gracefully in the application controller. I wanted to detail this since the documentation doesn't indicate the type of error that is raised. 
+This changes the default behavior when an author is deleted from the database. If the author doesn't have any books, then none of this matters. But if the author does has one or more books, then when ``restrict_with_exception`` is set, an exception by the class of ``ActiveRecord::DeleteRestrictionError`` will be raised, when you should handle gracefully in the application controller. I wanted to detail this since the documentation doesn't indicate the type of error that is raised. 
 
 What happens if we don't specify the ``dependent`` option at all? Well, the default value kicks in, and whichver value that is depends on the type of relationship at hand. For as has_many, the default value is ``nullify``, which means to set the foreign key to NULL. In our example, deleting an author with books using the default dependency strategy would mean that the associate books would get a NULL value in place of the author foreign key. 
