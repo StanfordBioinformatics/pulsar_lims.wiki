@@ -225,9 +225,9 @@ which lives in nokogiri's ```extconf.rb``` file.
 ### The dependency option of a relation specification
 When specifying a relationship in one model to another model, i.e. via the has_many, has_one, belongs_to ..., there is the ``dependent`` option that you can use to specify what happens when a model record is deleted. This option can take one of several values, and the one that we'll expand on here about is the ``restrict_with_exception`` option. Only the has_one and has_many relations can use this dependency option. 
 
-Let's imagine an easy scenario where a book has only one author, but an author can have many books. In the Author model, we can specify the relationship between authors and books by using ``has_many :books``. In the book model, we'll also specify a reverse relationship, so that anytime someone is viewing a book they can easily see the author of the book. To do that, in the book model we write ``belongs_to :author``. 
+Let's imagine an easy scenario where a book has only one author, but an author can have many books. In the author model, we can specify the relationship between authors and books by using ``has_many :books``. In the book model, we'll also specify a reverse relationship, so that anytime someone is viewing a book they can easily see the author of the book. To do that, in the book model we write ``belongs_to :author``. 
 
-Next, we specify the ``restrict_with_exception`` dependency in the Author model like so:
+Next, we specify the ``restrict_with_exception`` dependency in the author model like so:
 
 ```
 has_many :books, dependent: :restrict_with_exception
