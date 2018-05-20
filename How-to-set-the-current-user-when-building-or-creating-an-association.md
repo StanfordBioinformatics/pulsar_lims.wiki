@@ -105,9 +105,9 @@ We are simply adding back the wrapper lines that we removed from the *form* to t
 At this point, we have a Book *form* that we can embed in other model views, and we can set our own custom submit button on it. Next, we'll do an example of just that - embedding the Book *form* partial into the *show* view of an Author. 
 
 #### Embedding the Book *form* partial in the *show* view of an Author
-We want an *Add Book* button that, when clicked, will result in a Book form that appears on the Author *show* view (i.e. via jQuery). The action that the button posts to should be a custom one defined in the Author controller. This custom action should set the ```@biosample``` instance variable, as we will reference this in the Author's *show* view. We won't cover the jQuery logic here, as that's a separate topic on it's own. What we'll demonstrate is the HTML code to render the Biosample *form* partial. 
+We want an *Add Book* button that, when clicked, will result in a Book form that appears on the Author *show* view (i.e. via jQuery).
 
-The HTML that you'll want to insert upon a click of the user on the *Add Book* button is shown below:
+The HTML that you'll want to insert into the Author's *show* view upon a user click on the *Add Book* button is shown below:
 
 ```
 <%= simple_form_for @author do |f| %>
