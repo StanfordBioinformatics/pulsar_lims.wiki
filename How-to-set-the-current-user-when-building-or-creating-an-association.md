@@ -151,10 +151,10 @@ If present, it will be a hash of hash objects, each being either a new Book or a
 def update
   ...
   author_params_copy = author_params
-  if author_params[:books_attributes].present?
-    author_params[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
+  if author_params_copy[:books_attributes].present?
+    author_params_copy[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
       next if book_params.include?(:id) #Because the user is updating a book
-      author_params[:books_attributes][pos][:user_id] = current_user.id
+      author_params_copy[:books_attributes][pos][:user_id] = current_user.id
     end 
   end
   ...
@@ -165,10 +165,10 @@ Lets add to this code chunk the ```respond_to``` block:
 def update
   ...
   author_params_copy = author_params
-  if author_params[:books_attributes].present?
-    author_params[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
+  if author_params_copy[:books_attributes].present?
+    author_params_copy[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
       next if book_params.include?(:id) #Because the user is updating a book
-      author_params[:books_attributes][pos][:user_id] = current_user.id
+      author_params_copy[:books_attributes][pos][:user_id] = current_user.id
     end 
   end
 
@@ -188,7 +188,7 @@ def update
 end 
 ```
 
-Now, when the new Book is successfully saved to the database, it will store the current user in it's *user* foreign key, in addition to the Book being associated with the Author. After a successful save, the user will be redirected back to the Author's *show* view. But what if something goes wrong and the save isn't successful? This could be the case if the users omits a required field in the new Book form. Since both first_name and last_name are required fields in the Book model, if the user fails to omit either of these then that will result in validation errors. It would be helpful to be able to see such validation errors. By default, when an object fails validation, Rails configures the *update* or *create* actions to render the *edit* view for the current controller. We don't want that because in our case, the Author's *edit* view doesn't contain the embedded Book *form* partial. We need to a way to tell the *update* action to render the *show* view instead on validation error. We accomplish this by making use of the *flash*. The *flash* is used to store session attributes that have a short-term life-span; they only survive one more HTTP request. Thus, going back to the original Author action that the *Add Book* button posts to, we need to include ```flash[:action] = :show```. Again, this action is responsible for producing the HTML that will be inserted into the Author *show* view when the *Add Book* button is clicked. The next action that the user would perform to keep the chain of events moving is to click on the submit button in the embedded form. This is the additional HTTP request and the last one in which the ```:action``` key in the flash will survive, which works out well since we can check for its presence in other controller actions, such as is being done here. 
+Now, when the new Book is successfully saved to the database, it will store the current user in it's *user* foreign key, in addition to the Book being associated with the Author. After a successful save, the user will be redirected back to the Author's *show* view. But what if something goes wrong and the save isn't successful? This could be the case if the users omit a required field in the new Book form. Since both first_name and last_name are required fields in the Book model, if the user fails to omit either of these then that will result in validation errors. It would be helpful to be able to see such validation errors. By default, when an object fails validation, Rails configures the *update* or *create* actions to render the *edit* view for the current controller. We don't want that because in our case, the Author's *edit* view doesn't contain the embedded Book *form* partial. We need to a way to tell the *update* action to render the *show* view instead on validation error. We accomplish this by making use of the *flash*. The *flash* is used to store session attributes that have a short-term life-span; they only survive one more HTTP request. Thus, going back to the original Author action that the *Add Book* button posts to, we need to include ```flash[:action] = :show```. Again, this action is responsible for producing the HTML that will be inserted into the Author *show* view when the *Add Book* button is clicked. The next action that the user would perform to keep the chain of events moving is to click on the submit button in the embedded form. This is the additional HTTP request and the last one in which the ```:action``` key in the flash will survive, which works out well since we can check for its presence in other controller actions, such as is being done here. 
 
 Finally, we need to be able to render the Book *form* partial whenever the Author *show* view is rendered and we have an unsaved and associated @book instance. This is the case when there is a validation error as explained above. When the browser renders the Author's *show* view again, we display the embedded Book *form* partial and populate it with the values currently set in the @book instance so that the user can see where the errors are and have a chance to fix them. They way we can check in the *show* view for an unsaved @book association is with this line of code:
 
