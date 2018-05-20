@@ -169,6 +169,7 @@ def update
     author_params_copy[:books_attributes].each do |pos,book_params| #keys are integers, like indices in a list.
       next if book_params.include?(:id) #Because the user is updating a book
       author_params_copy[:books_attributes][pos][:user_id] = current_user.id
+      flash[:action] = :show
     end 
   end
 
