@@ -19,7 +19,7 @@ This will automatically set up several MAILGUN_* environment variables, includin
 + MAILGUN_SMTP_PORT
 + MAILGUN_SMTP_SERVER     
 
-ActionMailer, the layer of Rails that wraps around email logic, already is setup to use these very ones. Before your application can start sending out emails, however, you'll need to update a couple of configuration lines.
+ActionMailer, the layer of Rails that wraps around email logic, already is setup to use these very ones in Pulsar LIMS. Before your application can start sending out emails, however, you'll need to update a couple of configuration lines.
  
 ### A closer look at email configuration in Pulsar
 
