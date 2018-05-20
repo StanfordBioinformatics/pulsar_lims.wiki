@@ -105,9 +105,21 @@ We are simply adding back the wrapper lines that we removed from the *form* to t
 At this point, we have a Book *form* that we can embed in other model views, and we can set our own custom submit button on it. Next, we'll do an example of just that - embedding the Book *form* partial into the *show* view of an Author. 
 
 #### Embedding the Book *form* partial in the *show* view of an Author
-We want an *Add Book* button that, when clicked, will result in a Book form that appears on the Author's *show* view (i.e. via jQuery).
+We want an *Add Book* button that, when clicked, will result in a Book form that appears on the Author's *show* view (i.e. via jQuery). You can add such a button in the Author's *show* view like so:
 
-The HTML that you'll want to insert into the Author's *show* view upon a user click on the *Add Book* button is shown below:
+```
+<%= link_to "Clone", [:clone, @biosample], class: "clone" %>
+```
+
+You can use some CSS to style it to make it look like a button instead of a link. You can then use jQuery to set up an on-click event listener that sends a GET request to a dedicated action (call it ``add_book``) of the Author controller. The code for this new controller action should look like so:
+
+```
+def add_book
+  @book = @author.books.build
+  render partial: "add_book", layout: false
+end 
+
+The HTML that you'll want to insert into the rendered partial at *app/views/authors/_add_book.html.erb* is:
 
 ```
 <%= simple_form_for @author do |f| %>
@@ -119,14 +131,14 @@ The HTML that you'll want to insert into the Author's *show* view upon a user cl
   </div></br>
 <% end %>
 ```
-Save this to a file in the Author views folder and call it _add_book.html.erb.
+Note that I've made this a partial instead of a normal view since I'll also need to be able to render it explicitly from the Author's *show* view as shown later. 
 
 As you can see, we followed the same principle to render the Book *form* partial as we did in the Book's *new* and *edit* views by wrapping the Book's *form* partial with a \<form\> element and adding a submit button at the end. The difference here is that the \<form\> element is for an Author instance, not a Book instance. Additionally, the submit button is tied to the Author instance as well. Thus, this HTML form will post to the *update* action of the Author controller since we are updating an Author instance with a new Book association. 
 
-We're not yet done. We still need to update the Author controller's *update* action such that it looks for a new Book association and, when it finds one, associates the new Book with the current user. Currently, there is nothing that is setting the current user of an association that doesn't get created through its own controller's *create* action.
+We're not yet done. We still need to update the Author controller's *update* action such that it looks for a new Book association and, when it finds one, associates the new Book with the current user. Currently, there is nothing in place that is setting the current user of an association that doesn't get created through its own controller's *create* action.
 
 #### Setting the current user of a new Book record in the Author controller
-First, update the Author model to to indicate that we want to be able to create and edit nested Book associations when creating or editing an Author. Add the following line to author.rb before the first method definition:
+First, update the Author model to indicate that we want to be able to create and edit nested Book associations when creating or editing an Author. Add the following line to author.rb before the first method definition:
 
 ```
 accepts_nested_attributes_for :books, allow_destroy: true
