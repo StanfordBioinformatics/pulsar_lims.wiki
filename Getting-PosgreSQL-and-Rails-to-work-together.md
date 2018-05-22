@@ -108,3 +108,5 @@ Next, create the databases specified in database.yaml.
 ```
 rake db:setup # Create the database, load the schema, and initialize with the seed data
 ```
+
+As long as you don't see any errors indicating a connection issue to the PostgreSQL server, then you probably have a successful integration of PostgreSQL with your Rails app. 
