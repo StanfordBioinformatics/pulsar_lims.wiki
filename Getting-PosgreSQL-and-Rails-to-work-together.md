@@ -61,6 +61,7 @@ Since you have a new Ruby installation, you'll need to reinstall all the necessa
 ### Updating yoru database configuration in Rails
 From within your application's root directory, open up the database file at config/database.yaml. It is good practice to keep your production and development environments as similar as possible, so I recommend using PostgreSQL for all three databases: development, test, and production. Make sure that this file looks something like this:
 
+```
 development:                                                                                           
   host: localhost                                                                                      
   adapter: postgresql                                                                                  
