@@ -58,3 +58,29 @@ Notice the asterisk next to the system ruby; that means it's set as the current 
 
 Since you have a new Ruby installation, you'll need to reinstall all the necessary gems for your Rails application. Change into your application directory where your Gemfile is located. Add to your Gemfile the version of the pg gem that you need if you haven't already done that yet, then run ``bundle install``.  
 
+### Updating yoru database configuration in Rails
+From within your application's root directory, open up the database file at config/database.yaml. It is good practice to keep your production and development environments as similar as possible, so I recommend using PostgreSQL for all three databases: development, test, and production. Make sure that this file looks something like this:
+
+development:                                                                                           
+  host: localhost                                                                                      
+  adapter: postgresql                                                                                  
+  database: myapp_dev                                                                                 
+  username: myapp                                                                                     
+  password: secret                                                                                     
+                                                                                                                                              
+test:                                                                                                  
+  host: localhost                                                                                      
+  adapter: postgresql                                                                                  
+  database: myapp_test                                                                                
+  username: myapp                                                                                     
+  password: secret                                                                                     
+                                                                                                       
+production:                                                                                            
+  adapter: postgresql                                                                                  
+  database: myapp_prod                                                                                
+  username: myapp                                                                                     
+  password: secret
+```
+
+I've given all databases the same password, but that is not an important matter here. It is important that I've added ``host: localhost`` to both the test and production databases, otherwise, running your app locally will fail.  
+
