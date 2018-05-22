@@ -19,4 +19,8 @@ export PGPORT=5432
 export PGLOCALEDIR=/Library/PostgreSQL/10/share/locale
 export MANPATH=$MANPATH:/Library/PostgreSQL/10/share/man
 ```
- 
+
+You should source this file in your .bash_profile by adding this line:
+
+``source /Library/PostgreSQL/10/pg_env.sh``
+
