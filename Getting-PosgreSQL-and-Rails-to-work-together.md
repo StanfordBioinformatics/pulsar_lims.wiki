@@ -98,7 +98,7 @@ Switch over to your postgres user and then launch psql:
 
 Enter the following line in the psql interactive terminal:
 ```
-postgres=# create role myapp with createdb login password 'secret';
+create role myapp with createdb login password 'secret';
 ```
 
 Next, create the databases specified in database.yaml.
