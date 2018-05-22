@@ -85,3 +85,26 @@ production:
 
 I've given all databases the same password, but that is not an important matter here. It is important that I've added ``host: localhost`` to both the test and production databases, otherwise, running your app locally will fail.  
 
+Next, you need to create a PostgreSQL user role for the username you chose above, which in this case is "myapp". 
+
+### Creating a PostgreSQL user role
+
+Switch over to your postgres user and then launch psql:
+
+```
+>>> su - postgres
+>>> psql
+```
+
+Enter the following line in the psql interactive terminal:
+```
+postgres=# create role myapp with createdb login password 'secret';
+```
+
+Next, create the databases specified in database.yaml.
+
+### Creating the databases
+
+```
+rake db:setup # Create the database, load the schema, and initialize with the seed data
+```
