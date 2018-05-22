@@ -24,3 +24,7 @@ You should source this file in your .bash_profile by adding this line:
 
 ``source /Library/PostgreSQL/10/pg_env.sh``
 
+Now, so that your current terminal environment picks up the new changes, source your .bash_profile (or open a new terminal window/tab):
+
+``source ~/.bash_profile``
+
