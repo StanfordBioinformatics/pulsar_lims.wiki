@@ -5,4 +5,18 @@ This discussion covers installing PostgreSQL and setting up your Rails app to us
 Download the installer for your platform (again these instructions assume Mac OS X as your platform) from [[EnterpriseDB]](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads). Then run the automated DMG installer.
 
 #### Update your .bash_profile
-I installed PostgreSQL 10 today (May 21, 2018) and the installer put it in ``/Library/PostgreSQL/10``.  
+I installed PostgreSQL 10 today (May 21, 2018) and the installer put it in ``/Library/PostgreSQL/10``. In this directory is a file called pg_env.sh that contains these contents:
+
+```
+#!/bin/sh
+# The script sets environment variables helpful for PostgreSQL
+
+export PATH=/Library/PostgreSQL/10/bin:$PATH
+export PGDATA=/Library/PostgreSQL/10/data
+export PGDATABASE=postgres
+export PGUSER=postgres
+export PGPORT=5432
+export PGLOCALEDIR=/Library/PostgreSQL/10/share/locale
+export MANPATH=$MANPATH:/Library/PostgreSQL/10/share/man
+```
+ 
