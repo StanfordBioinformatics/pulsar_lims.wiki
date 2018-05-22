@@ -56,5 +56,5 @@ Notice the asterisk next to the system ruby; that means it's set as the current 
 >>> rbenv shell 2.3.7
 ```
 
-Since you have a new Ruby installation, you'll need to reinstall all the necessary gems for your Rails application. Change into your application directory where your Gemfile is located and run ``bundle install``.
+Since you have a new Ruby installation, you'll need to reinstall all the necessary gems for your Rails application. Change into your application directory where your Gemfile is located. Add to your Gemfile the version of the pg gem that you need if you haven't already done that yet, then run ``bundle install``.  
 
