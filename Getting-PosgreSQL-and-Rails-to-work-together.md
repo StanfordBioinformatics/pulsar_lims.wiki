@@ -38,3 +38,23 @@ libpq.5.10.dylib
 libpq.5.6.dylib
 ```
 
+Even though pg will likely install successfully, it won't work properly when you use a Rails command that needs PostgreSQL, such as running a migration. You'd see errors that include the text "rails pg fixup problem" and probably some missing symbols like "symbol '_PQsslAttribute' not found", for example. The solution is to install your own version of ruby. I suggest using [[rbenv]](https://github.com/rbenv/rbenv). Install rbenv and then whichever version of Ruby that you need.  For example:
+
+```
+# Install Ruby 2.3.7
+>>> rbenv install 2.3.7
+
+# List all Ruby versions
+>>> rbenv versions
+* system
+  2.3.7 (set by RBENV_VERSION environment variable)
+```
+
+Notice the asterisk next to the system ruby; that means it's set as the current ruby. You can switch to 2.3.7 as follows:
+
+```
+>>> rbenv shell 2.3.7
+```
+
+Since you have a new Ruby installation, you'll need to reinstall all the necessary gems for your Rails application. Change into your application directory where your Gemfile is located and run ``bundle install``.
+
