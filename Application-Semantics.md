@@ -1,0 +1,8 @@
+# Terms
+
+## Parents
+A record's parents are any sibling records in the same model that have been semantically associated to the record via the use of either or both the *part_of* or *from_prototype* foreign key attributes. A record's parents also include the parents of such sibling records and their parents' parents, and so on, via use of the same logic. 
+
+The purpose of tracking parents is to maintain somewhat an OOP type hierarchy of model records. The application logic has been written such that the application views will display the values of the parents' attribute for a particular foreign key in addition to the values of the record's own foreign key attribute, but on a case-by-case basis (only when it makes sense to). 
+
+For example, imagine a biosample with two *documents* (say that are grow protocols) associated to it. At some point in time, a user clones the biosample via the "clone" button on the Biosample *show* view in order to represent an aliquot being taken from the biosample. The Biosample model has a clone method that knows how to clone a biosample - copying only the relevant attributes to the new record and also setting the *part_of* association attribute of the new record to point to the biosample record used for cloning. This is what establishes a parental relationship for the *part_of* side of things. Not all models have or even need to be cloned, thus only certain ones of the *part_of* attribute (likewise for the *from_prototype* attribute that is explained later). An example for another way to establish a parenta
