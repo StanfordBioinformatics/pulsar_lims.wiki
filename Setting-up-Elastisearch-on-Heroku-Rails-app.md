@@ -1,4 +1,4 @@
-In this tutorial, I'll demonstrate how to integrate Elasticsearch with a Rails app that is running on the Heroku platform. 
+In this tutorial, I'll demonstrate how to integrate Elasticsearch with a Rails app that is running on the Heroku platform. It's very simple to do, so keep on reading. 
 
 ## Getting the appropriate gems
 I recommend using the following gems (add these to your Gemfile):
@@ -7,7 +7,8 @@ I recommend using the following gems (add these to your Gemfile):
 
 You'll need to install the right version of these gems since they parallel the version of Elasticsearch; see https://github.com/elastic/elasticsearch-rails for details. Since Heroku will be provisioning the latest release of Elasticsearch (which at the time of this writing is 6.2.4), you'll need to set the branch to "master".   
 
-with Elastic Cloud is a SaaS offering form the Elastic company which was founded in 2010 in Amsterdam. Pulsar is using Elastic Cloud to manage a cluster of Elasticsearch nodes. On the Heroku platform, enabling Elasicsearch (with Elastic Cloud to manage it) is as simple as a single command:
+## The Elasticsearch addon from Heroku
+Elastic Cloud is a SaaS offering form the Elastic company which was founded in 2010 in Amsterdam. The respective Heroku addon you seek is called *foundelasticsearch*, and is using Elastic Cloud to manage a cluster of Elasticsearch nodes. On the Heroku platform, enable this addon using the service plan that you need:
  
 ```
 heroku addons:create foundelasticsearch:dachs-standard
@@ -15,7 +16,7 @@ heroku addons:create foundelasticsearch:dachs-standard
 
 Here I've selected the most basic plan. For a list of all plans, see the [Heroku documentation](https://elements.heroku.com/addons/foundelasticsearch).
 
-At this point, I have an Elasticsearch cluster running a single node. A new configuration variable has been added by the name of FOUNDELASTICSEARCH_URL, which can be inspected as follows:
+At this point, we have an Elasticsearch cluster running on a single node. A new configuration variable has been added by the name of FOUNDELASTICSEARCH_URL, which can be inspected as follows:
 
 ```
 heroku config:get FOUNDELASTICSEARCH_URL
@@ -23,7 +24,13 @@ heroku config:get FOUNDELASTICSEARCH_URL
 
 What you'll see after running that command is a URL that points to your Elasticsearch cluster. 
 
+You can access your Elastic Cloud dashboard for the addon as follows:
+```
+heroku addons:open foundelasticsearch
+```
 
+I recommend doing that now so that explore and also enable Kabana (the GUI monitoring service of your Elasticsearch cluster). You won't be charged more for taking advantage of this benefit, and quite frankly, I'm not sure why it's disabled by default. To enable Kabana, select the "Configuration" tab in the top menu bar of the dashboard, then scroll to the bottom where you'll stumble upon the Kabana section. Then, click on the "Enable" button. 
+ 
 heroku config:set ES_USER=elastic
 heroku config:set ES_PASSWORD=${elastic_pw}
 ```
