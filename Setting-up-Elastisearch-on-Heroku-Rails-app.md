@@ -22,9 +22,7 @@ At this point, we have an Elasticsearch cluster running on a single node. A new 
 heroku config:get FOUNDELASTICSEARCH_URL
 ```  
 
-What you'll see after running that command is a URL that points to your Elasticsearch cluster. 
-
-You can access your Elastic Cloud dashboard for the addon as follows:
+What you'll see after running that command is a URL that points to your Elasticsearch cluster. You can access your Elastic Cloud dashboard for the addon as follows:
 ```
 heroku addons:open foundelasticsearch
 ```
