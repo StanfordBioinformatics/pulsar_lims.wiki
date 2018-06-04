@@ -62,7 +62,7 @@ Alternatively, you can export them in your *.env* file that is used when running
 ```
 Book.import
 ```
-You should get an error stating that the index doens't create yet. You can fix this like so:
+You should get an error stating that the index doesn't exist yet. You can fix this like so:
 ```
 Book.import(force: true)
 ```
