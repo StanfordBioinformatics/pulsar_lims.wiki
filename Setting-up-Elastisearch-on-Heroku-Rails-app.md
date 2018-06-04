@@ -5,7 +5,7 @@ I recommend using the following gems (add these to your Gemfile):
 1. elasticsearch-model
 2. elasticsearch-reails
 
-You'll need to install the right version of these gems since they parallel the version of Elasticsearch; see https://github.com/elastic/elasticsearch-rails for details. Since Heroku will be provisioning the latest release of Elasticsearch (which at the time of this writing is 6.2.4), you'll need to set the branch to "master".   
+You'll need to install the right version of these gems since they parallel the version of Elasticsearch; see https://github.com/elastic/elasticsearch-rails for details. Since the Elasticsearch addon on Heroku will be provisioning the latest release of Elasticsearch (which at the time of this writing is 6.2.4), you'll need to set the branch to "master".   
 
 ## The Elasticsearch addon from Heroku
 Elastic Cloud is a SaaS offering form the Elastic company which was founded in 2010 in Amsterdam. The respective Heroku addon you seek is called *foundelasticsearch*, and is using Elastic Cloud to manage a cluster of Elasticsearch nodes. On the Heroku platform, enable this addon using the service plan that you need:
