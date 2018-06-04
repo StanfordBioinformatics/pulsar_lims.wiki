@@ -47,7 +47,7 @@ class Books < ApplicationRecord
   include Elasticsearch::Model::Callbacks
 end
 ```
-You'll wanted to add those lines of code to all models that you plan to index. This extends your model to be able to support Elasticsearch, mainly through methods attached to the ``Elasticsearch::Model::Proxy`` class that are accessible from your model class and instances thereof through the ``__elasticsearch__`` method. However, some of the most useful methods are accessible directly on the model class itself, such as the ``search`` method.  Within the rails console, executing ``Book.search("some book")`` won't get you far at all, as nothing is indexed yet. 
+You'll want to add those lines of code to all models that you plan to index. This extends your model to be able to support Elasticsearch, mainly through methods attached to the ``Elasticsearch::Model::Proxy`` class that are accessible from your model class and instances thereof through the ``__elasticsearch__`` method. However, some of the most useful methods are accessible directly on the model class itself, such as the ``search`` method.  Within the rails console, executing ``Book.search("some book")`` won't get you far at all, as nothing is indexed yet. 
  
 heroku config:set ES_USER=elastic
 heroku config:set ES_PASSWORD=${elastic_pw}
