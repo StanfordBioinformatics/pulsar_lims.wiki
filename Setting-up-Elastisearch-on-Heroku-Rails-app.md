@@ -9,36 +9,28 @@ You'll need to install the right version of these gems since they parallel the v
 
 ## The Elasticsearch addon from Heroku
 Elastic Cloud is a SaaS offering form the Elastic company which was founded in 2010 in Amsterdam. The respective Heroku addon you seek is called *foundelasticsearch*, and is using Elastic Cloud to manage a cluster of Elasticsearch nodes. On the Heroku platform, enable this addon using the service plan that you need:
- 
 ```
 heroku addons:create foundelasticsearch:dachs-standard
 ```
-
 Here I've selected the most basic plan. For a list of all plans, see the [Heroku documentation](https://elements.heroku.com/addons/foundelasticsearch).
 
 At this point, we have an Elasticsearch cluster running on a single node. A new configuration variable has been added by the name of FOUNDELASTICSEARCH_URL, which can be inspected as follows:
-
 ```
 heroku config:get FOUNDELASTICSEARCH_URL
 ```  
-
 What you'll see after running that command is a URL that points to your Elasticsearch cluster. You can access your Elastic Cloud dashboard for the addon as follows:
 ```
 heroku addons:open foundelasticsearch
 ```
-
 I recommend doing that now so that you can explore and also enable Kabana (the GUI monitoring service of your Elasticsearch cluster). You won't be charged more for taking advantage of this benefit, and quite frankly, I'm not sure why it's disabled by default.  To enable Kabana, select the "Configuration" tab in the top menu bar of the dashboard, then scroll to the bottom where you'll stumble upon the Kabana section. Then, click on the "Enable" button. 
 
 ## Adding Elasticsearch support to your models
 Let's go ahead and set up one of our models so that it can be indexed in Elasticsearch. Below, I'm using an example model called Books. 
-
 ```
 class Books < ApplicationRecord
 end
 ```
-
 That's the model outline at least - imagine that you have all your typical application logic in-between. Now, add the support for Elasticsearch so that the class file now looks like this:
-
 ```
 require 'elasticsearch/model'
 
@@ -61,18 +53,15 @@ where ${password} is the password that you just obtained in Kabana. Note that yo
 Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['EC_USER'])}:#{URI::encode(ENV['EC_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
 ```
 Before pushing all your changes to your production Heroku app instance, lets test things out locally. You'll want to locally export the same three configuration variables that you set for Heroku:
-
 ```
 export EC_USER=elastic
 export EC_PASSWORD=${password}
 export FOUNDELASTICSEARCH_URL=${value_from_heroku}
 ```
-
 Alternatively, you can export them in your *.env* file that is used when running the ``heroku local`` command.  Next, open up a rails console and type 
 ```
 Book.import
 ```
-
 You should get an error stating that the index doens't create yet. You can fix this like so:
 ```
 Book.import(force: true)
@@ -86,4 +75,26 @@ Alternatively, you can go the easy route and check in Kabana.
 Now that you have you Books index set up, you can search it using ``Books.search``. If things are working well, you can go ahead and add your changes to production. You may want to first delete the index, however, so you don't mix test data into your production index:
 ```
 curl -XDELETE -u ${EC_USER}:${EC_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/books
+```
+After you add you changes to your production instance, you'll need to run the import command again on the Book model. You can do this by opening up a console to your production database: ``heroku run console`` and then entering the import command. 
+
+Creating an index by hand can become quickly tedious if you have several models. To simplify things, I wrote a couple of functions that you can copy and paste into a rails console session:
+```
+def get_all_models                                                                                     
+  #Omits HABTM models.                                                                                 
+  Rails.application.eager_load!                                                                        
+  res = ActiveRecord::Base.descendants.reject {|m| m.name.starts_with?("HABTM")}                       
+end                                                                                                    
+                                                                                                       
+def import_into_elasticsearch                                                                          
+  models = get_all_models()                                                                            
+  models.each do |m|                                                                                   
+    if m.respond_to?(:import)                                                                          
+      puts "Importing model #{m.name}."                                                                
+      m.import(force: true)                                                                            
+    end                                                                                                
+  end                                                                                                  
+end
+
+import_into_elasticsearch()
 ```
