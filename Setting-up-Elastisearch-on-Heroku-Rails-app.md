@@ -1,4 +1,4 @@
-In this tutorial, I'll demonstrate how to integrate Elasticsearch with a Rails app that is running on the Heroku platform. It's very simple to do, so keep on reading. 
+In this tutorial, I'll demonstrate how to integrate Elasticsearch with a Rails app that is running on the Heroku platform. It's very simple to do, so keep on reading. For this tutorial, I don't have a demo app to share with you, thus, it is expected that you will follow along with your own app. 
 
 ## Getting the appropriate gems
 I recommend using the following gems (add these to your Gemfile):
@@ -29,7 +29,25 @@ heroku addons:open foundelasticsearch
 
 I recommend doing that now so that you can explore and also enable Kabana (the GUI monitoring service of your Elasticsearch cluster). You won't be charged more for taking advantage of this benefit, and quite frankly, I'm not sure why it's disabled by default. To enable Kabana, select the "Configuration" tab in the top menu bar of the dashboard, then scroll to the bottom where you'll stumble upon the Kabana section. Then, click on the "Enable" button. 
 
+## Indexing your first model
+Let's go ahead and set up one of our models so that it can be indexed in Elasticsearch. Below, I'm using an example model called Books. 
+
 ```
+class Books < ApplicationRecord
+end
+```
+
+That's the model outline at least - imagine that you have all your typical application logic in-between. Now, add the support for Elasticsearch so that the class file now looks like this:
+
+```
+require 'elasticsearch/model'
+
+class Books < ApplicationRecord
+  include Elasticsearch::Model                                                                         
+  include Elasticsearch::Model::Callbacks
+end
+```
+
 heroku config:set ES_USER=elastic
 heroku config:set ES_PASSWORD=${elastic_pw}
 ```
