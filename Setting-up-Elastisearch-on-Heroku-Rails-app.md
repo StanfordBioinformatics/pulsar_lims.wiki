@@ -51,10 +51,10 @@ You'll want to add those lines of code to all models that you plan to index. Thi
 
 ### Indexing your models
 The one big part that is still missing is the part where we tell our Rails app how to find our Elasticsearch cluster. We'll create an initializer to do that.  Initializers are executed at app boot-up time and are stored in ``/config/initializers``.  First though, we need to add a couple of configuration variables for the user and password, which will be used for HTTP Basic authentication when assessing your Elasticsearch cluster. When you enabled the Elasticsearch addon, you were given a default user by the name of "elastic". To access the password, open up the Elastic Cloud dashboard and open up Kabana. Click on the "elastic" tab towards the bottom of the left-hand navigation pane and from here you can obtain the password. Next, set respective configuration variables for Heroku:
-
-1.  heroku config:set EC_USER=elastic
-2.  heroku config:set EC_PASSWORD=${password}
-
+```
+heroku config:set EC_USER=elastic
+heroku config:set EC_PASSWORD=${password}
+```
 where ${password} is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Now, you can create an initializer.  Let's go ahead and add at ``/config/initializers/elasticsearch.rb`` add the following line:
 
 ```
