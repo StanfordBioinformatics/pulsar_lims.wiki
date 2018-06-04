@@ -12,7 +12,7 @@ Elastic Cloud is a SaaS offering form the Elastic company which was founded in 2
  
 ```
 heroku addons:create foundelasticsearch:dachs-standard
-``
+```
 
 Here I've selected the most basic plan. For a list of all plans, see the [Heroku documentation](https://elements.heroku.com/addons/foundelasticsearch).
 
