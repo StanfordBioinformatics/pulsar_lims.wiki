@@ -30,7 +30,8 @@ heroku addons:open foundelasticsearch
 ```
 
 I recommend doing that now so that explore and also enable Kabana (the GUI monitoring service of your Elasticsearch cluster). You won't be charged more for taking advantage of this benefit, and quite frankly, I'm not sure why it's disabled by default. To enable Kabana, select the "Configuration" tab in the top menu bar of the dashboard, then scroll to the bottom where you'll stumble upon the Kabana section. Then, click on the "Enable" button. 
- 
+
+```
 heroku config:set ES_USER=elastic
 heroku config:set ES_PASSWORD=${elastic_pw}
 ```
