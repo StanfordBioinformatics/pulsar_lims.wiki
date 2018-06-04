@@ -55,7 +55,7 @@ The one big part that is still missing is the part where we tell our Rails app h
 heroku config:set EC_USER=elastic
 heroku config:set EC_PASSWORD=${password}
 ```
-where ${password} is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Now, you can create an initializer.  Let's go ahead and add at ``/config/initializers/elasticsearch.rb`` add the following line:
+where ${password} is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Now, you can create an initializer.  Let's go ahead and add that at ``/config/initializers/elasticsearch.rb`` and insert the following line:
 
 ```
 Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['EC_USER'])}:#{URI::encode(ENV['EC_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
