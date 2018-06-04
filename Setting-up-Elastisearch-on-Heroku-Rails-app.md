@@ -98,3 +98,5 @@ end
 
 import_into_elasticsearch()
 ```
+
+This only attempts to create an index for a model whose class responds to the ``import`` method that comes into existence when you add Elasticsearch support to your model as shown earlier.  
