@@ -60,7 +60,25 @@ where ${password} is the password that you just obtained in Kabana. Note that yo
 ```
 Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['EC_USER'])}:#{URI::encode(ENV['EC_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
 ```
+Before pushing all your changes to your production Heroku app instance, lets test things out locally. You'll want to locally export the same three configuration variables that you set for Heroku:
 
+```
+export EC_USER=elastic
+export EC_PASSWORD=${password}
+export FOUNDELASTICSEARCH_URL=${value_from_heroku}
+```
+
+Alternatively, you can export them in your *.env* file that is used when running the ``heroku local`` command.  Next, open up a rails console and type 
+```
+Book.import
+```
+
+You should get an error stating that the index doens't create yet. You can fix this like so:
+```
+Book.import(force: true)
+```
+
+Now that you have you Books index set up, you can search it using ``Books.search``. If things are working well, you can go ahead and add your changes to production. 
 Get indices
 ```
 curl -u elastic:${elastic_pw}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
