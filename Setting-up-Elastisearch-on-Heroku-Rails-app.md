@@ -77,9 +77,13 @@ You should get an error stating that the index doens't create yet. You can fix t
 ```
 Book.import(force: true)
 ```
-
-Now that you have you Books index set up, you can search it using ``Books.search``. If things are working well, you can go ahead and add your changes to production. 
-Get indices
+In another terminal window, you can confirm that you index has been created:
 ```
-curl -u elastic:${elastic_pw}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
+curl -u ${EC_USER}:${EC_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
+```
+Alternatively, you can go the easy route and check in Kabana. 
+
+Now that you have you Books index set up, you can search it using ``Books.search``. If things are working well, you can go ahead and add your changes to production. You may want to first delete the index, however, so you don't mix test data into your production index:
+```
+curl -XDELETE -u ${EC_USER}:${EC_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/books
 ```
