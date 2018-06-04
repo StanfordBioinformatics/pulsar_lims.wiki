@@ -79,7 +79,7 @@ curl -XDELETE -u ${EC_USER}:${EC_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/books
 After you add you changes to your production instance, you'll need to run the import command again on the Book model. You can do this by opening up a console to your production database: ``heroku run console`` and then entering the import command. 
 
 Creating an index by hand can become quickly tedious if you have several models. To simplify things, I wrote a couple of functions that you can copy and paste into a rails console session:
-```
+```ruby
 def get_all_models                                                                                     
   #Omits HABTM models.                                                                                 
   Rails.application.eager_load!                                                                        
