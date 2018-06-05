@@ -46,13 +46,36 @@ The one big part that is still missing is the part where we tell our Rails app h
 ```
 heroku config:set EC_USER=elastic
 heroku config:set EC_PASSWORD=${password}
+heroku config:set PROD=1
 ```
-where ${password} is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Now, you can create an initializer.  Let's go ahead and add that at ``/config/initializers/elasticsearch.rb`` and insert the following line:
+where ${password} is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. Now, you can create an initializer; let's put it at ``/config/initializers/elasticsearch.rb`` and insert the following:
 
+```
+if ENV.include?("PROD")                                                                                
+  Elasticsearch::Model.client = Elasticsearch::Client.new hosts: [{                                    
+    host: ENV["FOUNDELASTICSEARCH_URL"].split("https://")[1],                                          
+    user: ENV["ES_USER"],                                                                              
+    port: "9243",                                                                                      
+    password: ENV["ES_PASSWORD"],                                                                      
+    scheme: "https"                                                                                    
+  }]                                                                                                   
+else                                                                                                   
+  Elasticsearch::Model.client = Elasticsearch::Client.new host: "http://localhost:9200"                
+end
+```
+
+Originally, I had written my initializer with only:
 ```
 Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['EC_USER'])}:#{URI::encode(ENV['EC_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
 ```
-Before pushing all your changes to your production Heroku app instance, lets test things out locally. You'll want to locally export the same three configuration variables that you set for Heroku:
+
+But that has two major issues:
+ 
+  1. Passing authentication in the URL is [deprecated](https://en.wikipedia.org/wiki/Basic_access_authentication), and
+  2. I'm unable to connect to a local Elasticsearch cluster when running my Rails app in development mode. 
+Thus, the former code stub is the right way to go. 
+
+Before pushing all your changes to your production Heroku app instance, lets test things out locally. You'll want to locally export all of the configuration variables that you set for Heroku, except for the PROD one:
 ```
 export EC_USER=elastic
 export EC_PASSWORD=${password}
