@@ -81,7 +81,7 @@ export EC_USER=elastic
 export EC_PASSWORD=${password}
 export FOUNDELASTICSEARCH_URL=${value_from_heroku}
 ```
-Alternatively, you can export them in your *.env* file that is used when running the ``heroku local`` command.  Next, open up a rails console and type 
+Alternatively, you can export them in your *.env* file that is used when running the ``heroku local`` command.  Be sure to have Elasticsearch installed and running locally before proceeding. Next, open up a rails console and type 
 ```
 Book.import
 ```
