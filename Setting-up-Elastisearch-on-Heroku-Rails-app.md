@@ -48,7 +48,7 @@ heroku config:set EC_USER=elastic
 heroku config:set EC_PASSWORD=${password}
 heroku config:set PROD=1
 ```
-where ${password} is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. Now, you can create an initializer; let's put it at ``/config/initializers/elasticsearch.rb`` and insert the following:
+where ``${password}`` is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. Now, you can create an initializer; let's put it at ``/config/initializers/elasticsearch.rb`` and insert the following:
 
 ```
 if ENV.include?("PROD")                                                                                
