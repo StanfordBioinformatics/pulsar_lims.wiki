@@ -18,12 +18,10 @@ This will automatically set up several MAILGUN_* environment variables, includin
 + MAILGUN_SMTP_PASSWORD
 + MAILGUN_SMTP_PORT
 + MAILGUN_SMTP_SERVER     
-
-ActionMailer, the layer of Rails that wraps around email logic, already is setup to use these very ones in Pulsar LIMS. Before your application can start sending out emails, however, you'll need to update a couple of configuration lines.
  
 ### A closer look at email configuration in Pulsar
 
-ActionMailer has been configured to use Mailgun in both production and development enviornments via settings in the files ``config/environments/production.rb`` and ``config/environments/development.rb``. This is where we let ActionMailer know how to send an email by employing the environment variables that Heroku automatically sets for Mailgun when added, as listed earlier.  In ``production.rb``, the relevant code block is:
+ActionMailer, the layer of Rails that wraps around email logic, has been configured to use Mailgun in both production and development enviornments via custom settings in the files ``config/environments/production.rb`` and ``config/environments/development.rb``. This is where we let ActionMailer know how to send an email by employing the environment variables that Heroku automatically sets for Mailgun when added, as listed earlier.  In ``production.rb``, the relevant code block is:
 
 ```
     ActionMailer::Base.delivery_method = :smtp
