@@ -23,7 +23,7 @@ ActionMailer, the layer of Rails that wraps around email logic, already is setup
  
 ### A closer look at email configuration in Pulsar
 
-ActionMailer has been configured to use Mailgun in both production and development enviornments via settings in the files config/environments/production.rb and config/environments/development.rb. This is where we let ActionMailer know how to send an email by employing the environment variables that Heroku automatically sets for Mailgun when added, as listed earlier.  In production.rb, the relevant code block is:
+ActionMailer has been configured to use Mailgun in both production and development enviornments via settings in the files ``config/environments/production.rb`` and ``config/environments/development.rb``. This is where we let ActionMailer know how to send an email by employing the environment variables that Heroku automatically sets for Mailgun when added, as listed earlier.  In ``production.rb``, the relevant code block is:
 
 ```
     ActionMailer::Base.delivery_method = :smtp
@@ -44,7 +44,7 @@ ActionMailer has been configured to use Mailgun in both production and developme
     host: host
     }
 ```   
-Note that for the _host_ setting, we refer to the environment variable APP_HOST_NAME. If you haven't yet defined this, you should go ahead and do so, for example ```heroku config:set APP_HOST_NAME=pulsar-encode.herokuapp.com```. Change the definition of host to be equal to the domain name of your Heroku application by changing the part that says "pulsar-encode" to whatever app name you chose on Heroku. Then, in development.rb, set the host value to ```host = "localhost:5000"```.  This setting is appropriate if you're working in your development environment locally. The port is set to 5000 since Pulsar is setup to use the Puma web server in both production and development environments. 
+Note that for the _host_ setting, we refer to the environment variable APP_HOST_NAME. If you haven't yet defined this, you should go ahead and do so, for example ```heroku config:set APP_HOST_NAME=pulsar-encode.herokuapp.com```. Change the definition of host to be equal to the domain name of your Heroku application by changing the part that says "pulsar-encode" to whatever app name you chose on Heroku. Then, in ``development.rb``, set the host value to ```host = "localhost:5000"```.  This setting is appropriate if you're working in your development environment locally. The port is set to 5000 since Pulsar is setup to use the Puma web server in both production and development environments. 
 
 ### Adding a custom domain 
 The sandbox domain that comes with your Mailgun account is limited to testing purposes. For example, you can only send email to no more than 5 authorized recipients, whom you designate in the sandbox domain configuration in Mailgun. In production, you'll need to have your own mail domain set up and verified with Mailgun. 
@@ -61,7 +61,7 @@ When you initially added Mailgun to your Heroku application as an add-on, the de
 2. MAILGUN_SMTP_LOGIN
 3. MAILGUN_SMTP_PASSWORD
 
-You can find out what to set these to in the Mailgun user interface by selecting your custom domain and perusing the "Domain Information" section. Use the command ```heroku config:set``` to update their values. Also, don't forget to update the .env file within your application's home directory on your local workstation, so that the changes can be picked up when running in development mode. 
+You can find out what to set these to in the Mailgun user interface by selecting your custom domain and perusing the "Domain Information" section. Use the command ```heroku config:set``` to update their values. Also, don't forget to update the ``.env`` file within your application's home directory on your local workstation, so that the changes can be picked up when running in development mode. 
 
 #### Sending a test email
 First, go to your Mailgun user interface and click on the "Domains" tab. You should see two entries - the default sandbox domain that comes with your Mailgun account, and your custom domain. Select your custom domain. Under the "Domain Information" section, you'll see properties about your domain that are registered with Mailgun. There, you'll find your API Key and API Base URL. Note that the domain name I created and registered with Heroku is pulsar-encode.stanford.edu. The API Base URL for Pulsar ENCODE is https://api.mailgun.net/v3/pulsar-encode.stanford.edu; thus, it is composed of a Mailgun prefix URL and suffixed with my custom domain name. In order to keep my API Key secret,let's assume that its value is key-mysecret. With those two bits of information, I can now build my test email command using _curl_ like so:
