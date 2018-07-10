@@ -44,8 +44,8 @@ You'll want to add those lines of code to all models that you plan to index. Thi
 ### Indexing your models
 The one big part that is still missing is the part where we tell our Rails app how to find our Elasticsearch cluster. We'll create an initializer to do that.  Initializers are executed at app boot-up time and are stored in ``/config/initializers``.  First though, we need to add a couple of configuration variables for the user and password, which will be used for HTTP Basic authentication when assessing your Elasticsearch cluster. When you enabled the Elasticsearch addon, you were given a default user by the name of "elastic". To access the password, open up the Elastic Cloud dashboard and then open up Kabana. Click on the "elastic" tab towards the bottom of the left-hand navigation pane and from here you can obtain the password. Next, set respective configuration variables for Heroku:
 ```
-heroku config:set EC_USER=elastic
-heroku config:set EC_PASSWORD=${password}
+heroku config:set ES_USER=elastic
+heroku config:set ES_PASSWORD=${password}
 heroku config:set PROD=1
 ```
 where ``${password}`` is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. Now, you can create an initializer; let's put it at ``/config/initializers/elasticsearch.rb`` and insert the following:
@@ -66,7 +66,7 @@ end
 
 Originally, I had written my initializer with only:
 ```
-Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['EC_USER'])}:#{URI::encode(ENV['EC_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
+Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['ES_USER'])}:#{URI::encode(ENV['ES_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
 ```
 
 But that has two major issues:
@@ -77,8 +77,8 @@ Thus, the former code stub is the right way to go.
 
 Before pushing all your changes to your production Heroku app instance, lets test things out locally. You'll want to locally export all of the configuration variables that you set for Heroku, except for the PROD one:
 ```
-export EC_USER=elastic
-export EC_PASSWORD=${password}
+export ES_USER=elastic
+export ES_PASSWORD=${password}
 export FOUNDELASTICSEARCH_URL=${value_from_heroku}
 ```
 Alternatively, you can export them in your *.env* file that is used when running the ``heroku local`` command.  Be sure to have Elasticsearch installed and running locally before proceeding. Next, open up a rails console and type 
@@ -91,13 +91,13 @@ Book.import(force: true)
 ```
 In another terminal window, you can confirm that you index has been created:
 ```
-curl -u ${EC_USER}:${EC_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
+curl -u ${ES_USER}:${ES_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
 ```
 Alternatively, you can go the easy route and check in Kabana. 
 
 Now that you have your Books index set up, you can search it using ``Books.search``. If things are working well, you can go ahead and add your changes to production. You may want to first delete the index, however, so you don't mix test data into your production index:
 ```
-curl -XDELETE -u ${EC_USER}:${EC_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/books
+curl -XDELETE -u ${ES_USER}:${ES_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/books
 ```
 After you add you changes to your production instance, you'll need to run the import command again on the Book model. You can do this by opening up a console to your production database: ``heroku run console`` and then entering the import command. 
 
