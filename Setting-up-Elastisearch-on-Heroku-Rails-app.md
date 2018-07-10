@@ -3,7 +3,7 @@ In this tutorial, I'll demonstrate how to integrate Elasticsearch with a Rails a
 ## Getting the appropriate gems
 I recommend using the following gems (add these to your Gemfile):
 1. elasticsearch-model
-2. elasticsearch-reails
+2. elasticsearch-rails
 
 You'll need to install the right version of these gems since they parallel the version of Elasticsearch; see https://github.com/elastic/elasticsearch-rails for details. Since the Elasticsearch addon on Heroku will be provisioning the latest release of Elasticsearch (which at the time of this writing is 6.2.4), you'll need to set the branch to "master".   
 
