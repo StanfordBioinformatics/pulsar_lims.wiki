@@ -106,11 +106,13 @@ You need these in order to instruct your Heroku app how to access your S3 Bucket
 >heroku config:set S3_BUCKET=bucket-name AWS_ACCESS_KEY_ID=access-key AWS_SECRET_ACCESS_KEY=secret-key  
 ```
 #### Other environment variables to add
+* ADDGENE_WEBSITE - Used in Biosample views, it's the URL to the addgene plasmid repository (https://www.addgene.org). 
 * APP_EMAIL_ADDR - The "from" email address to use when the application sends out emails. This is normally an email address that users don't respond to. You can set this to the following format: appName@MailgunDomainName. Thus, for Pulsar ENCODE, the value is set as pulsar-encode@pulsar-encode.stanford.edu.
 * APP_NAME  - Set this to the user friendly name of your app. Currently this is referenced in app/mailers/user_mailer.rb so that when new users get an email with a confirmation link, the user friendly app name is included in the message.  
 * APP_HOST_NAME - Stores the value of the host domain name, i.e. pulsar-encode.herokuapp.com. This is used in the mailer configuration.  
 * SUPPORT_EMAIL_ADDR - Set this to a listserv or the email address of whoever is to receive support questions related to the application. This is also currently referenced in app/mailers/user_mailer.rb.
 * SECRET_KEY_BASE - This is an encryption key used by RAILS to encrypt session cookies. You should run ```rake secret``` to get an encryption key and set that as the value. See wiki section on [encrypted cookies](https://github.com/nathankw/pulsar_lims/wiki/Security/#encrypted-cookies) for more details.
+* WIKI - A link to your site's documentation.
 
 #### Inspecting environment variables
 You can inspect the environment variables that are set in production with the "heroku config" command. Included in that output will be some that you didn't explicitly set, one of which is DATABASE_URL. This was set automatically when you enabled the Postgres addon, and it instructs your app where to find your database.
