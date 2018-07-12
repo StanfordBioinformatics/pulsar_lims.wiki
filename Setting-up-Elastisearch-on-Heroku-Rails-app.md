@@ -24,6 +24,15 @@ heroku addons:open foundelasticsearch
 ```
 I recommend doing that now so that you can explore and also enable Kabana (the GUI monitoring service of your Elasticsearch cluster). You won't be charged more for taking advantage of this benefit, and quite frankly, I'm not sure why it's disabled by default.  To enable Kabana, select the "Configuration" tab in the top menu bar of the dashboard, then scroll to the bottom where you'll stumble upon the Kabana section. Then, click on the "Enable" button. 
 
+### The Elasticsearch username and password
+First though, we need to add a couple of configuration variables for the user and password, which will be used for HTTP Basic authentication when assessing your Elasticsearch cluster. When you enabled the Elasticsearch addon, you were given a default user by the name of "elastic". To access the password, open up the Elastic Cloud dashboard and then open up Kabana. Click on the "elastic" tab towards the bottom of the left-hand navigation pane and from here you can obtain the password. Next, set respective configuration variables for Heroku:
+```
+heroku config:set ES_USER=elastic
+heroku config:set ES_PASSWORD=${password}
+heroku config:set PROD=1
+```
+where ``${password}`` is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. 
+
 ## Adding Elasticsearch support to your models
 Let's go ahead and set up one of our models so that it can be indexed in Elasticsearch. Below, I'm using an example model called Books. 
 ```
@@ -42,13 +51,7 @@ end
 You'll want to add those lines of code to all models that you plan to index. This extends your model to be able to support Elasticsearch, mainly through methods attached to the ``Elasticsearch::Model::Proxy`` class that are accessible from your model class and instances thereof through the ``__elasticsearch__`` method. However, some of the most useful methods are accessible directly on the model class itself, such as the ``search`` method.  Within the rails console, executing ``Book.search("some book")`` right now, however, won't get you far at all as nothing is indexed yet, and that'll serve as the interlude to the next section.
 
 ### Indexing your models
-The one big part that is still missing is the part where we tell our Rails app how to find our Elasticsearch cluster. We'll create an initializer to do that.  Initializers are executed at app boot-up time and are stored in ``/config/initializers``.  First though, we need to add a couple of configuration variables for the user and password, which will be used for HTTP Basic authentication when assessing your Elasticsearch cluster. When you enabled the Elasticsearch addon, you were given a default user by the name of "elastic". To access the password, open up the Elastic Cloud dashboard and then open up Kabana. Click on the "elastic" tab towards the bottom of the left-hand navigation pane and from here you can obtain the password. Next, set respective configuration variables for Heroku:
-```
-heroku config:set ES_USER=elastic
-heroku config:set ES_PASSWORD=${password}
-heroku config:set PROD=1
-```
-where ``${password}`` is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. Now, you can create an initializer; let's put it at ``/config/initializers/elasticsearch.rb`` and insert the following:
+The one big part that is still missing is the part where we tell our Rails app how to find our Elasticsearch cluster. We'll create an initializer to do that.  Initializers are executed at app boot-up time and are stored in ``/config/initializers``.  Now, you can create an initializer; let's put it at ``/config/initializers/elasticsearch.rb`` and insert the following:
 
 ```
 if ENV.include?("PROD")                                                                                
