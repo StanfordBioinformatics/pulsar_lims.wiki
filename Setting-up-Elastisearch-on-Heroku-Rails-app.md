@@ -25,13 +25,15 @@ heroku addons:open foundelasticsearch
 I recommend doing that now so that you can explore and also enable Kabana (the GUI monitoring service of your Elasticsearch cluster). You won't be charged more for taking advantage of this benefit, and quite frankly, I'm not sure why it's disabled by default.  To enable Kabana, select the "Configuration" tab in the top menu bar of the dashboard, then scroll to the bottom where you'll stumble upon the Kabana section. Then, click on the "Enable" button. 
 
 ### The Elasticsearch username and password
-First though, we need to add a couple of configuration variables for the user and password, which will be used for HTTP Basic authentication when assessing your Elasticsearch cluster. When you enabled the Elasticsearch addon, you were given a default user by the name of "elastic". To access the password, open up the Elastic Cloud dashboard and then open up Kabana. Click on the "elastic" tab towards the bottom of the left-hand navigation pane and from here you can obtain the password. Next, set respective configuration variables for Heroku:
+The default username is "elastic".  You need to create a password for your Elasticsearch cluster, which you can do from the Elasticsearch Cloud Dashboard. While in the Elasticsearch Cloud Dashboard, select the "Shield" menu item at the top. Next, under the section named *Reset password*, select the *Reset* button.  It'll auto-generate a password for you, and you'll need to copy that for the next step, which is to add configuration variables for the username and password that will be used as part of HTTP Basic authentication while accessing your Elasticsearch cluster in API calls.
+
+Set the following configuration variables for Heroku:
 ```
 heroku config:set ES_USER=elastic
 heroku config:set ES_PASSWORD=${password}
 heroku config:set PROD=1
 ```
-where ``${password}`` is the password that you just obtained in Kabana. Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. 
+where ``${password}`` is the password that you just obtained in the Elasticsearch Cloud Dashboard . Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. 
 
 ## Adding Elasticsearch support to your models
 Let's go ahead and set up one of our models so that it can be indexed in Elasticsearch. Below, I'm using an example model called Books. 
