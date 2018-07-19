@@ -161,4 +161,6 @@ A production app should always pair with a staging app in the same environment f
 **Note 2**: You don't need another mailgun addon that is specific to this staging app.  You can reuse the one you already have, just be sure to copy all the MAILGUN environment variables over from your production app. Furthermore, you should copy over the *APP_EMAIL_ADDR* and change the value to reflect your staging app name (i.e.  my production value is set to pulsar-encode@pulsar-encode.stanford.edu; thus, I set my staging value to staging-pulsar-encode@pulsar-encode.stanford.edu). 
 
 **Note 3**: Step 4 demonstrates how you can copy your production database to your staging database to do a data dump. When you run this command on your own apps, the only things to change should be your production app name and your staging app name. 
+
+You should also set up remaining environment variables that were previously discussed. Basically, all the environment variables in production (output from ``heroku config``) should be present in the staging app. Just take care to customize the values for certain variables that should be different between the two, such as *APP_EMAIL_ADDR*, *APP_NAME*, and *APP_HOST_NAME*.  You should also set a new secret key as the value of the *SECRET_KEY_BASE* variable.  
  
