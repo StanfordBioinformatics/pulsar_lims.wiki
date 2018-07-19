@@ -147,3 +147,17 @@ however, you will be connected to your production database, despite the output s
 
 It is also worth mentioning that one can use ```heroku run bash``` to start a BASH terminal session that runs in the context of your deployed environment. This works by starting up a [one-off dyno](https://devcenter.heroku.com/articles/one-off-dynos). A one-off dyno has its own ephemeral file system with your deployed code, so changes here are never persisted. From here, you could easily do ```rails c``` and be connected to your production database. However, its not always as convenient. For one, you'll be amassing charges for the extra dyno resources that you are consuming. Secondly, you can't copy files to a one-off dyno, such as a one-off script or an input file to a such a script, since these dynos are not allowed to receive any HTTP traffic. For example, if you write a one-off script making use of some summary query, then it's easier to connect to your production database using the first method detailed and then run your script locally, otherwise you'll probably have to commit the one-off script to the version-controlled repository, and then push that to heroku with ```git push heroku master``` so that you can have access to it in your one-off dyno.
 
+### Creating a staging app on Heroku
+A production app should always pair with a staging app in the same environment for experimenting with new features and testing bug fixes, and on Heroku it's pretty simple to set up too. You essentially need to just create a new app and rerun a few of the commands noted earlier.  Below is the quick steps guide. Here, I call my staging app the same name as my production app, but prefixed with "staging". 
+
+1. ``heroku create staging-pulsar-encode --remote staging``
+1. ``git remote rename heroku production``
+1. ``heroku addons:create heroku-postgresql:standard-0``
+1. ``heroku addons:create mailgun:starter # not needed``
+1. # to reuse your existing mailgun addon from prod, you just need to set the 
+1. #  existing mailgun environment variables that you are using in prod.
+1. heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode
+1. heroku addons:create foundelasticsearch:dachs-standard 
+
+Notes on above:
+Step 1: A new app on Heroku is created and the git remote is name staging. By default, the remote is named "heroku".  This matters when you push you code to your app.  In this case, if I have new code to send to my staging app, the command would typically look like ``git push staging master``, or some local branch name instead of master. Furthermore, a handy command to change your remote name is ``git remote rename``. For example, I used this to change my production app's git remote name from heroku to production with the command ``git remote rename heroku production``.
