@@ -152,14 +152,14 @@ A production app should always pair with a staging app in the same environment f
 
 1. ``heroku create staging-pulsar-encode --remote staging``
 1. ``heroku addons:create heroku-postgresql:standard-0``
-1. ``heroku addons:create mailgun:starter # not needed``
-1.  to reuse your existing mailgun addon from prod, you just need to set the 
-1.   existing mailgun environment variables that you are using in prod.
-1. heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode
-1. heroku addons:create foundelasticsearch:dachs-standard 
+1. ``heroku addons:create foundelasticsearch:dachs-standard``
+1. ``heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode``
+
 
 Notes on above:
 
 **Note 1**: A new app on Heroku is created and the git remote is name staging. By default, the remote is named "heroku".  This matters when you push you code to your app.  In this case, if I have new code to send to my staging app, the command would typically look like ``git push staging master``, or some local branch name instead of master. Furthermore, a handy command to change your remote name is ``git remote rename``. For example, I used this to change my production app's git remote name from heroku to production with the command ``git remote rename heroku production``.
 
 **Note 2**: You don't need another mailgun addon that is specific to this staging app.  You can reuse the one you already have, just be sure to copy all the MAILGUN environment variables over from your production app. Furthermore, you should copy over the *APP_EMAIL_ADDR* and change the value to reflect your staging app name (i.e.  my production value is set to pulsar-encode@pulsar-encode.stanford.edu; thus, I set my staging value to staging-pulsar-encode@pulsar-encode.stanford.edu). 
+
+**Note 3**: This is how you can copy your production database to your staging database to do a data dump. When you run this command on your own apps, the only things to change should be your production app name and your staging app name. 
