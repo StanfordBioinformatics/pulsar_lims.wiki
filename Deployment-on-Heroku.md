@@ -154,8 +154,8 @@ A production app should always pair with a staging app in the same environment f
 1. ``git remote rename heroku production``
 1. ``heroku addons:create heroku-postgresql:standard-0``
 1. ``heroku addons:create mailgun:starter # not needed``
-1. # to reuse your existing mailgun addon from prod, you just need to set the 
-1. #  existing mailgun environment variables that you are using in prod.
+1.  to reuse your existing mailgun addon from prod, you just need to set the 
+1.   existing mailgun environment variables that you are using in prod.
 1. heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode
 1. heroku addons:create foundelasticsearch:dachs-standard 
 
