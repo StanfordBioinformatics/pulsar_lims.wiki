@@ -151,7 +151,6 @@ It is also worth mentioning that one can use ```heroku run bash``` to start a BA
 A production app should always pair with a staging app in the same environment for experimenting with new features and testing bug fixes, and on Heroku it's pretty simple to set up too. You essentially need to just create a new app and rerun a few of the commands noted earlier.  Below is the quick steps guide. Here, I call my staging app the same name as my production app, but prefixed with "staging". 
 
 1. ``heroku create staging-pulsar-encode --remote staging``
-1. ``git remote rename heroku production``
 1. ``heroku addons:create heroku-postgresql:standard-0``
 1. ``heroku addons:create mailgun:starter # not needed``
 1.  to reuse your existing mailgun addon from prod, you just need to set the 
