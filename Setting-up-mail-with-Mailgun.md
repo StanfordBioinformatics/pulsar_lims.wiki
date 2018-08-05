@@ -70,5 +70,3 @@ This _curl_ command is imitating the submission of a form to an API endpoint. Th
 
 #### Setting the APP_EMAIL_ADDR environment variable
 Pulsar is configured to use the APP_EMAIL_ADDR environment variable, which Pulsar uses when sending out emails to users and the email shouldn't be responded to, i.e. (email registration sign-up, password resets, ...). This is referenced in ```app/mailers/user_mailer.rb``` to set the _from_ address. Thus, you'll need to create this environment variable using  ```heroku config:set```, setting it to the name of your Heroku application, or some other value that your prefer. 
-
-Please star if you found this helpful! 
