@@ -1,5 +1,5 @@
 ## Overview
-This discussion covers installing PostgreSQL and setting up your Rails app to use it. Some of the details are Mac OS X specific since that is the platform I'm using. 
+This discussion covers installing PostgreSQL locally and setting up your Rails app to use it. This is useful for running your app locally for testing and development.  In production, you shouldn't need to worry about installation and setup of your database; for example, [Heroku's Postgres](https://elements.heroku.com/addons/heroku-postgresql) add-on handles all of these details for you. Some of the details are Mac OS X specific since that is the platform I'm using. 
 
 ### Installing PostgreSQL
 Download the installer for your platform from [EnterpriseDB](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads). Then run the automated DMG installer.
