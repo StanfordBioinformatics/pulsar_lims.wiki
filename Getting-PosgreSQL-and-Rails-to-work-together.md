@@ -31,7 +31,7 @@ Now, so that your current terminal environment picks up the new changes, source 
 ``source ~/.bash_profile``
 
 ### Installing the pg gem
-Before going further, check whether your are using the system-wide ruby (the default that came with your Mac). If so, you will likely not be successful in getting the pg gem to talk to your new PostgreSQL installation. That is because the system ruby installation is hard-wired to talk the system wide library file libpq.dylib at /usr/lib/libpq.dylib, which likely will differ from the corresponding library's version in PostgreSQL. On my system, the two versions are different:
+Before going further, check that you are not using the system-wide ruby (the default that came with your Mac). If so, you will likely not be successful in getting the pg gem to talk to your new PostgreSQL installation. That is because the system ruby installation is hard-wired to talk the system wide library file libpq.dylib at `/usr/lib/libpq.dylib`, which likely will differ from the corresponding library's version in PostgreSQL. On my system, the two versions are different:
 
 ```
 >>> readlink /Library/PostgreSQL/10/lib/libpq.dylib 
