@@ -244,4 +244,18 @@ What happens if we don't specify the ``dependent`` option at all?  Well, the def
 Controller callbacks work as class methods - Inside the method, *self* is the controller class. That means you can't use callbacks to set instance state for your model records.  
 
 ### simple_fields_for
-*simple_fields_for* from (simple_from)[https://github.com/plataformatec/simple_form] is nice wrapper over RAILS's *fields_for*.  You can use simple_fields_for do either edit an association or create it dynamically.  In this latter case, you must "build" the association before editing it with simple_fields_for. 
+simple_fields_for from (simple_form)[https://github.com/plataformatec/simple_form] is nice wrapper over RAILS's fields_for.  You can use simple_fields_for do either edit an association or create it dynamically.  In this latter case, you must "build" the association before editing it with simple_fields_for. For example, in Pulsar, a SequencingRun belongs_to a DataStorage that designates where the sequencing results are stored. When a user is entering a new SequencingRun in Pulsar, the user can either select an existing DataStorage record to associate it to, or create a new DataStorage record within the same form using simple_fields_for. Given a form object **f** for the SequencingRun, one might be tempted to try this:
+
+```
+<%= f.simple_fields_for :data_storage do |f| %>
+    <%= f.input :s3_bucket_name %>
+<% end %>
+```
+
+But that won't work, and the block you define with simple_fields_for won't render. RAILS won't even complain. The problem is that you must write it like this:
+
+```
+<%= f.simple_fields_for**, :data_storage** do |f| %>
+    <%= f.input :s3_bucket_name %>
+<% end %>
+```
