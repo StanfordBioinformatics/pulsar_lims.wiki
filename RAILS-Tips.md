@@ -255,7 +255,9 @@ simple_fields_for from (simple_form)[https://github.com/plataformatec/simple_for
 But that won't work, and the block you define with simple_fields_for won't render. RAILS won't even complain. The problem is that you must write it like this:
 
 ```
-<%= f.simple_fields_for**, :data_storage** do |f| %>
+<%= f.simple_fields_for, :data_storage, @sequencing_run.data_storage do |f| %>
     <%= f.input :s3_bucket_name %>
 <% end %>
 ```
+
+What I did is add ``@sequencing_run.data_storage``.  
