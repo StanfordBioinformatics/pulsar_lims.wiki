@@ -260,4 +260,12 @@ But that won't work, and the block you define with simple_fields_for won't rende
 <% end %>
 ```
 
-What I did is add ``@sequencing_run.data_storage``.  
+What I did is add ``@sequencing_run.data_storage``.  But we're not done yet - the simple_fields_for block still won't render as is. It needs a non-nil value for data_storage. So, in the SequencingRuns controller, I can go in the "new" action and build the association as follows:
+
+```
+  def new                                                                                              
+    @sequencing_run = SequencingRun.new                                        
+    @sequencing_run.build_data_storage({user_id: current_user.id})                                                                                                              
+  end 
+```
+
