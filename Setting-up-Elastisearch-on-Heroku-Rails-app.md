@@ -128,3 +128,10 @@ import_into_elasticsearch()
 ```
 
 This only attempts to create an index for a model whose class responds to the ``import`` method that comes into existence when you add Elasticsearch support to your model as shown earlier.  
+
+
+### Examples with curl
+1.  Search construct_tags for name equal to YFP:
+```
+curl -XGET -u "${ES_USER}:${ES_PASSWORD}" ${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP
+```
