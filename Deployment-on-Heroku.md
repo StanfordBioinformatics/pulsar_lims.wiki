@@ -179,6 +179,6 @@ And here are the actual commands:
 1.  On your local machine, start up `psql`. Lookup the name of your development database in your `config/database.yaml` file in your rails app; lets refer to this name with the variable `$dev_db`.
 1. In  `psql`, type ``drop database $dev_db``, being sure to actually use the real value of `$dev_db`.
 1. In `psql`, type ``create database $dev_db``. 
-1. Exit out of psql and run ``pg_restore -d pulsar_dev --role pulsar ~/latest.dump``.
+1. Exit out of psql and run ``pg_restore -d pulsar_dev ~/latest.dump``.
 1. Start up your local deployment and you should be good to go!
 
