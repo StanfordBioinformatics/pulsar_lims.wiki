@@ -164,3 +164,21 @@ A production app should always pair with a staging app in the same environment f
 
 You should also set up remaining environment variables that were previously discussed. Basically, all the environment variables in production (output from ``heroku config``) should be present in the staging app. Just take care to customize the values for certain variables that should be different between the two, such as *APP_EMAIL_ADDR*, *APP_NAME*, and *APP_HOST_NAME*.  You should also set a new secret key as the value of the *SECRET_KEY_BASE* variable.  
  
+## Restoring your production database to your local development database
+If you have a local deployment running on your machine, sometimes it's useful to have your local database in sync, at least momentarily, with your production database. Here are the high level steps that can be used to achieve this:
+
+1. Create a database dump of production
+2. Use psql to remove your local development database
+3. Use psql to create an empty database by the same name as what you destroyed
+4. Use pg_restore to restore your production database into your local database.
+
+And here are the actual commands:
+
+1. Stop your local rails app and close all connections to your database. 
+1. ``heroku pg:backups:download``. This will download the latest database dump to a file named `latest.dump`. You can create a database dump with the command ``heroku pg:backups:capture``. 
+1.  On your local machine, start up `psql`. Lookup the name of your development database in your `config/database.yaml` file in your rails app; lets refer to this name with the variable `$dev_db`.
+1. In  `psql`, type ``drop database $dev_db``, being sure to actually use the real value of `$dev_db`.
+1. In `psql`, type ``create database $dev_db``. 
+1. Exit out of psql and run ``pg_restore -d pulsar_dev --role pulsar ~/latest.dump``.
+1. Start up your local deployment and you should be good to go!
+
