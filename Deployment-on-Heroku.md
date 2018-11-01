@@ -180,7 +180,6 @@ And here are the actual commands:
 1. Run the command-line script ``dropdb`` with the name of the development database as the only positional argument: ``dropdb $dev_db``.
 1. Run the command-line script ``createdb`` as follow: ``createdb $dev_db``.
 
-1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``
-```
+1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.
 1. Start up your local deployment and you should be good to go!
 
