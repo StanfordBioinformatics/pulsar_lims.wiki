@@ -168,17 +168,21 @@ You should also set up remaining environment variables that were previously disc
 If you have a local deployment running on your machine, sometimes it's useful to have your local database in sync, at least momentarily, with your production database. Here are the high level steps that can be used to achieve this:
 
 1. Create a database dump of production
-2. Use psql to remove your local development database
-3. Use psql to create an empty database by the same name as what you destroyed
-4. Use pg_restore to restore your production database into your local database.
+2. Remove your local development database if it already exists by the name you want to restore into. 
+3. Create an empty database using the name that you want to restore into. 
+4. Restore your production database into your local database.
 
 And here are the actual commands:
 
 1. Stop your local rails app and close all connections to your database. 
 1. ``heroku pg:backups:download``. This will download the latest database dump to a file named `latest.dump`. You can create a database dump with the command ``heroku pg:backups:capture``. 
-1.  On your local machine, start up `psql`. Lookup the name of your development database in your `config/database.yaml` file in your rails app; lets refer to this name with the variable `$dev_db`.
-1. In  `psql`, type ``drop database $dev_db``, being sure to actually use the real value of `$dev_db`.
-1. In `psql`, type ``create database $dev_db``. 
-1. Exit out of psql and run ``pg_restore -d pulsar_dev ~/latest.dump``.
+1.  Lookup the name of your development database in your `config/database.yaml` file in your rails app; lets refer to this name with the variable `$dev_db`.
+1. Run the command-line script ``dropdb`` with the name of the development database as the only positional argument: ``dropdb $dev_db``.
+1. Run the command-line script ``createdb`` as follow: ``createdb $dev_db``.
+
+1. Run the command-line script ``pg_restore`` as:
+```
+pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump
+```
 1. Start up your local deployment and you should be good to go!
 
