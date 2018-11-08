@@ -168,6 +168,7 @@ curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PASSWORD} ${FO
 }'
 ```
 If you run the command from number 3 above, you'll now see that the key "refresh_interval" is present and set to "3s". 
+
 5. Get stats on the segments in each shard of an index:
 ```
 curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
