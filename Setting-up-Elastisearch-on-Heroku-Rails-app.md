@@ -133,5 +133,29 @@ This only attempts to create an index for a model whose class responds to the ``
 ### Examples with curl
 1.  Search construct_tags for name equal to YFP:
 ```
-curl -u "${ES_USER}:${ES_PASSWORD}" ${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP
+curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP
+```
+2. Get a list of all indices:
+```
+curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
+```
+3.  Get the settings for the biosamples index:
+```
+curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
+{
+  "biosamples" : {
+    "settings" : {
+      "index" : {
+        "creation_date" : "1528487039151",
+        "number_of_shards" : "5",
+        "number_of_replicas" : "1",
+        "uuid" : "68tyZBDrTsyneW00HPKFxw",
+        "version" : {
+          "created" : "6020499"
+        },
+        "provided_name" : "biosamples"
+      }
+    }
+  }
+}
 ```
