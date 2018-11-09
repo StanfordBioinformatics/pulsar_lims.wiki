@@ -173,7 +173,7 @@ If you run the command from number 3 above, you'll now see that the key "refresh
 ```
 curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
 ```
-6. List availabe commands of the `cat` API:
+6. List available commands of the `cat` API:
 ```
 curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_cat
 ```
