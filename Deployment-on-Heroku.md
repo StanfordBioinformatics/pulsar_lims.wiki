@@ -184,7 +184,7 @@ And here are the actual commands:
 1. Start up your local deployment and you should be good to go!
 
 ## Scheduling jobs
-(Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler) is a free add-on that can be used to set up cron-like jobs. Jobs are run in one-off dynos. In Pulsar, I have added this add-on and configured it to run a job that will import sequencing result metadata from DNAnexus into Pulsar. 
+[Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler) is a free add-on that can be used to set up cron-like jobs. Jobs are run in one-off dynos. In Pulsar, I have added this add-on and configured it to run a job that will import sequencing result metadata from DNAnexus into Pulsar. 
 
 ```
 heroku addons:create scheduler:standard
