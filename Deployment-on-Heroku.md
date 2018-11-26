@@ -190,8 +190,10 @@ And here are the actual commands:
 heroku addons:create scheduler:standard
 ```
 
-The scheduler's browser interface can be opened with:
+The scheduler's browser interface, where jobs can be scheduled, can be opened with:
 
 ```
 heroku addons:open scheduler
 ``` 
+
+A job can be scheduled to run daily, hourly, or every 10 minutes. For finer grained control on job scheduling, Heroku recommends using what they call [clock processes](https://devcenter.heroku.com/articles/scheduled-jobs-custom-clock-processes), which are more complex to set up. 
