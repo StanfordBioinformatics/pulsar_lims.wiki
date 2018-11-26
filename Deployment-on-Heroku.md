@@ -197,3 +197,5 @@ heroku addons:open scheduler
 ``` 
 
 A job can be scheduled to run daily, hourly, or every 10 minutes. For finer grained control on job scheduling, Heroku recommends using what they call [clock processes](https://devcenter.heroku.com/articles/scheduled-jobs-custom-clock-processes), which are more complex to set up. 
+
+The scheduler suggests using rake tasks for Rails apps, but since the client API is built in Python, rake tasks won't always be the right method to use. A Python script can be run instead. It's important to note that one-off dynos run in the app directory, thus to run a Python script one needs to provide the relative path to the script from within the app directory. I made a folder named *custom* that resided within app/bin, which is where I store custom scripts for Pulsar. 
