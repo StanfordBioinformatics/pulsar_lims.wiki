@@ -183,3 +183,15 @@ And here are the actual commands:
 1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.  See [Heroku documentation](https://devcenter.heroku.com/articles/heroku-postgres-import-export) for more details. 
 1. Start up your local deployment and you should be good to go!
 
+## Scheduling jobs
+(Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler) is a free add-on that can be used to set up cron-like jobs. Jobs are run in one-off dynos. In Pulsar, I have added this add-on and configured it to run a job that will import sequencing result metadata from DNAnexus into Pulsar. 
+
+```
+heroku addons:create scheduler:standard
+```
+
+The scheduler's browser interface can be opened with:
+
+```
+heroku addons:open scheduler
+``` 
