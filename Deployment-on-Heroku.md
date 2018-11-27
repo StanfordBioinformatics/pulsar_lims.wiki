@@ -177,10 +177,10 @@ And here are the actual commands:
 1. Stop your local rails app and close all connections to your database. 
 1. ``heroku pg:backups:download``. This will download the latest database dump to a file named `latest.dump`. You can create a database dump with the command ``heroku pg:backups:capture``. 
 1.  Lookup the name of your development database in your `config/database.yaml` file in your rails app; lets refer to this name with the variable `$dev_db`.
-1. Run the command-line script ``dropdb`` with the name of the development database as the only positional argument: ``dropdb $dev_db``.
-1. Run the command-line script ``createdb`` as follow: ``createdb $dev_db``.
+1. Run the command-line script ``dropdb`` with the name of the development database as the only positional argument: ``dropdb $dev_db``.  When prompted for a password, use the admin password you set up when you install Postgresql. 
+1. Run the command-line script ``createdb`` as follow: ``createdb $dev_db``.  When prompted for a password, use the admin password you set up when you install Postgresql.
 
-1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.  See [Heroku documentation](https://devcenter.heroku.com/articles/heroku-postgres-import-export) for more details. 
+1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.  When prompted for a password, use the password specified in your app's config/database.yaml file. See [Heroku documentation](https://devcenter.heroku.com/articles/heroku-postgres-import-export) for more details. 
 1. Start up your local deployment and you should be good to go!
 
 ## Scheduling jobs
