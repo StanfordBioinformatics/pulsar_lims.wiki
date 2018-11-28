@@ -5,11 +5,10 @@ Here, I discuss how to configure the Heroku app to support running Python script
 # Adding the Python buildpack
 Heroku apps uses what are called [buildpacks](https://devcenter.heroku.com/articles/buildpacks) to manage the deployment of your app, a process which begins when you push your code in GitHub to Heroku. Normally, however, your app begins with a single build-pack, which is automatically set when you push for the first time.  In the case of Pulsar LIMS, that buildpack is `heroku/ruby`, which can be verified via the command `heroku buildpacks`. When deploying a new version of the app, this buildpack will install the dependencies specified in our Gemfile. 
 
-It is often useful to have one or more additional buildpacks configured for an app, however, and this is the scenario we run into with Pulsar.  Since the client is coded in Python, if we want the app to run scheduled Python jobs via [Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler), we need to enable Python support for our app. This is done by adding the Python buildpack:
+It is often useful to have [one or more additional buildpacks](https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app) configured for an app, however, and this is the scenario we run into with Pulsar.  Since the client is coded in Python, if we want the app to run scheduled Python jobs via [Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler), we need to enable Python support for our app. This is done by adding the Python buildpack:
 
 ```
 heroku buildpacks:add heroku/python
 ```
 
-You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see `Specifying a Python Runtime` for more details. 
-https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app
+You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see `Specifying a Python Runtime` for more details. Otherwise, you'll get the default version, which will be some version in Python 3. 
