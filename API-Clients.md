@@ -10,5 +10,9 @@ It is often useful to have [one or more additional buildpacks](https://devcenter
 ```
 heroku buildpacks:add heroku/python
 ```
-
+## Specifying an explicit Python version in runtime.txt 
 You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see `Specifying a Python Runtime` for more details. Otherwise, you'll get the default version, which will be some version in Python 3. 
+
+## Adding a requirements.txt file
+Since our scheduled job will make use of the Pulsarpy DX package, which is in PyPI, we need to add it to a requirements.txt file in the app's root folder.
+
