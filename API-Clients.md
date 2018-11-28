@@ -11,4 +11,5 @@ It is often useful to have one or more additional buildpacks configured for an a
 heroku buildpacks:add heroku/python
 ```
 
+You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see `Specifying a Python Runtime` for more details. 
 https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app
