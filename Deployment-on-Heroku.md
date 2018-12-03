@@ -182,20 +182,3 @@ And here are the actual commands:
 
 1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.  When prompted for a password, use the password specified in your app's config/database.yaml file. See [Heroku documentation](https://devcenter.heroku.com/articles/heroku-postgres-import-export) for more details. 
 1. Start up your local deployment and you should be good to go!
-
-## Scheduling jobs
-[Heroku Scheduler](https://devcenter.heroku.com/articles/scheduler) is a free add-on that can be used to set up cron-like jobs. Jobs are run in one-off dynos. In Pulsar, I have added this add-on and configured it to run a job that will import sequencing result metadata from DNAnexus into Pulsar. 
-
-```
-heroku addons:create scheduler:standard
-```
-
-The scheduler's browser interface, where jobs can be scheduled, can be opened with:
-
-```
-heroku addons:open scheduler
-``` 
-
-A job can be scheduled to run daily, hourly, or every 10 minutes. For finer grained control on job scheduling, Heroku recommends using what they call [clock processes](https://devcenter.heroku.com/articles/scheduled-jobs-custom-clock-processes), which are more complex to set up. 
-
-The scheduler suggests using rake tasks for Rails apps, but since the client API is built in Python, rake tasks won't always be the right method to use. A Python script can be run instead. It's important to note that one-off dynos run in the app directory, thus to run a Python script one needs to provide the relative path to the script from within the app directory. I made a folder named *custom* that resided within app/bin, which is where I store custom scripts for Pulsar. 
