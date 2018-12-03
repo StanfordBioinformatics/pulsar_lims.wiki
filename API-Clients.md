@@ -11,8 +11,8 @@ It is often useful to have [one or more additional buildpacks](https://devcenter
 heroku buildpacks:add heroku/python
 ```
 ## Specifying an explicit Python version in runtime.txt 
-You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see `Specifying a Python Runtime` for more details. Otherwise, you'll get the default version, which will be some version in Python 3. 
+You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see [Specifying a Python Runtime](https://devcenter.heroku.com/articles/python-runtimes) for more details. Otherwise, you'll get the default version, which will be some version in Python 3. 
 
 ## Adding a requirements.txt file
-Since our scheduled job will make use of the Pulsarpy DX package, which is in PyPI, we need to add it to a requirements.txt file in the app's root folder.
+Since our scheduled job will make use of the pulsarpy-dx package, which is in PyPI, we need to add it to a requirements.txt file in the app's root folder.  I added a single line to that file which reads ``pulsarpy-dx==x.x.x``, where ``x.x.x`` is the current version of the pulsarpy-dx package in PyPI. Note that it is important to always explicitly state the version of each package that you need in the requirements.txt file, because Heroku caches your dependencies to make rebuilds of your app quicker. Thus, the builder won't fetch a previously installed dependency unless a new version is explicitly stated. 
 
