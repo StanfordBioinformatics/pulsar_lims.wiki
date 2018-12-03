@@ -34,3 +34,11 @@ Since our scheduled job will make use of the pulsarpy-dx package, which is in Py
 
 ## Job monitoring with DMS
 [DMS](https://elements.heroku.com/addons/deadmanssnitch) is an add-on that can be used in tandem with Heroku Scheduler to provide job monitoring alerts. It works by "checking-in" to a unique URL, or "snitch" immediately after the jobs runs. DMS looks for a check-in event at configured intervals, and if it doesn't find one, then you'll be alerted via email.  Thus, if your job doesn't run, or does run but errors out, it won't check-in and you'll be notified. This is quite handy since Heroku Scheduler doesn't provide this layer of support. 
+
+There are two main ways that a job can check-in:
+1. Write your command-line like so:
+   ``do.py && curl https://nosnch.in/3d3315e51d``
+2. Use a wrapper called [FieldAgent](https://github.com/deadmanssnitch/heroku-buildpack-dms), in which case the command looks something like:
+   ``dms  3d3315e51d do.py``
+
+The latter is the approach that I recommend, because it will additionally capture STDOUT to a log file. 
