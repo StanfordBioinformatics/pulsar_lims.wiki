@@ -24,7 +24,7 @@ heroku addons:open scheduler
 
 A job can be scheduled to run daily, hourly, or every 10 minutes. For finer grained control on job scheduling, Heroku recommends using what they call [clock processes](https://devcenter.heroku.com/articles/scheduled-jobs-custom-clock-processes), which are more complex to set up. 
 
-The scheduler suggests using rake tasks for Rails apps, but since the client API is built in Python, rake tasks won't always be the right method to use. A Python script can be run instead. It's important to note that one-off dynos run in the app directory, thus to run a Python script one needs to provide the relative path to the script from within the app directory.  
+The scheduler suggests using rake tasks for Rails apps, but since the client API is built in Python, rake tasks won't always be the right method to use. A Python script can be run instead. It's important to note that one-off dynos run in the app directory, thus to run a Python script one needs to provide the relative path to the script from within the app directory. That is, unless the Python dependency is installed as a package, i.e. via pip from PyPI, which is the case for pulsarpy-dx.
 
 ## Specifying an explicit Python version in runtime.txt 
 You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see [Specifying a Python Runtime](https://devcenter.heroku.com/articles/python-runtimes) for more details. Otherwise, you'll get the default version, which will be some version in Python 3. 
