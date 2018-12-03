@@ -37,8 +37,10 @@ Since our scheduled job will make use of the pulsarpy-dx package, which is in Py
 
 There are two main ways that a job can check-in:
 1. Write your command-line like so:
+
    ``do.py && curl https://nosnch.in/3d3315e51d``
 2. Use a wrapper called [FieldAgent](https://github.com/deadmanssnitch/heroku-buildpack-dms), in which case the command looks something like:
+
    ``dms  3d3315e51d do.py``
 
 The latter is the approach that I recommend, because it will additionally capture STDOUT to a log file. 
