@@ -30,7 +30,22 @@ The scheduler suggests using rake tasks for Rails apps, but since the client API
 You can be explicit about what version of Python support you get by adding a file by the name of `runtime.txt` in the app's root directory, and adding a version, i.e. `python-3.7.1`; see [Specifying a Python Runtime](https://devcenter.heroku.com/articles/python-runtimes) for more details. Otherwise, you'll get the default version, which will be some version in Python 3. 
 
 ## Adding a requirements.txt file
-Since our scheduled job will make use of the pulsarpy-dx package, which is in PyPI, we need to add it to a requirements.txt file in the app's root folder.  I added a single line to that file which reads ``pulsarpy-dx==x.x.x``, where ``x.x.x`` is the current version of the pulsarpy-dx package in PyPI. Note that it is important to always explicitly state the version of each package that you need in the requirements.txt file, because Heroku caches your dependencies to make rebuilds of your app quicker. Thus, the builder won't fetch a previously installed dependency unless a new version is explicitly stated. 
+Since the scheduled job will make use of the pulsarpy-dx package, which is in PyPI, I need to add it to a requirements.txt file in the app's root folder.  Note that Heroku recommends explicitly stating the versions of such dependencies in the requirements file, i.e. ``pulsarpy-dx==x.x.x``, where ``x.x.x`` is the current version of the pulsarpy-dx package in PyPI, because Heroku caches the app's dependencies to make rebuilds faster. However, this does not work that well and I don't recommend relying on this strategy. If your package depends on another PyPI package and you want this latter dependency to always be at the latest version, the cached version will always prevent an updated version from being installed the next time a new version of pulsarpy-dx is installed. The quick, easy, and predictably way is to use a Heroku plugin to clear your build cache; details below.
+
+### Clearing the app's build cache
+Install the [heroku-builds](https://github.com/heroku/heroku-builds) plugin:
+```
+heroku plugins:install heroku-builds
+```
+Then purge the cache:
+```
+heroku builds:cache:purge -a example-app
+```
+Finally, make a new commit to your app to trigger a rebuild.  You may find using an empty commit to be handy for such occasions:
+
+```
+git commit --allow-empty -m "Trigger build"
+```
 
 ## Job monitoring with DMS
 [DMS](https://elements.heroku.com/addons/deadmanssnitch) is an add-on that can be used in tandem with Heroku Scheduler to provide job monitoring alerts. It works by "checking-in" to a unique URL, or "snitch" immediately after the jobs runs. DMS looks for a check-in event at configured intervals, and if it doesn't find one, then you'll be alerted via email.  Thus, if your job doesn't run, or does run but errors out, it won't check-in and you'll be notified. This is quite handy since Heroku Scheduler doesn't provide this layer of support. 
