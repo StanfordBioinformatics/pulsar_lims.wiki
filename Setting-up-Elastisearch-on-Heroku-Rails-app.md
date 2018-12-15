@@ -30,7 +30,7 @@ The default username is "elastic".  You need to create a password for your Elast
 Set the following configuration variables for Heroku:
 ```
 heroku config:set ES_USER=elastic
-heroku config:set ES_PASSWORD=${password}
+heroku config:set ES_PW=${password}
 heroku config:set PROD=1
 ```
 where ``${password}`` is the password that you just obtained in the Elasticsearch Cloud Dashboard . Note that you can name these environment variables how you want. Notice that I added an extra config variable called PROD. We'll use this to distinguish between production and development environments so that you can still connect to a local Elasticsearch cluster from your development environment. 
@@ -61,7 +61,7 @@ if ENV.include?("PROD")
     host: ENV["FOUNDELASTICSEARCH_URL"].split("https://")[1],                                          
     user: ENV["ES_USER"],                                                                              
     port: "9243",                                                                                      
-    password: ENV["ES_PASSWORD"],                                                                      
+    password: ENV["ES_PW"],                                                                      
     scheme: "https"                                                                                    
   }]                                                                                                   
 else                                                                                                   
@@ -71,7 +71,7 @@ end
 
 Originally, I had written my initializer with only:
 ```
-Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['ES_USER'])}:#{URI::encode(ENV['ES_PASSWORD'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
+Elasticsearch::Model.client = Elasticsearch::Client.new url: "https://#{URI::encode(ENV['ES_USER'])}:#{URI::encode(ENV['ES_PW'])}@#{ENV['FOUNDELASTICSEARCH_URL'].split('https://')[1]}"
 ```
 
 But that has two major issues:
@@ -83,7 +83,7 @@ Thus, the former code stub is the right way to go.
 Before pushing all your changes to your production Heroku app instance, lets test things out locally. You'll want to locally export all of the configuration variables that you set for Heroku, except for the PROD one:
 ```
 export ES_USER=elastic
-export ES_PASSWORD=${password}
+export ES_PW=${password}
 export FOUNDELASTICSEARCH_URL=${value_from_heroku}
 ```
 Alternatively, you can export them in your *.env* file that is used when running the ``heroku local`` command.  Be sure to have Elasticsearch installed and running locally before proceeding. Next, open up a rails console and type 
@@ -96,13 +96,13 @@ Book.import(force: true)
 ```
 In another terminal window, you can confirm that you index has been created:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
+curl -u ${ES_USER}:${ES_PW}  ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
 ```
 Alternatively, you can go the easy route and check in Kabana. 
 
 Now that you have your Books index set up, you can search it using ``Books.search``. If things are working well, you can go ahead and add your changes to production. You may want to first delete the index, however, so you don't mix test data into your production index:
 ```
-curl -XDELETE -u ${ES_USER}:${ES_PASSWORD}  ${FOUNDELASTICSEARCH_URL}/books
+curl -XDELETE -u ${ES_USER}:${ES_PW}  ${FOUNDELASTICSEARCH_URL}/books
 ```
 After you add you changes to your production instance, you'll need to run the import command again on the Book model. You can do this by opening up a console to your production database: ``heroku run console`` and then entering the import command. 
 
@@ -133,15 +133,15 @@ This only attempts to create an index for a model whose class responds to the ``
 ### Examples with curl
 1.  Search construct_tags for name equal to YFP:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP
 ```
 2. Get a list of all indices:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
 ```
 3.  Get the settings for the biosamples index:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
 {
   "biosamples" : {
     "settings" : {
@@ -161,7 +161,7 @@ curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings
 ```
 4. Change the refresh rate from the default of 1s to 3s:
 ```
-curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_settings -d '{
+curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_settings -d '{
     "index" : {
         "refresh_interval" : "3s"
     }
@@ -171,23 +171,23 @@ If you run the command from number 3 above, you'll now see that the key "refresh
 
 5. Get stats on the segments in each shard of an index:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
 ```
 6. List available commands of the `cat` API:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_cat
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat
 ```
 7. Get help on a particular cat command:
 ```
-curl -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_cat/allocation?help
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/allocation?help
 ```
 8. Get the cluster settings, with defaults:
 ```
-curl -o cluster_stats.json -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_cluster/settings?include_defaults=true
+curl -o cluster_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cluster/settings?include_defaults=true
 ```
 For example, in this output you can see the value for `indices.memory.index_buffer_size`, which defaults to 10% of the JVM heap size. 
 9. Get node stats
 ```
-curl -o node_stats.json -u ${ES_USER}:${ES_PASSWORD} ${FOUNDELASTICSEARCH_URL}/_nodes/settings
+curl -o node_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_nodes/settings
 ```
 The jvm section is interesting here. For example, you can see how much heap is allocated `jvm.mem.heap_max_in_bytes`, and what percentage of that is used `jvm.mem.heap_used_percent`. 
