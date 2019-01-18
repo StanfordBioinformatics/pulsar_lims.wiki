@@ -138,63 +138,65 @@ This only attempts to create an index for a model whose class responds to the ``
 1. Get a list of all indices:
     ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v```
 1.  Get the settings for the biosamples index:
-   * ```
-     curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
-     {
-       "biosamples" : {
-         "settings" : {
-           "index" : {
-             "creation_date" : "1528487039151",
-             "number_of_shards" : "5",
-             "number_of_replicas" : "1",
-             "uuid" : "68tyZBDrTsyneW00HPKFxw",
-             "version" : {
-               "created" : "6020499"
-             },
-             "provided_name" : "biosamples"
-           }
-         }
-       }
-     }
-     ```
+    ```
+    curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
+    {
+      "biosamples" : {
+        "settings" : {
+          "index" : {
+            "creation_date" : "1528487039151",
+            "number_of_shards" : "5",
+            "number_of_replicas" : "1",
+            "uuid" : "68tyZBDrTsyneW00HPKFxw",
+            "version" : {
+              "created" : "6020499"
+            },
+            "provided_name" : "biosamples"
+          }
+        }
+      }
+    }
+    ```
 1. Change the refresh rate from the default of 1s to 3s:
-   * ```
-     curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_settings -d 
-       '{
-         "index" : {
-           "refresh_interval" : "3s"
-         }
-       }'
-     ```
-If you run the command from number 3 above, you'll now see that the key "refresh_interval" is present and set to "3s". 
-
+    ```
+    curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_settings -d 
+      '{
+        "index" : {
+          "refresh_interval" : "3s"
+        }
+      }'
+    ```
+    If you run the command from number 3 above, you'll now see that the key "refresh_interval" is present and set 
+    to "3s". 
 1. Get stats on the segments in each shard of an index:
-```
-curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
-```
+    ```
+    curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
+    ```
 1. List available commands of the `cat` API:
-```
-curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat
-```
+    ```
+    curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat
+    ```
 1. Get help on a particular cat command:
-```
-curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/allocation?help
-```
+    ```
+    curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/allocation?help
+    ```
 1. Get the cluster settings, with defaults:
-```
-curl -o cluster_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cluster/settings?include_defaults=true
-```
-For example, in this output you can see the value for `indices.memory.index_buffer_size`, which defaults to 10% of the JVM heap size. 
+    ```
+    curl -o cluster_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cluster/settings? 
+    include_defaults=true
+    ```
+    For example, in this output you can see the value for `indices.memory.index_buffer_size`, which defaults to 
+    10% of the JVM heap size. 
 
 1. Get node stats
-   ```
-   curl -o node_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_nodes/settings
-   ```
-   The jvm section is interesting here. For example, you can see how much heap is allocated 
-   `jvm.mem.heap_max_in_bytes`, and what percentage of that is used `jvm.mem.heap_used_percent`. 
+    ```
+    curl -o node_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_nodes/settings
+    ```
+    The jvm section is interesting here. For example, you can see how much heap is allocated 
+    `jvm.mem.heap_max_in_bytes`, and what percentage of that is used `jvm.mem.heap_used_percent`. 
 
 1. Sort all indices by document count in descending order
-   ```
-   curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?s=docs.count:desc
-   ```
-   Note that adding the field headers with &v doesn't work when sorting. 
+    ```
+    curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?s=docs.count:desc
+    ```
+    Note that adding the field headers with &v doesn't work when sorting. 
