@@ -191,3 +191,9 @@ For example, in this output you can see the value for `indices.memory.index_buff
 curl -o node_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_nodes/settings
 ```
 The jvm section is interesting here. For example, you can see how much heap is allocated `jvm.mem.heap_max_in_bytes`, and what percentage of that is used `jvm.mem.heap_used_percent`. 
+
+10. Sort all indices by document count in descending order
+```
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?s=docs.count:desc
+```
+Note that adding the field headers with &v doesn't work when sorting. 
