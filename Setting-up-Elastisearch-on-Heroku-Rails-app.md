@@ -135,11 +135,17 @@ This only attempts to create an index for a model whose class responds to the ``
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP
 ```
-2. Get a list of all indices:
+
+2. Get overall cluster health and see number of nodes in cluster
+```
+curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/health?v
+```
+
+1. Get a list of all indices:
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
 ```
-3.  Get the settings for the biosamples index:
+1.  Get the settings for the biosamples index:
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
 {
@@ -159,7 +165,7 @@ curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?prett
   }
 }
 ```
-4. Change the refresh rate from the default of 1s to 3s:
+1. Change the refresh rate from the default of 1s to 3s:
 ```
 curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_settings -d '{
     "index" : {
@@ -169,37 +175,32 @@ curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELA
 ```
 If you run the command from number 3 above, you'll now see that the key "refresh_interval" is present and set to "3s". 
 
-5. Get stats on the segments in each shard of an index:
+1. Get stats on the segments in each shard of an index:
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_segments?pretty
 ```
-6. List available commands of the `cat` API:
+1. List available commands of the `cat` API:
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat
 ```
-7. Get help on a particular cat command:
+1. Get help on a particular cat command:
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/allocation?help
 ```
-8. Get the cluster settings, with defaults:
+1. Get the cluster settings, with defaults:
 ```
 curl -o cluster_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cluster/settings?include_defaults=true
 ```
 For example, in this output you can see the value for `indices.memory.index_buffer_size`, which defaults to 10% of the JVM heap size. 
 
-9. Get node stats
+1. Get node stats
 ```
 curl -o node_stats.json -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_nodes/settings
 ```
 The jvm section is interesting here. For example, you can see how much heap is allocated `jvm.mem.heap_max_in_bytes`, and what percentage of that is used `jvm.mem.heap_used_percent`. 
 
-10. Sort all indices by document count in descending order
+1. Sort all indices by document count in descending order
 ```
 curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?s=docs.count:desc
 ```
 Note that adding the field headers with &v doesn't work when sorting. 
-
-
-1. hi
-1. you
-1. me
