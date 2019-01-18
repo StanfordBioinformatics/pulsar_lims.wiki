@@ -132,11 +132,11 @@ This only attempts to create an index for a model whose class responds to the ``
 
 ### Examples with curl
 1. Search construct_tags for name equal to YFP 
-   * ```curl -u ${ES_USER}:${ES_PW}${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP```
+    ```curl -u ${ES_USER}:${ES_PW}${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP```
 1. Get overall cluster health and see number of nodes in cluster
-   * ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/health?v```
+    ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/health?v```
 1. Get a list of all indices:
-   * ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v```
+    ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v```
 1.  Get the settings for the biosamples index:
    * ```
      curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
