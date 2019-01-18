@@ -135,40 +135,37 @@ This only attempts to create an index for a model whose class responds to the ``
    * ```curl -u ${ES_USER}:${ES_PW}${FOUNDELASTICSEARCH_URL}/construct_tags/_search?q=name:YFP```
 1. Get overall cluster health and see number of nodes in cluster
    * ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/health?v```
-```
-
 1. Get a list of all indices:
-```
-curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v
-```
+   * ```curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_cat/indices?v```
 1.  Get the settings for the biosamples index:
-```
-curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
-{
-  "biosamples" : {
-    "settings" : {
-      "index" : {
-        "creation_date" : "1528487039151",
-        "number_of_shards" : "5",
-        "number_of_replicas" : "1",
-        "uuid" : "68tyZBDrTsyneW00HPKFxw",
-        "version" : {
-          "created" : "6020499"
-        },
-        "provided_name" : "biosamples"
-      }
-    }
-  }
-}
-```
+   * ```
+     curl -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/biosamples/_settings?pretty
+     {
+       "biosamples" : {
+         "settings" : {
+           "index" : {
+             "creation_date" : "1528487039151",
+             "number_of_shards" : "5",
+             "number_of_replicas" : "1",
+             "uuid" : "68tyZBDrTsyneW00HPKFxw",
+             "version" : {
+               "created" : "6020499"
+             },
+             "provided_name" : "biosamples"
+           }
+         }
+       }
+     }
+     ```
 1. Change the refresh rate from the default of 1s to 3s:
-```
-curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_settings -d '{
-    "index" : {
-        "refresh_interval" : "3s"
-    }
-}'
-```
+   * ```
+     curl -H 'Content-Type: application/json' -XPUT -u ${ES_USER}:${ES_PW} ${FOUNDELASTICSEARCH_URL}/_settings -d 
+       '{
+         "index" : {
+           "refresh_interval" : "3s"
+         }
+       }'
+     ```
 If you run the command from number 3 above, you'll now see that the key "refresh_interval" is present and set to "3s". 
 
 1. Get stats on the segments in each shard of an index:
