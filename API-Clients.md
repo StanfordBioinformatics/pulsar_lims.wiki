@@ -45,6 +45,8 @@ Finally, make a new commit to your app to trigger a rebuild.  You may find using
 
 ```
 git commit --allow-empty -m "Trigger build"
+git push
+git push heroku master
 ```
 
 ## Job monitoring with DMS
