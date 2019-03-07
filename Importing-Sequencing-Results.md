@@ -3,4 +3,9 @@
 In the Snyder Mapping Center for ENCODE, sequencing is done at the Stanford [Genome Sequencing Service Center](http://med.stanford.edu/gssc.html)(GSSC). GSSC uploads the results to [DNAnexus](https://www.dnanexus.com/) as *Projects* (folders essentially). For each Illumina Flowcell, each lane on the Flowcell will have a corresponding  Project on DNAnexus that contains the FASTQ files and QC reports.  Pulsar needs a way to check for new Projects on DNAnexus and import the metadata (i.e. number of reads) into corresponding SequencingResult objects in Pulsar. Recall that a Pulsar SequencingRequest has one or more SequencingRuns. Each SequencingRun has one or more SequencingResults, each of which corresponds to a DNAnexus Project and each Projects stems from the same Illumina sequencing run (flow cell). 
 
 ## Checking for new DNAnexus Projects
-A script is scheduled via [Heroku Scheduler](https://elements.heroku.com/addons/scheduler) that runs once a day at UTC-8:00, or 12:30 PST. This script is named [import_seq_results.py](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/pulsarpy_dx/scripts/import_seq_results.py) that is part of the [pulsarpy_dx](https://github.com/StanfordBioinformatics/pulsarpy_dx) Python client. 
+A script is scheduled via [Heroku Scheduler](https://elements.heroku.com/addons/scheduler) that runs once a day at UTC-8:00, or 12:30 PST. This script is named [import_seq_results.py](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/pulsarpy_dx/scripts/import_seq_results.py) that is part of the [pulsarpy_dx](https://github.com/StanfordBioinformatics/pulsarpy_dx) Python client. Upon opening up the Heroku scheduler addon
+```
+heroku addons:open scheduler
+```
+you can see how the job is scheduled:
+
