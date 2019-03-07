@@ -23,9 +23,11 @@ The *dms* portion of the scheduled job is a command-line utility that comes from
 heroku buildpacks:add https://github.com/deadmanssnitch/heroku-buildpack-dms
 heroku addons:create deadmanssnitch
 ```
-The purpose of dms is to give me a way of knowing if my script doesn't run for some reason (i.e. the web server node crashed). Indeed, DNAnexus sequencing result import script is very lightweight and so can be run on the web server node. Note that since the web app is based on Rails, there isn't Python support on the web dyno unless one installs the Python buildpack, which I had to do beforehand:
+The purpose of dms is to give me a way of knowing if my script doesn't run for some reason (i.e. the web server node crashed). Indeed, the DNAnexus sequencing result import script is very lightweight and so can be run on the web server node. Note that since the web app is based on Rails, there isn't Python support on the web dyno unless one installs the Python buildpack, which I had to do beforehand:
 
 ```
 heroku buildpacks:add heroku/python
 ```
 
+## How to create a *snitch*
+To use dms, you have to first create a snitch. In the first image above that shows the scheduled job, that snitch ID is the alphanumeric string 21d714c7da. To create your snitch, open the deadmanssnitch addon with ``heroku addons:open deadmanssnitch`` and follow the instructions there. That will result in a snitch ID that you can use when scheduling a job via Heroku scheduler. 
