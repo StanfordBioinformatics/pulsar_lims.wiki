@@ -17,9 +17,15 @@ Lets ignore the dms portion before the Python script for a moment. What you can 
 
 The important one here is the one called *library_name*. The lab lets the GSSC know what value they want to be used for this property.  That value is chosen to be the record ID of the SequencingRequest ID in Pulsar. Thus, the script just needs to look for a SequencingRequest having the ID specified in the library_name prop. If a SequencingRequest isn't found, then the fact of the matter is logged. If any unhandled exception arises during the execution of the script, an email is sent to the email address specified via the environment variable SUPPORT_EMAIL_ADDR with the error message in the body. 
 
-The *dms* portion is a command-line utility that comes from the [heroku-buildpack-dms](https://elements.heroku.com/buildpacks/deadmanssnitch/heroku-buildpack-dms) Heroku Buildpack. I installed this then added the deadmanssnitch addon as follows:
+The *dms* portion of the scheduled job is a command-line utility that comes from the [heroku-buildpack-dms](https://elements.heroku.com/buildpacks/deadmanssnitch/heroku-buildpack-dms) Heroku Buildpack. I installed this then added the deadmanssnitch add-on as follows:
 
 ```
 heroku buildpacks:add https://github.com/deadmanssnitch/heroku-buildpack-dms
 heroku addons:create deadmanssnitch
 ```
+The purpose of dms is to give me a way of knowing if my script doesn't run for some reason (i.e. the web server node crashed). Indeed, DNAnexus sequencing result import script is very lightweight and so can be run on the web server node. Note that since the web app is based on Rails, there isn't Python support on the web dyno unless one installs the Python buildpack, which I had to do beforehand:
+
+```
+heroku buildpacks:add heroku/python
+```
+
