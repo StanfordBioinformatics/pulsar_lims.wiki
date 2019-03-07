@@ -1,0 +1,1 @@
+In the Snyder Mapping Center for ENCODE, sequencing is done at the Stanford [Genome Sequencing Service Center](http://med.stanford.edu/gssc.html)(GSSC). GSSC uploads the results to [DNAnexus](https://www.dnanexus.com/) and each sequencing run is uploaded as an individual project. 
