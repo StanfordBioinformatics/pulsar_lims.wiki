@@ -11,6 +11,10 @@ you can see how the job is scheduled:
 
 ![scheduled job](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/images/heroku_scheduler_dms-job.png)
 
+Lets ignore the dms portion before the Python script for a moment. What you can see here is that there is a script named import_seq_results.py and runs daily. It works by scanning DNAnexus for new projects that the user has access to and checking if they are being billed to the specified account.  Some of the sequencing result metadata of such projects are then imported into Pulsar. For that to work, the script look for the right SequencingRequest in Pulsar, then creates a SequencingRun if necessary, and then creates any additional SequencingResult records. How does the script know which SequencingRun to look for? Well, a DNAnexus Project can be tagged with metadata attributes called properties. GSSC adds a handful automatically, i.e. 
+
+![dx project properties](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/images/dx_proj_props.png)
+
 The *dms* portion is a command-line utility that comes from the [heroku-buildpack-dms](https://elements.heroku.com/buildpacks/deadmanssnitch/heroku-buildpack-dms) Heroku Buildpack. I installed this then added the deadmanssnitch addon as follows:
 
 ```
