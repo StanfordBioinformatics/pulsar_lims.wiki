@@ -30,4 +30,4 @@ heroku buildpacks:add heroku/python
 ```
 
 ## How to create a *snitch*
-To use dms, you have to first create a snitch. In the first image above that shows the scheduled job, that snitch ID is the alphanumeric string 21d714c7da. To create your snitch, open the deadmanssnitch addon with ``heroku addons:open deadmanssnitch`` and follow the instructions there. That will result in a snitch ID that you can use when scheduling a job via Heroku scheduler. 
+To use dms, you have to first create a snitch. In the first image above that shows the scheduled job, the alphanumeric string 21d714c7da is the snitch ID. To create your snitch, open the deadmanssnitch addon with ``heroku addons:open deadmanssnitch`` and follow the instructions there. That will result in a snitch ID that you can use when scheduling a job via Heroku scheduler. 
