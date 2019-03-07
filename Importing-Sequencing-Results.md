@@ -9,3 +9,4 @@ heroku addons:open scheduler
 ```
 you can see how the job is scheduled:
 
+![scheduled job](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/images/heroku_scheduler_dms-job.png)
