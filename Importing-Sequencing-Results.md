@@ -10,3 +10,10 @@ heroku addons:open scheduler
 you can see how the job is scheduled:
 
 ![scheduled job](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/images/heroku_scheduler_dms-job.png)
+
+The *dms* portion is a command-line utility that comes from the [heroku-buildpack-dms](((https://elements.heroku.com/buildpacks/deadmanssnitch/heroku-buildpack-dms) Heroku Buildpack. I installed this then added the deadmanssnitch addon as follows:
+
+```
+heroku buildpacks:add https://github.com/deadmanssnitch/heroku-buildpack-dms
+heroku addons:create deadmanssnitch
+```
