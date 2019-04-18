@@ -7,7 +7,7 @@ Next, clone the current repository to your local workstation:
 ```
 git clone https://github.com/nathankw/pulsar_lims.git
 ```
-You need a local checkout when you create your Heroku app, describe below. 
+You need a local checkout when you create your Heroku app, as described below. 
 
 A note regarding the web server that Pulsar is configured to use: This repo contains a [Procfile](https://devcenter.heroku.com/articles/ruby-default-web-server) in the top-level folder of the repo. Heroku looks for a Procfile in the app's root directory to determine what type of web server to use and how to start it up. If no Procfile is present, then the default web server used will be WEBrick, and you don't want that - it's a single-threaded process and can thus only handle one request at a time.  Pulsar LIMS is configured to use the Puma web server by default, as it contains this in its Procfile:
 ```
