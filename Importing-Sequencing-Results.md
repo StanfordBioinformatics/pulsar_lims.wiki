@@ -31,3 +31,17 @@ heroku buildpacks:add heroku/python
 
 ## How to create a *snitch*
 To use dms, you have to first create a snitch. In the first image above that shows the scheduled job, the alphanumeric string 21d714c7da is the snitch ID. To create your snitch, open the deadmanssnitch addon with ``heroku addons:open deadmanssnitch`` and follow the instructions there. That will result in a snitch ID that you can use when scheduling a job via Heroku scheduler. 
+
+## Deploying updates to import_seq_results.py
+Because the Python buildpack is added to the Pulsar app on Heroku, it reads the list of pip packages you have listed in your requirements.txt file (if present in the app's root directory). The buildpack caches builds, so say if pulsarpy_dx sourcecode is updated and pushed back to GitHub, then you need a way to have Heroku pick up those changes. Simply creating a new version of your app won't do the trick, since the buildpack will still use the cache.  The solution to this is to purge that cache by using a Heroku CLI plugin called [Heroku Builds](https://github.com/heroku/heroku-builds). Here is how I would purge the cache for the Pulsar app:
+
+```
+heroku builds:cache:purge  -a pulsar-encode
+```
+
+You still need to create a new version of your app so that it will use a new, updated environment. You can use an empty commit to do this:
+
+```
+git commit --allow-empty -m "Force Heroku rebuild"
+```
+
