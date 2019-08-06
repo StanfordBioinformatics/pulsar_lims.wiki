@@ -1,5 +1,7 @@
 The official Python client for Pulsar LIMS is [pulsarpy](https://github.com/nathankw/pulsarpy). There is also an extension called [pulsarpy-dx](https://github.com/StanfordBioinformatics/pulsarpy_dx) which extends pulsarpy in order to add support for importing sequencing results from the DNAnexus platform into Pulsar. 
 
+There is another package called [pulsarpy-to-encodedcc](https://github.com/StanfordBioinformatics/pulsarpy-to-encodedcc) that is used for submitting datasets from Pulsar LIMS to the ENCODE Portal. 
+
 Here, I discuss how to configure the Heroku app to support running Python scripts - particularly a scheduled service that runs each day to look for new sequencing results on DNAnexus and import them into Pulsar.  This will be the script [import_seq_results.py](https://github.com/StanfordBioinformatics/pulsarpy_dx/blob/master/pulsarpy_dx/scripts/import_seq_results.py) from the pulsarpy-dx git repository.  
 
 # Adding the Python buildpack
