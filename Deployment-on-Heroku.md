@@ -197,6 +197,6 @@ This is necessary to synchronize the databases from time to time.
 
 Follow these steps:
 
-1) cd into staging app repository
+1) cd into staging clone of the repository that you set up as stated above.
 2) Copy the production database over to the staging database, replacing the one in staging, by running the command ``heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode``
 3) Next, you need to recreate all the Elasticsearch indices in the staging app. To do so, first start a one-off Heroku dyno with ``heroku run bash``.  Once you get into the dyno, go into the app's lib directory.  There you'll see a file called rails_console_utils.rb. Execute this by typing ``ruby rails_console_utils.rb``.  
