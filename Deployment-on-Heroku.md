@@ -183,13 +183,14 @@ And here are the actual commands:
 1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.  When prompted for a password, use the password specified in your app's config/database.yaml file. See [Heroku documentation](https://devcenter.heroku.com/articles/heroku-postgres-import-export) for more details. 
 1. Start up your local deployment and you should be good to go!
 
-### Creating a database dump from Production to Staging
-You need to have your staging Heroku app locally on your computer (see Heroku documentation [here](https://devcenter.heroku.com/articles/git#for-an-existing-heroku-app)). First, clone the repository 
+### Working with the staging app
+There are two deployments of Pulsar LIMS - one for production and another for staging.  The staging deployment is used for testing new changes out. To start working in staging, create a separate clone of the pulsar_lims git repository.  You should have one clone for production, and another for staging. Clone the repository 
 ``git clone https://github.com/nathankw/pulsar_lims.git``
 Then set the Heroku remote tracking branch with  
 ``heroku git:remote -a pulsar-encode-staging``
 And finally, rename the remote tracking branch from the default of "heroku" to something more meaningful, i.e. staging, with:
 ``git remote rename heroku staging``
+There is more [documentation](https://devcenter.heroku.com/articles/git#for-an-existing-heroku-app) on this on Heroku. 
 
 Then follow these steps:
 
