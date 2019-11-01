@@ -184,7 +184,13 @@ And here are the actual commands:
 1. Start up your local deployment and you should be good to go!
 
 ### Creating a database dump from Production to Staging
-You need to have your staging Heroku app locally on your computer (see Heroku documentation [here](https://devcenter.heroku.com/articles/git#for-an-existing-heroku-app)). You can 
+You need to have your staging Heroku app locally on your computer (see Heroku documentation [here](https://devcenter.heroku.com/articles/git#for-an-existing-heroku-app)). First, clone the repository 
+``git clone https://github.com/nathankw/pulsar_lims.git``
+Then set the Heroku remote tracking branch with  
+``heroku git:remote -a pulsar-encode-staging``
+And finally, rename the remote tracking branch from the default of "heroku" to something more meaningful, i.e. staging, with:
+``git remote rename heroku staging``
+
 Then follow these steps:
 
 1) cd into staging app repository
