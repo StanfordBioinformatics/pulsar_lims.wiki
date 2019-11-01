@@ -192,7 +192,10 @@ And finally, rename the remote tracking branch from the default of "heroku" to s
 ``git remote rename heroku staging``
 There is more [documentation](https://devcenter.heroku.com/articles/git#for-an-existing-heroku-app) on this on Heroku. 
 
-Then follow these steps:
+#### Creating a database dump from production to staging
+This is necessary to synchronize the databases from time to time. 
+
+Follow these steps:
 
 1) cd into staging app repository
 2) Copy the production database over to the staging database, replacing the one in staging, by running the command ``heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode``
