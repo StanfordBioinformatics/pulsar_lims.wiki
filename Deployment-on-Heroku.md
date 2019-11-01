@@ -188,4 +188,4 @@ You need to have your staging Heroku app locally on your computer.
 Then follow these steps:
 
 1) cd into staging app repository
-2) Run the command ``heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode``
+2) Copy the production database over to the staging database, replacing the one in staging, by running the command ``heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode``
