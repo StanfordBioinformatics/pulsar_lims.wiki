@@ -182,3 +182,10 @@ And here are the actual commands:
 
 1. Run the command-line script ``pg_restore`` as: ``pg_restore --verbose --clean --no-acl --no-owner -h localhost -U pulsar -d pulsar_dev ~/latest.dump``.  When prompted for a password, use the password specified in your app's config/database.yaml file. See [Heroku documentation](https://devcenter.heroku.com/articles/heroku-postgres-import-export) for more details. 
 1. Start up your local deployment and you should be good to go!
+
+### Creating a database dump from Production to Staging
+You need to have your staging Heroku app locally on your computer.
+Then follow these steps:
+
+1) cd into staging app repository
+2) Run the command ``heroku pg:copy pulsar-encode::DATABASE DATABASE -a staging-pulsar-encode``
