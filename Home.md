@@ -1,3 +1,5 @@
+### [SCGPM meeting memos](https://github.com/StanfordBioinformatics/pulsar_lims/wiki/SCGPM-Meeting-memo)
+
 Welcome to the Pulsar LIMS wiki!
 
 ## The User model
