@@ -7,3 +7,6 @@ Assuming $0 is a file name, it will give you the directory it is located in. It 
 
    ${0##*/}
 Assuming $0 is a file name, it will give you the file name without the leading path. It works the same way as the basename command.
+
+### pyenv and pipenv
+https://gioele.io/pyenv-pipenv#:~:text=More%20precisely%2C%20it%20installs%20packages,environment%2C%20somewhere%20under%20%24PYENV_ROOT%20.
