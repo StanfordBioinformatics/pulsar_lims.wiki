@@ -11,16 +11,16 @@ Assuming $0 is a file name, it will give you the file name without the leading p
 ### pyenv and pipenv
 https://gioele.io/pyenv-pipenv#:~:text=More%20precisely%2C%20it%20installs%20packages,environment%2C%20somewhere%20under%20%24PYENV_ROOT%20.
 
-### How to wait in bash for several subprocesses to finish
-
-
-# run processes and store pids in array
-for i in $n_procs; do
+### [How to wait in bash for several subprocesses to finish](https://stackoverflow.com/questions/356100/how-to-wait-in-bash-for-several-subprocesses-to-finish-and-return-exit-code-0/26240420)
+```
+#### run processes and store pids in array
+  for i in $n_procs; do
     ./procs[${i}] &
     pids[${i}]=$!
-done
+  done
 
-#wait for all pids
-for pid in ${pids[*]}; do
+####wait for all pids
+  for pid in ${pids[*]}; do
     wait $pid
-done
+  done
+```
