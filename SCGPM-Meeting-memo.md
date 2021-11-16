@@ -11,3 +11,6 @@
 
 ### New tools
 GitHub issue creator and commenter: https://github3py.readthedocs.io/en/master/examples/issue.html
+
+### pairing code with tmux
+https://www.hamvocke.com/blog/remote-pair-programming-with-tmux/
